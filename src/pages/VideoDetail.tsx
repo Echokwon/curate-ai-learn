@@ -1,0 +1,109 @@
+import { useParams, Link } from "react-router-dom";
+import { Layout } from "@/components/layout/Layout";
+import { VideoPlayer } from "@/components/video/VideoPlayer";
+import { KaecCommentaryBox } from "@/components/video/KaecCommentaryBox";
+import { RelatedVideos } from "@/components/video/RelatedVideos";
+import { VideoDetailCTA } from "@/components/video/VideoDetailCTA";
+import { getVideoById, getRelatedVideos, getDifficultyColor } from "@/data/dummyVideos";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const VideoDetail = () => {
+  const { id } = useParams<{ id: string }>();
+  const video = getVideoById(id || "");
+  const relatedVideos = id ? getRelatedVideos(id) : [];
+
+  if (!video) {
+    return (
+      <Layout>
+        <div className="container-custom py-20 text-center">
+          <h1 className="text-2xl font-bold text-foreground mb-4">
+            영상을 찾을 수 없습니다
+          </h1>
+          <Link to="/">
+            <Button variant="outline">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              홈으로 돌아가기
+            </Button>
+          </Link>
+        </div>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <div className="bg-background">
+        {/* Back Navigation */}
+        <div className="container-custom py-4">
+          <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            <span>뒤로 가기</span>
+          </Link>
+        </div>
+
+        {/* Main Content */}
+        <div className="container-custom pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Left Column - Video & Commentary */}
+            <div className="lg:col-span-2 space-y-8">
+              {/* Video Player */}
+              <VideoPlayer 
+                youtubeUrl={video.youtubeUrl} 
+                title={video.title} 
+              />
+
+              {/* Video Info */}
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge className={`${getDifficultyColor(video.difficulty)} text-white`}>
+                    {video.difficulty}
+                  </Badge>
+                  {video.toolTags.map((tag) => (
+                    <Badge key={tag} variant="secondary" className="bg-muted text-muted-foreground">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+                
+                <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+                  {video.title}
+                </h1>
+                
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                  <span className="font-medium">{video.channelName}</span>
+                  <span>•</span>
+                  <span>{video.duration}</span>
+                </div>
+
+                <p className="text-muted-foreground text-lg">
+                  {video.summary}
+                </p>
+              </div>
+
+              {/* KAEC Commentary */}
+              <KaecCommentaryBox 
+                kaecCommentary={video.kaecCommentary}
+                relatedVideoIds={video.relatedVideoIds}
+              />
+
+              {/* CTA Section */}
+              <VideoDetailCTA />
+            </div>
+
+            {/* Right Column - Related Videos */}
+            <div className="lg:col-span-1">
+              <RelatedVideos 
+                videos={relatedVideos} 
+                currentVideoId={video.id}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
+};
+
+export default VideoDetail;
