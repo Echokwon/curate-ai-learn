@@ -9,6 +9,7 @@ const navItems = [
   { label: "로드맵", href: "/roadmap" },
   { label: "카테고리", href: "/categories" },
   { label: "AI 추천", href: "/ai-recommendations" },
+  { label: "교육·컨설팅", href: "/consulting" },
   { label: "About", href: "/about" },
   { label: "CMS", href: "/cms" },
 ];
