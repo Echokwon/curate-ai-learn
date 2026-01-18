@@ -16,10 +16,12 @@ export type Database = {
     Tables: {
       videos: {
         Row: {
+          ai_reason: string | null
           channel_name: string
           created_at: string
           difficulty: Database["public"]["Enums"]["difficulty_level"]
           duration: string
+          duration_seconds: number | null
           id: string
           is_todays_pick: boolean
           is_weekly_pick: boolean
@@ -27,18 +29,22 @@ export type Database = {
           kaec_commentary: string
           purpose_tags: string[]
           related_video_ids: string[]
+          source_type: string
           summary: string
           thumbnail_url: string
           title: string
           tool_tags: string[]
           updated_at: string
+          youtube_id: string | null
           youtube_url: string
         }
         Insert: {
+          ai_reason?: string | null
           channel_name: string
           created_at?: string
           difficulty: Database["public"]["Enums"]["difficulty_level"]
           duration: string
+          duration_seconds?: number | null
           id?: string
           is_todays_pick?: boolean
           is_weekly_pick?: boolean
@@ -46,18 +52,22 @@ export type Database = {
           kaec_commentary: string
           purpose_tags?: string[]
           related_video_ids?: string[]
+          source_type?: string
           summary: string
           thumbnail_url: string
           title: string
           tool_tags?: string[]
           updated_at?: string
+          youtube_id?: string | null
           youtube_url: string
         }
         Update: {
+          ai_reason?: string | null
           channel_name?: string
           created_at?: string
           difficulty?: Database["public"]["Enums"]["difficulty_level"]
           duration?: string
+          duration_seconds?: number | null
           id?: string
           is_todays_pick?: boolean
           is_weekly_pick?: boolean
@@ -65,11 +75,13 @@ export type Database = {
           kaec_commentary?: string
           purpose_tags?: string[]
           related_video_ids?: string[]
+          source_type?: string
           summary?: string
           thumbnail_url?: string
           title?: string
           tool_tags?: string[]
           updated_at?: string
+          youtube_id?: string | null
           youtube_url?: string
         }
         Relationships: []
