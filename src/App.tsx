@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import VideoDetail from "./pages/VideoDetail";
 import Roadmap from "./pages/Roadmap";
 import Categories from "./pages/Categories";
+import AiRecommendations from "./pages/AiRecommendations";
 import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
@@ -21,6 +22,7 @@ const App = () => (
           <Route path="/video/:id" element={<VideoDetail />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/ai-recommendations" element={<AiRecommendations />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

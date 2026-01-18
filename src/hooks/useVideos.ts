@@ -8,9 +8,11 @@ export interface Video {
   id: string;
   title: string;
   youtubeUrl: string;
+  youtubeId?: string;
   thumbnailUrl: string;
   channelName: string;
   duration: string;
+  durationSeconds?: number;
   difficulty: "입문" | "기초" | "실전" | "심화";
   purposeTags: string[];
   jobTags: string[];
@@ -21,16 +23,20 @@ export interface Video {
   createdAt: string;
   isWeeklyPick: boolean;
   isTodaysPick: boolean;
+  sourceType: "kaec_pick" | "ai_auto";
+  aiReason?: string;
 }
 
 // Transform database row to Video interface
-const transformVideo = (row: VideoRow): Video => ({
+export const transformVideo = (row: VideoRow): Video => ({
   id: row.id,
   title: row.title,
   youtubeUrl: row.youtube_url,
+  youtubeId: (row as any).youtube_id || undefined,
   thumbnailUrl: row.thumbnail_url,
   channelName: row.channel_name,
   duration: row.duration,
+  durationSeconds: (row as any).duration_seconds || undefined,
   difficulty: row.difficulty as Video["difficulty"],
   purposeTags: row.purpose_tags || [],
   jobTags: row.job_tags || [],
@@ -41,6 +47,8 @@ const transformVideo = (row: VideoRow): Video => ({
   createdAt: row.created_at,
   isWeeklyPick: row.is_weekly_pick,
   isTodaysPick: row.is_todays_pick,
+  sourceType: ((row as any).source_type as "kaec_pick" | "ai_auto") || "kaec_pick",
+  aiReason: (row as any).ai_reason || undefined,
 });
 
 // Fetch all videos

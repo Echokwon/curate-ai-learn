@@ -67,9 +67,13 @@ export const VideoCard = ({ video, className }: VideoCardProps) => {
             ))}
           </div>
 
-          {/* KAEC Comment */}
+          {/* AI Reason or Summary */}
           <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-            💡 {video.summary}
+            {video.sourceType === "ai_auto" && video.aiReason ? (
+              <>🤖 {video.aiReason}</>
+            ) : (
+              <>💡 {video.summary}</>
+            )}
           </p>
         </CardContent>
       </Card>
