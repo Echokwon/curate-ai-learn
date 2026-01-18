@@ -8,10 +8,9 @@ const navItems = [
   { label: "Home", href: "/" },
   { label: "로드맵", href: "/roadmap" },
   { label: "카테고리", href: "/categories" },
-  { label: "주간추천", href: "/weekly" },
-  { label: "구독", href: "/subscribe" },
+  { label: "AI 추천", href: "/ai-recommendations" },
+  { label: "CMS", href: "/cms" },
   { label: "교육·컨설팅", href: "/consulting" },
-  { label: "About", href: "/about" },
 ];
 
 export const Header = () => {

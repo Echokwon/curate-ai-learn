@@ -1,0 +1,470 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2 } from "lucide-react";
+import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
+import { getDifficultyColor, Video } from "@/hooks/useVideos";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { useQueryClient } from "@tanstack/react-query";
+
+const difficulties = ["입문", "기초", "실전", "심화"] as const;
+
+function extractYouTubeId(url: string): string | null {
+  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\s]+)/);
+  return match ? match[1] : null;
+}
+
+const CmsDashboard = () => {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [activeTab, setActiveTab] = useState<"kaec" | "ai">("kaec");
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const [newVideo, setNewVideo] = useState({
+    youtubeUrl: "",
+    title: "",
+    channelName: "",
+    duration: "",
+    difficulty: "입문" as Video["difficulty"],
+  });
+
+  const { data: kaecVideos = [], isLoading: kaecLoading } = useKaecPickVideos(100);
+  const { data: aiVideos = [], isLoading: aiLoading } = useAiRecommendedVideos(100);
+
+  const videos = activeTab === "kaec" ? kaecVideos : aiVideos;
+  const isLoading = activeTab === "kaec" ? kaecLoading : aiLoading;
+
+  const handleAddVideo = async () => {
+    if (!newVideo.youtubeUrl || !newVideo.title) {
+      toast({
+        title: "필수 정보 누락",
+        description: "유튜브 URL과 제목은 필수입니다.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const videoId = extractYouTubeId(newVideo.youtubeUrl);
+    if (!videoId) {
+      toast({
+        title: "잘못된 URL",
+        description: "유효한 유튜브 URL을 입력해주세요.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsAdding(true);
+    try {
+      const { error } = await supabase.from("videos").insert({
+        source_type: "kaec_pick",
+        title: newVideo.title,
+        youtube_url: newVideo.youtubeUrl,
+        youtube_id: videoId,
+        channel_name: newVideo.channelName || "Unknown",
+        duration: newVideo.duration || "0:00",
+        difficulty: newVideo.difficulty,
+        thumbnail_url: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+        summary: "",
+        kaec_commentary: "",
+        tool_tags: [],
+        purpose_tags: [],
+        job_tags: [],
+      });
+
+      if (error) throw error;
+
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
+      toast({
+        title: "영상 추가 완료",
+        description: "새 영상이 성공적으로 추가되었습니다.",
+      });
+      setIsAddDialogOpen(false);
+      setNewVideo({
+        youtubeUrl: "",
+        title: "",
+        channelName: "",
+        duration: "",
+        difficulty: "입문",
+      });
+    } catch (error) {
+      console.error("Add video error:", error);
+      toast({
+        title: "추가 실패",
+        description: "영상 추가 중 오류가 발생했습니다.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsAdding(false);
+    }
+  };
+
+  const handleDeleteVideo = async (id: string) => {
+    setDeletingId(id);
+    try {
+      const { error } = await supabase.from("videos").delete().eq("id", id);
+
+      if (error) throw error;
+
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
+      toast({
+        title: "삭제 완료",
+        description: "영상이 성공적으로 삭제되었습니다.",
+      });
+    } catch (error) {
+      console.error("Delete video error:", error);
+      toast({
+        title: "삭제 실패",
+        description: "영상 삭제 중 오류가 발생했습니다.",
+        variant: "destructive",
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  return (
+    <Layout>
+      <div className="min-h-screen bg-muted/30">
+        {/* Header */}
+        <div className="gradient-navy py-8">
+          <div className="container-kaec">
+            <h1 className="text-3xl font-bold text-white mb-2">CMS 대시보드</h1>
+            <p className="text-white/80">KAEC Pick 및 AI 추천 영상을 관리합니다.</p>
+          </div>
+        </div>
+
+        <div className="container-kaec py-8">
+          {/* Stats Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  KAEC Pick
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-accent" />
+                  <span className="text-2xl font-bold">{kaecVideos.length}</span>
+                  <span className="text-muted-foreground">개</span>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  AI 추천
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-2">
+                  <Bot className="h-5 w-5 text-primary" />
+                  <span className="text-2xl font-bold">{aiVideos.length}</span>
+                  <span className="text-muted-foreground">개</span>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  전체 영상
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <span className="text-2xl font-bold">{kaecVideos.length + aiVideos.length}</span>
+                <span className="text-muted-foreground ml-1">개</span>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Main Content */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div className="flex gap-2">
+                  <Button
+                    variant={activeTab === "kaec" ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setActiveTab("kaec")}
+                  >
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    KAEC Pick
+                  </Button>
+                  <Button
+                    variant={activeTab === "ai" ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setActiveTab("ai")}
+                  >
+                    <Bot className="h-4 w-4 mr-2" />
+                    AI 추천
+                  </Button>
+                </div>
+
+                {activeTab === "kaec" && (
+                  <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+                    <DialogTrigger asChild>
+                      <Button>
+                        <Plus className="h-4 w-4 mr-2" />
+                        새 영상 추가
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>새 KAEC Pick 영상 추가</DialogTitle>
+                      </DialogHeader>
+                      <div className="space-y-4 py-4">
+                        <div>
+                          <Label htmlFor="youtubeUrl">유튜브 URL *</Label>
+                          <Input
+                            id="youtubeUrl"
+                            value={newVideo.youtubeUrl}
+                            onChange={(e) =>
+                              setNewVideo((prev) => ({ ...prev, youtubeUrl: e.target.value }))
+                            }
+                            placeholder="https://www.youtube.com/watch?v=..."
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="title">제목 *</Label>
+                          <Input
+                            id="title"
+                            value={newVideo.title}
+                            onChange={(e) =>
+                              setNewVideo((prev) => ({ ...prev, title: e.target.value }))
+                            }
+                            placeholder="영상 제목"
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <Label htmlFor="channelName">채널명</Label>
+                            <Input
+                              id="channelName"
+                              value={newVideo.channelName}
+                              onChange={(e) =>
+                                setNewVideo((prev) => ({ ...prev, channelName: e.target.value }))
+                              }
+                              placeholder="채널명"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="duration">재생시간</Label>
+                            <Input
+                              id="duration"
+                              value={newVideo.duration}
+                              onChange={(e) =>
+                                setNewVideo((prev) => ({ ...prev, duration: e.target.value }))
+                              }
+                              placeholder="10:30"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <Label>난이도</Label>
+                          <Select
+                            value={newVideo.difficulty}
+                            onValueChange={(value) =>
+                              setNewVideo((prev) => ({
+                                ...prev,
+                                difficulty: value as Video["difficulty"],
+                              }))
+                            }
+                          >
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {difficulties.map((d) => (
+                                <SelectItem key={d} value={d}>
+                                  {d}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <DialogFooter>
+                        <DialogClose asChild>
+                          <Button variant="outline">취소</Button>
+                        </DialogClose>
+                        <Button onClick={handleAddVideo} disabled={isAdding}>
+                          {isAdding ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          ) : (
+                            <Plus className="h-4 w-4 mr-2" />
+                          )}
+                          추가
+                        </Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
+                )}
+              </div>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <div className="space-y-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Skeleton key={i} className="h-16 w-full" />
+                  ))}
+                </div>
+              ) : videos.length === 0 ? (
+                <div className="text-center py-12 text-muted-foreground">
+                  등록된 영상이 없습니다.
+                </div>
+              ) : (
+                <div className="rounded-md border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="w-[80px]">썸네일</TableHead>
+                        <TableHead>제목</TableHead>
+                        <TableHead className="w-[100px]">난이도</TableHead>
+                        <TableHead className="w-[120px]">채널</TableHead>
+                        <TableHead className="w-[80px]">시간</TableHead>
+                        <TableHead className="w-[120px] text-right">액션</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {videos.map((video) => (
+                        <TableRow key={video.id}>
+                          <TableCell>
+                            <img
+                              src={video.thumbnailUrl}
+                              alt={video.title}
+                              className="w-16 h-10 object-cover rounded"
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <div className="max-w-[300px]">
+                              <p className="font-medium truncate">{video.title}</p>
+                              <div className="flex gap-1 mt-1">
+                                {video.toolTags.slice(0, 2).map((tag) => (
+                                  <Badge key={tag} variant="secondary" className="text-xs">
+                                    {tag}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <Badge className={`${getDifficultyColor(video.difficulty)} text-white`}>
+                              {video.difficulty}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-sm text-muted-foreground truncate max-w-[120px]">
+                            {video.channelName}
+                          </TableCell>
+                          <TableCell className="text-sm text-muted-foreground">
+                            {video.duration}
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center justify-end gap-1">
+                              <a
+                                href={video.youtubeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <Button variant="ghost" size="icon" className="h-8 w-8">
+                                  <ExternalLink className="h-4 w-4" />
+                                </Button>
+                              </a>
+                              <Link to={`/video/${video.id}/edit`}>
+                                <Button variant="ghost" size="icon" className="h-8 w-8">
+                                  <Pencil className="h-4 w-4" />
+                                </Button>
+                              </Link>
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-8 w-8 text-destructive hover:text-destructive"
+                                  >
+                                    {deletingId === video.id ? (
+                                      <Loader2 className="h-4 w-4 animate-spin" />
+                                    ) : (
+                                      <Trash2 className="h-4 w-4" />
+                                    )}
+                                  </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>영상 삭제</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                      정말 이 영상을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                    <AlertDialogCancel>취소</AlertDialogCancel>
+                                    <AlertDialogAction
+                                      onClick={() => handleDeleteVideo(video.id)}
+                                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                    >
+                                      삭제
+                                    </AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </Layout>
+  );
+};
+
+export default CmsDashboard;
