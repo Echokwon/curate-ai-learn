@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import VideoDetail from "./pages/VideoDetail";
+import VideoEdit from "./pages/VideoEdit";
 import Roadmap from "./pages/Roadmap";
 import Categories from "./pages/Categories";
 import AiRecommendations from "./pages/AiRecommendations";
@@ -20,6 +21,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/video/:id" element={<VideoDetail />} />
+          <Route path="/video/:id/edit" element={<VideoEdit />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/ai-recommendations" element={<AiRecommendations />} />
