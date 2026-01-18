@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Clock, Play } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Video, getDifficultyColor } from "@/data/dummyVideos";
+import { Video, getDifficultyColor } from "@/hooks/useVideos";
 import { cn } from "@/lib/utils";
 
 interface VideoCardProps {

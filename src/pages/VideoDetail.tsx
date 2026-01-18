@@ -4,15 +4,37 @@ import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { KaecCommentaryBox } from "@/components/video/KaecCommentaryBox";
 import { RelatedVideos } from "@/components/video/RelatedVideos";
 import { VideoDetailCTA } from "@/components/video/VideoDetailCTA";
-import { getVideoById, getRelatedVideos, getDifficultyColor } from "@/data/dummyVideos";
+import { useVideo, useRelatedVideos, getDifficultyColor } from "@/hooks/useVideos";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const VideoDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const video = getVideoById(id || "");
-  const relatedVideos = id ? getRelatedVideos(id) : [];
+  const { data: video, isLoading: videoLoading } = useVideo(id || "");
+  const { data: relatedVideos = [] } = useRelatedVideos(id || "", video?.relatedVideoIds || []);
+
+  if (videoLoading) {
+    return (
+      <Layout>
+        <div className="container-custom py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-8">
+              <Skeleton className="aspect-video w-full rounded-lg" />
+              <Skeleton className="h-8 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
+            </div>
+            <div className="space-y-4">
+              {[...Array(4)].map((_, i) => (
+                <Skeleton key={i} className="h-24 w-full rounded-lg" />
+              ))}
+            </div>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
 
   if (!video) {
     return (
