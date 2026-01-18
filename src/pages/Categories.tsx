@@ -1,14 +1,7 @@
 import { useState, useMemo } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { VideoCard } from "@/components/video/VideoCard";
-import {
-  dummyVideos,
-  PurposeTag,
-  JobTag,
-  ToolTag,
-  Difficulty,
-  getDifficultyColor,
-} from "@/data/dummyVideos";
+import { useVideos, getDifficultyColor, Video } from "@/hooks/useVideos";
 import {
   TagFilter,
   purposeTags,
@@ -19,16 +12,23 @@ import { Filter, X, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
-const difficulties: Difficulty[] = ["입문", "기초", "실전", "심화"];
+type PurposeTag = "업무" | "돈벌기" | "학습" | "취미";
+type JobTag = "직장인" | "자영업" | "교육자" | "학생" | "프리랜서";
+type ToolTag = "ChatGPT" | "자동화" | "영상AI" | "이미지AI" | "업무툴" | "노션" | "엑셀" | "프롬프트";
+
+const difficulties: Video["difficulty"][] = ["입문", "기초", "실전", "심화"];
 
 const Categories = () => {
+  const { data: allVideos = [], isLoading } = useVideos();
+  
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPurpose, setSelectedPurpose] = useState<PurposeTag[]>([]);
   const [selectedJob, setSelectedJob] = useState<JobTag[]>([]);
   const [selectedTool, setSelectedTool] = useState<ToolTag[]>([]);
-  const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty[]>([]);
+  const [selectedDifficulty, setSelectedDifficulty] = useState<Video["difficulty"][]>([]);
   const [showFilters, setShowFilters] = useState(true);
 
   const toggleTag = <T extends string>(
@@ -59,7 +59,7 @@ const Categories = () => {
     searchQuery.length > 0;
 
   const filteredVideos = useMemo(() => {
-    return dummyVideos.filter((video) => {
+    return allVideos.filter((video) => {
       // Search filter
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
@@ -104,7 +104,7 @@ const Categories = () => {
 
       return true;
     });
-  }, [searchQuery, selectedDifficulty, selectedPurpose, selectedJob, selectedTool]);
+  }, [allVideos, searchQuery, selectedDifficulty, selectedPurpose, selectedJob, selectedTool]);
 
   const activeFilterCount =
     selectedPurpose.length +
@@ -344,7 +344,17 @@ const Categories = () => {
               )}
 
               {/* Video Grid */}
-              {filteredVideos.length > 0 ? (
+              {isLoading ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {[...Array(6)].map((_, i) => (
+                    <div key={i} className="space-y-3">
+                      <Skeleton className="aspect-video w-full rounded-lg" />
+                      <Skeleton className="h-4 w-3/4" />
+                      <Skeleton className="h-3 w-1/2" />
+                    </div>
+                  ))}
+                </div>
+              ) : filteredVideos.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {filteredVideos.map((video) => (
                     <VideoCard key={video.id} video={video} />

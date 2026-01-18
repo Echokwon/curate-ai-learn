@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Video, getDifficultyColor, dummyVideos } from "@/data/dummyVideos";
+import { useVideos, Video, getDifficultyColor } from "@/hooks/useVideos";
 import { Badge } from "@/components/ui/badge";
 import { Play, Clock } from "lucide-react";
 
@@ -9,12 +9,14 @@ interface RelatedVideosProps {
 }
 
 export const RelatedVideos = ({ videos, currentVideoId }: RelatedVideosProps) => {
+  const { data: allVideos = [] } = useVideos();
+  
   // Get additional videos if we don't have enough related ones
   const displayVideos = videos.length >= 6 
     ? videos.slice(0, 6) 
     : [
         ...videos,
-        ...dummyVideos
+        ...allVideos
           .filter(v => v.id !== currentVideoId && !videos.find(rv => rv.id === v.id))
           .slice(0, 6 - videos.length)
       ];

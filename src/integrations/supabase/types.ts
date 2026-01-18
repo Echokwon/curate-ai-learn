@@ -14,7 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      videos: {
+        Row: {
+          channel_name: string
+          created_at: string
+          difficulty: Database["public"]["Enums"]["difficulty_level"]
+          duration: string
+          id: string
+          is_todays_pick: boolean
+          is_weekly_pick: boolean
+          job_tags: string[]
+          kaec_commentary: string
+          purpose_tags: string[]
+          related_video_ids: string[]
+          summary: string
+          thumbnail_url: string
+          title: string
+          tool_tags: string[]
+          updated_at: string
+          youtube_url: string
+        }
+        Insert: {
+          channel_name: string
+          created_at?: string
+          difficulty: Database["public"]["Enums"]["difficulty_level"]
+          duration: string
+          id?: string
+          is_todays_pick?: boolean
+          is_weekly_pick?: boolean
+          job_tags?: string[]
+          kaec_commentary: string
+          purpose_tags?: string[]
+          related_video_ids?: string[]
+          summary: string
+          thumbnail_url: string
+          title: string
+          tool_tags?: string[]
+          updated_at?: string
+          youtube_url: string
+        }
+        Update: {
+          channel_name?: string
+          created_at?: string
+          difficulty?: Database["public"]["Enums"]["difficulty_level"]
+          duration?: string
+          id?: string
+          is_todays_pick?: boolean
+          is_weekly_pick?: boolean
+          job_tags?: string[]
+          kaec_commentary?: string
+          purpose_tags?: string[]
+          related_video_ids?: string[]
+          summary?: string
+          thumbnail_url?: string
+          title?: string
+          tool_tags?: string[]
+          updated_at?: string
+          youtube_url?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +82,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      difficulty_level: "입문" | "기초" | "실전" | "심화"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +209,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      difficulty_level: ["입문", "기초", "실전", "심화"],
+    },
   },
 } as const
