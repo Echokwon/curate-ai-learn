@@ -10,6 +10,7 @@ import Roadmap from "./pages/Roadmap";
 import Categories from "./pages/Categories";
 import AiRecommendations from "./pages/AiRecommendations";
 import CmsDashboard from "./pages/CmsDashboard";
+import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/categories" element={<Categories />} />
           <Route path="/ai-recommendations" element={<AiRecommendations />} />
           <Route path="/cms" element={<CmsDashboard />} />
+          <Route path="/about" element={<About />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
