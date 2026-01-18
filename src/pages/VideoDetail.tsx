@@ -5,7 +5,7 @@ import { KaecCommentaryBox } from "@/components/video/KaecCommentaryBox";
 import { RelatedVideos } from "@/components/video/RelatedVideos";
 import { VideoDetailCTA } from "@/components/video/VideoDetailCTA";
 import { useVideo, useRelatedVideos, getDifficultyColor } from "@/hooks/useVideos";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -59,10 +59,18 @@ const VideoDetail = () => {
       <div className="bg-background">
         {/* Back Navigation */}
         <div className="container-custom py-4">
-          <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            <span>뒤로 가기</span>
-          </Link>
+          <div className="flex items-center justify-between">
+            <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              <span>뒤로 가기</span>
+            </Link>
+            <Link to={`/video/${id}/edit`}>
+              <Button variant="outline" size="sm">
+                <Pencil className="h-4 w-4 mr-2" />
+                편집
+              </Button>
+            </Link>
+          </div>
         </div>
 
         {/* Main Content */}

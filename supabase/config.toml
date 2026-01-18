@@ -2,3 +2,6 @@ project_id = "luicjaflbovpgbgaapsf"
 
 [functions.youtube-search]
 verify_jwt = false
+
+[functions.summarize-video]
+verify_jwt = false
