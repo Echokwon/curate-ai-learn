@@ -49,37 +49,46 @@ export type Database = {
       }
       inquiry_board: {
         Row: {
+          attachment_url: string | null
           author_email: string
           author_name: string
           content: string
           created_at: string
           id: string
           is_answered: boolean
+          like_count: number
           password: string
           title: string
           updated_at: string
+          view_count: number
         }
         Insert: {
+          attachment_url?: string | null
           author_email: string
           author_name: string
           content: string
           created_at?: string
           id?: string
           is_answered?: boolean
+          like_count?: number
           password: string
           title: string
           updated_at?: string
+          view_count?: number
         }
         Update: {
+          attachment_url?: string | null
           author_email?: string
           author_name?: string
           content?: string
           created_at?: string
           id?: string
           is_answered?: boolean
+          like_count?: number
           password?: string
           title?: string
           updated_at?: string
+          view_count?: number
         }
         Relationships: []
       }
