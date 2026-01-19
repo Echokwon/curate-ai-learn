@@ -1,19 +1,18 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { Newspaper, ChevronLeft, ChevronRight, Sparkles, Bot } from "lucide-react";
+import { Newspaper, ChevronLeft, ChevronRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { NewsCard } from "@/components/news/NewsCard";
 import { NewsFilters } from "@/components/news/NewsFilters";
 import { useKaecPickNews, useAiPickNews } from "@/hooks/useNews";
-import { type NewsTab, type NewsTopic, type DifficultyLevel, type NewsSourceType } from "@/data/dummyNews";
+import { type NewsTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
 
 const ITEMS_PER_PAGE = 6;
 
 export default function News() {
-  const [sourceTab, setSourceTab] = useState<NewsSourceType>('kaec_pick');
   const [contentTab, setContentTab] = useState<NewsTab>('today');
   const [search, setSearch] = useState('');
   const [topic, setTopic] = useState<NewsTopic | 'all'>('all');
@@ -23,8 +22,9 @@ export default function News() {
   const { data: kaecNews = [], isLoading: kaecLoading } = useKaecPickNews();
   const { data: aiNews = [], isLoading: aiLoading } = useAiPickNews();
 
-  const allNews = sourceTab === 'kaec_pick' ? kaecNews : aiNews;
-  const isLoading = sourceTab === 'kaec_pick' ? kaecLoading : aiLoading;
+  // Merge both news sources
+  const allNews = useMemo(() => [...kaecNews, ...aiNews], [kaecNews, aiNews]);
+  const isLoading = kaecLoading || aiLoading;
 
   const filteredNews = useMemo(() => {
     if (!allNews) return [];
@@ -47,11 +47,6 @@ export default function News() {
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredNews.slice(startIndex, startIndex + ITEMS_PER_PAGE);
   }, [filteredNews, currentPage]);
-
-  const handleSourceTabChange = (tab: NewsSourceType) => {
-    setSourceTab(tab);
-    setCurrentPage(1);
-  };
 
   const handleContentTabChange = (tab: NewsTab) => {
     setContentTab(tab);
@@ -121,9 +116,7 @@ export default function News() {
               <h1 className="text-3xl md:text-4xl font-bold text-foreground">AI News</h1>
             </div>
             <p className="text-muted-foreground text-lg">
-              {sourceTab === 'kaec_pick' 
-                ? 'KAEC 에디터가 엄선한 핵심 AI 뉴스' 
-                : 'AI가 자동으로 수집한 최신 AI 뉴스'}
+              오늘 꼭 알아야 할 AI 뉴스를 한눈에 확인하세요
             </p>
           </div>
         </section>
@@ -131,30 +124,6 @@ export default function News() {
         {/* Main Content */}
         <section className="py-8">
           <div className="container-kaec">
-            {/* Source Type Tabs (KAEC PICK vs AI) */}
-            <Tabs value={sourceTab} onValueChange={(v) => handleSourceTabChange(v as NewsSourceType)} className="mb-8">
-              <TabsList className="grid grid-cols-2 w-auto">
-                <TabsTrigger value="kaec_pick" className="flex items-center gap-2 px-6">
-                  <Sparkles className="h-4 w-4" />
-                  <span>KAEC PICK</span>
-                </TabsTrigger>
-                <TabsTrigger value="ai_auto" className="flex items-center gap-2 px-6">
-                  <Bot className="h-4 w-4" />
-                  <span>AI 추천</span>
-                </TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="kaec_pick" className="mt-0">
-                <p className="text-sm text-muted-foreground mb-6">
-                  KAEC 에디터가 엄선한 오늘 꼭 알아야 할 AI 뉴스입니다.
-                </p>
-              </TabsContent>
-              <TabsContent value="ai_auto" className="mt-0">
-                <p className="text-sm text-muted-foreground mb-6">
-                  AI가 자동으로 수집하고 분석한 최신 AI 뉴스입니다.
-                </p>
-              </TabsContent>
-            </Tabs>
 
             {/* Content Category Tabs */}
             <Tabs value={contentTab} onValueChange={(v) => handleContentTabChange(v as NewsTab)} className="space-y-6">
