@@ -1,6 +1,7 @@
 export type NewsTopic = 'generative_ai' | 'work_automation' | 'policy' | 'tools' | 'prompt' | 'video_ai' | 'education' | 'research';
 export type NewsTab = 'today' | 'weekly' | 'tools';
 export type DifficultyLevel = '입문' | '기초' | '실전' | '심화';
+export type NewsSourceType = 'kaec_pick' | 'ai_auto';
 
 export interface NewsItem {
   id: string;
@@ -18,6 +19,7 @@ export interface NewsItem {
   kaec_comment_impact: string;
   kaec_comment_action: string;
   display_tab: NewsTab;
+  source_type: NewsSourceType;
 }
 
 export const topicLabels: Record<NewsTopic, string> = {
@@ -52,6 +54,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: 'AI를 업무에 활용하는 모든 직장인, 특히 문서 작성/분석 업무가 많은 분들에게 직접적인 영향',
     kaec_comment_action: '현재 사용 중인 프롬프트와 워크플로우를 정리해두세요. GPT-5 출시 후 바로 테스트할 수 있습니다.',
     display_tab: 'today',
+    source_type: 'kaec_pick',
   },
   {
     id: '2',
@@ -73,6 +76,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: '콘텐츠 크리에이터, 마케터, 교육자, 소규모 사업자',
     kaec_comment_action: 'ChatGPT Plus 구독을 확인하고, 간단한 프로모션 영상 아이디어를 준비해보세요.',
     display_tab: 'today',
+    source_type: 'kaec_pick',
   },
   {
     id: '3',
@@ -94,6 +98,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: '모든 규모의 기업 경영자, 운영 관리자, HR 담당자',
     kaec_comment_action: '우리 팀에서 반복되는 3가지 업무를 리스트업하고, 자동화 가능성을 검토해보세요.',
     display_tab: 'weekly',
+    source_type: 'kaec_pick',
   },
   {
     id: '4',
@@ -115,6 +120,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: '해외 수출 기업, 글로벌 서비스 운영사, 법무/컴플라이언스 담당자',
     kaec_comment_action: '자사 AI 서비스가 EU AI법의 어떤 위험 등급에 해당하는지 확인하세요.',
     display_tab: 'weekly',
+    source_type: 'ai_auto',
   },
   {
     id: '5',
@@ -136,6 +142,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: '개발자, 데이터 분석가, AI 도구를 업무에 활용하는 모든 분',
     kaec_comment_action: 'Claude.ai에서 무료 체험을 해보고 기존 사용하던 AI와 비교해보세요.',
     display_tab: 'tools',
+    source_type: 'kaec_pick',
   },
   {
     id: '6',
@@ -157,6 +164,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: 'AI를 일상 업무에 활용하는 모든 직장인',
     kaec_comment_action: '오늘 사용한 프롬프트 하나를 골라 "단계별로 생각해줘"를 추가해 비교해보세요.',
     display_tab: 'today',
+    source_type: 'ai_auto',
   },
   {
     id: '7',
@@ -178,6 +186,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: 'Notion 사용자, 프로젝트 매니저, 팀 리더',
     kaec_comment_action: 'Notion에서 AI 기능을 켜고, 지난 회의록 하나를 요약해보세요.',
     display_tab: 'tools',
+    source_type: 'ai_auto',
   },
   {
     id: '8',
@@ -199,6 +208,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: 'G Suite/워크스페이스 사용자, 구글 서비스 중심 업무 환경',
     kaec_comment_action: 'Google Docs에서 "도움말 > Gemini 사용해보기"를 클릭해 테스트해보세요.',
     display_tab: 'weekly',
+    source_type: 'kaec_pick',
   },
   {
     id: '9',
@@ -220,6 +230,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: '콘텐츠 크리에이터, 마케터, 디자이너, 법무 담당자',
     kaec_comment_action: '현재 사용 중인 AI 도구의 이용약관에서 저작권 조항을 확인하세요.',
     display_tab: 'weekly',
+    source_type: 'ai_auto',
   },
   {
     id: '10',
@@ -241,6 +252,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: '디자이너, 마케터, 콘텐츠 제작자, 이커머스 운영자',
     kaec_comment_action: 'Midjourney Discord에 가입하고 무료 체험으로 제품 이미지를 하나 만들어보세요.',
     display_tab: 'tools',
+    source_type: 'kaec_pick',
   },
   {
     id: '11',
@@ -262,6 +274,7 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: '학부모, 교육자, 자기개발에 관심 있는 모든 분',
     kaec_comment_action: 'Khan Academy나 Duolingo의 AI 기능을 체험해보세요.',
     display_tab: 'weekly',
+    source_type: 'ai_auto',
   },
   {
     id: '12',
@@ -283,5 +296,6 @@ export const dummyNews: NewsItem[] = [
     kaec_comment_impact: 'AI 업계 종사자, 투자자, 연구자, 깊이 있는 학습을 원하는 분',
     kaec_comment_action: 'arXiv.org에서 관심 분야의 최신 논문 1개를 읽어보세요.',
     display_tab: 'weekly',
+    source_type: 'kaec_pick',
   },
 ];

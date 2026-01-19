@@ -19,6 +19,8 @@ const dbToDifficulty: Record<DatabaseDifficulty, DifficultyLevel> = {
   advanced: '심화',
 };
 
+export type NewsSourceType = 'kaec_pick' | 'ai_auto';
+
 export interface NewsFormData {
   title: string;
   summary: string;
@@ -34,6 +36,7 @@ export interface NewsFormData {
   kaec_comment_impact: string;
   kaec_comment_action: string;
   display_tab: NewsTab;
+  source_type: NewsSourceType;
 }
 
 export interface NewsDbItem {
@@ -52,6 +55,7 @@ export interface NewsDbItem {
   kaec_comment_impact: string;
   kaec_comment_action: string;
   display_tab: NewsTab;
+  source_type: NewsSourceType;
   created_at: string;
   updated_at: string;
 }
@@ -92,6 +96,7 @@ export function useAddNews() {
         kaec_comment_impact: formData.kaec_comment_impact,
         kaec_comment_action: formData.kaec_comment_action,
         display_tab: formData.display_tab,
+        source_type: formData.source_type,
       });
 
       if (error) throw error;
@@ -131,6 +136,7 @@ export function useUpdateNews() {
           kaec_comment_impact: formData.kaec_comment_impact,
           kaec_comment_action: formData.kaec_comment_action,
           display_tab: formData.display_tab,
+          source_type: formData.source_type,
         })
         .eq('id', id);
 
