@@ -53,11 +53,8 @@ export const Header = () => {
 
           {/* CTA Button (Desktop) */}
           <div className="hidden md:flex items-center gap-2">
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/consulting">무료 상담</Link>
-            </Button>
             <Button size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-              <Link to="/subscribe">시작하기</Link>
+              <Link to="/contact">문의</Link>
             </Button>
           </div>
 
@@ -92,14 +89,9 @@ export const Header = () => {
               ))}
             </nav>
             <div className="flex flex-col gap-2 mt-4 px-4">
-              <Button variant="outline" asChild>
-                <Link to="/consulting" onClick={() => setMobileMenuOpen(false)}>
-                  무료 상담
-                </Link>
-              </Button>
               <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-                <Link to="/subscribe" onClick={() => setMobileMenuOpen(false)}>
-                  시작하기
+                <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
+                  문의
                 </Link>
               </Button>
             </div>

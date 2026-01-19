@@ -166,10 +166,10 @@ const About = () => {
             지금 바로 AI 학습을 시작하세요. KAEC가 함께합니다.
           </p>
           <a
-            href="/"
+            href="/contact"
             className="inline-flex items-center justify-center px-8 py-4 bg-accent text-accent-foreground font-semibold rounded-xl hover:bg-accent/90 transition-colors"
           >
-            시작하기
+            문의하기
           </a>
         </div>
       </section>
