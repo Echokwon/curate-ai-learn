@@ -1,19 +1,23 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { Newspaper } from "lucide-react";
+import { Newspaper, ChevronLeft, ChevronRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import { NewsCard } from "@/components/news/NewsCard";
 import { NewsFilters } from "@/components/news/NewsFilters";
 import { useNews } from "@/hooks/useNews";
 import { type NewsTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
+
+const ITEMS_PER_PAGE = 6;
 
 export default function News() {
   const [activeTab, setActiveTab] = useState<NewsTab>('today');
   const [search, setSearch] = useState('');
   const [topic, setTopic] = useState<NewsTopic | 'all'>('all');
   const [difficulty, setDifficulty] = useState<DifficultyLevel | 'all'>('all');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { data: allNews, isLoading } = useNews();
 
@@ -31,6 +35,64 @@ export default function News() {
       return matchesTab && matchesTopic && matchesDifficulty && matchesSearch;
     });
   }, [allNews, activeTab, topic, difficulty, search]);
+
+  const totalPages = Math.ceil(filteredNews.length / ITEMS_PER_PAGE);
+  
+  const paginatedNews = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filteredNews.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredNews, currentPage]);
+
+  // Reset to page 1 when filters change
+  const handleTabChange = (tab: NewsTab) => {
+    setActiveTab(tab);
+    setCurrentPage(1);
+  };
+
+  const handleFilterChange = <T,>(setter: React.Dispatch<React.SetStateAction<T>>) => (value: T) => {
+    setter(value);
+    setCurrentPage(1);
+  };
+
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderPageNumbers = () => {
+    const pages: (number | 'ellipsis')[] = [];
+    
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      pages.push(1);
+      
+      if (currentPage > 3) {
+        pages.push('ellipsis');
+      }
+      
+      const start = Math.max(2, currentPage - 1);
+      const end = Math.min(totalPages - 1, currentPage + 1);
+      
+      for (let i = start; i <= end; i++) {
+        if (!pages.includes(i)) {
+          pages.push(i);
+        }
+      }
+      
+      if (currentPage < totalPages - 2) {
+        pages.push('ellipsis');
+      }
+      
+      if (!pages.includes(totalPages)) {
+        pages.push(totalPages);
+      }
+    }
+    
+    return pages;
+  };
 
   return (
     <>
@@ -58,7 +120,7 @@ export default function News() {
         {/* Main Content */}
         <section className="py-8">
           <div className="container-kaec">
-            <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as NewsTab)} className="space-y-6">
+            <Tabs value={activeTab} onValueChange={(v) => handleTabChange(v as NewsTab)} className="space-y-6">
               <TabsList className="grid w-full grid-cols-3 max-w-md">
                 <TabsTrigger value="today">오늘의 핵심</TabsTrigger>
                 <TabsTrigger value="weekly">주간 정리</TabsTrigger>
@@ -68,12 +130,19 @@ export default function News() {
               {/* Filters */}
               <NewsFilters
                 search={search}
-                onSearchChange={setSearch}
+                onSearchChange={handleFilterChange(setSearch)}
                 topic={topic}
-                onTopicChange={setTopic}
+                onTopicChange={handleFilterChange(setTopic)}
                 difficulty={difficulty}
-                onDifficultyChange={setDifficulty}
+                onDifficultyChange={handleFilterChange(setDifficulty)}
               />
+
+              {/* Results Count */}
+              {!isLoading && filteredNews.length > 0 && (
+                <div className="text-sm text-muted-foreground">
+                  총 {filteredNews.length}개의 뉴스 중 {((currentPage - 1) * ITEMS_PER_PAGE) + 1}-{Math.min(currentPage * ITEMS_PER_PAGE, filteredNews.length)}번째
+                </div>
+              )}
 
               {/* News List */}
               <div className="space-y-4">
@@ -81,16 +150,59 @@ export default function News() {
                   Array.from({ length: 4 }).map((_, i) => (
                     <Skeleton key={i} className="h-40 w-full" />
                   ))
-                ) : filteredNews.length === 0 ? (
+                ) : paginatedNews.length === 0 ? (
                   <div className="text-center py-12 text-muted-foreground">
                     해당 조건에 맞는 뉴스가 없습니다.
                   </div>
                 ) : (
-                  filteredNews.map((news) => (
+                  paginatedNews.map((news) => (
                     <NewsCard key={news.id} news={news} />
                   ))
                 )}
               </div>
+
+              {/* Pagination */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-1 pt-6">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => goToPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="h-9 w-9"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </Button>
+
+                  {renderPageNumbers().map((page, index) =>
+                    page === 'ellipsis' ? (
+                      <span key={`ellipsis-${index}`} className="px-2 text-muted-foreground">
+                        ...
+                      </span>
+                    ) : (
+                      <Button
+                        key={page}
+                        variant={currentPage === page ? "default" : "outline"}
+                        size="icon"
+                        onClick={() => goToPage(page)}
+                        className="h-9 w-9"
+                      >
+                        {page}
+                      </Button>
+                    )
+                  )}
+
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => goToPage(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="h-9 w-9"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              )}
             </Tabs>
           </div>
         </section>
