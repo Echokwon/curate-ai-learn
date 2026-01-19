@@ -41,13 +41,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2 } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon } from "lucide-react";
 import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
 import { getDifficultyColor, Video } from "@/hooks/useVideos";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
+import { NewsManager } from "@/components/cms/NewsManager";
+import { useAllNews } from "@/hooks/useNewsAdmin";
 
 const difficulties = ["입문", "기초", "실전", "심화"] as const;
 
@@ -59,7 +62,8 @@ function extractYouTubeId(url: string): string | null {
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<"kaec" | "ai">("kaec");
+  const [mainTab, setMainTab] = useState<"videos" | "news">("videos");
+  const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -74,9 +78,10 @@ const CmsDashboard = () => {
 
   const { data: kaecVideos = [], isLoading: kaecLoading } = useKaecPickVideos(100);
   const { data: aiVideos = [], isLoading: aiLoading } = useAiRecommendedVideos(100);
+  const { data: newsList = [] } = useAllNews();
 
-  const videos = activeTab === "kaec" ? kaecVideos : aiVideos;
-  const isLoading = activeTab === "kaec" ? kaecLoading : aiLoading;
+  const videos = activeVideoTab === "kaec" ? kaecVideos : aiVideos;
+  const isLoading = activeVideoTab === "kaec" ? kaecLoading : aiLoading;
 
   const handleAddVideo = async () => {
     if (!newVideo.youtubeUrl || !newVideo.title) {
@@ -174,13 +179,27 @@ const CmsDashboard = () => {
         <div className="gradient-navy py-8">
           <div className="container-kaec">
             <h1 className="text-3xl font-bold text-white mb-2">CMS 대시보드</h1>
-            <p className="text-white/80">KAEC Pick 및 AI 추천 영상을 관리합니다.</p>
+            <p className="text-white/80">KAEC 콘텐츠를 관리합니다.</p>
           </div>
         </div>
 
         <div className="container-kaec py-8">
+          {/* Main Tabs */}
+          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news")} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-2 max-w-md">
+              <TabsTrigger value="videos" className="gap-2">
+                <VideoIcon className="h-4 w-4" />
+                영상 관리
+              </TabsTrigger>
+              <TabsTrigger value="news" className="gap-2">
+                <Newspaper className="h-4 w-4" />
+                뉴스 관리
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="videos" className="space-y-6">
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -212,11 +231,25 @@ const CmsDashboard = () => {
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">
-                  전체 영상
+                  AI News
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <span className="text-2xl font-bold">{kaecVideos.length + aiVideos.length}</span>
+                <div className="flex items-center gap-2">
+                  <Newspaper className="h-5 w-5 text-emerald-500" />
+                  <span className="text-2xl font-bold">{newsList.length}</span>
+                  <span className="text-muted-foreground">개</span>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  전체 콘텐츠
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <span className="text-2xl font-bold">{kaecVideos.length + aiVideos.length + newsList.length}</span>
                 <span className="text-muted-foreground ml-1">개</span>
               </CardContent>
             </Card>
@@ -228,24 +261,24 @@ const CmsDashboard = () => {
               <div className="flex items-center justify-between">
                 <div className="flex gap-2">
                   <Button
-                    variant={activeTab === "kaec" ? "default" : "outline"}
+                    variant={activeVideoTab === "kaec" ? "default" : "outline"}
                     size="sm"
-                    onClick={() => setActiveTab("kaec")}
+                    onClick={() => setActiveVideoTab("kaec")}
                   >
                     <Sparkles className="h-4 w-4 mr-2" />
                     KAEC Pick
                   </Button>
                   <Button
-                    variant={activeTab === "ai" ? "default" : "outline"}
+                    variant={activeVideoTab === "ai" ? "default" : "outline"}
                     size="sm"
-                    onClick={() => setActiveTab("ai")}
+                    onClick={() => setActiveVideoTab("ai")}
                   >
                     <Bot className="h-4 w-4 mr-2" />
                     AI 추천
                   </Button>
                 </div>
 
-                {activeTab === "kaec" && (
+                {activeVideoTab === "kaec" && (
                   <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
                     <DialogTrigger asChild>
                       <Button>
@@ -461,6 +494,12 @@ const CmsDashboard = () => {
               )}
             </CardContent>
           </Card>
+            </TabsContent>
+
+            <TabsContent value="news">
+              <NewsManager />
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </Layout>
