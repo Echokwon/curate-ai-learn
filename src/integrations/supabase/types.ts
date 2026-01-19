@@ -47,6 +47,77 @@ export type Database = {
         }
         Relationships: []
       }
+      inquiry_board: {
+        Row: {
+          author_email: string
+          author_name: string
+          content: string
+          created_at: string
+          id: string
+          is_answered: boolean
+          password: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author_email: string
+          author_name: string
+          content: string
+          created_at?: string
+          id?: string
+          is_answered?: boolean
+          password: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_email?: string
+          author_name?: string
+          content?: string
+          created_at?: string
+          id?: string
+          is_answered?: boolean
+          password?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      inquiry_replies: {
+        Row: {
+          author_name: string
+          content: string
+          created_at: string
+          id: string
+          inquiry_id: string
+          is_admin: boolean
+        }
+        Insert: {
+          author_name: string
+          content: string
+          created_at?: string
+          id?: string
+          inquiry_id: string
+          is_admin?: boolean
+        }
+        Update: {
+          author_name?: string
+          content?: string
+          created_at?: string
+          id?: string
+          inquiry_id?: string
+          is_admin?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inquiry_replies_inquiry_id_fkey"
+            columns: ["inquiry_id"]
+            isOneToOne: false
+            referencedRelation: "inquiry_board"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       news: {
         Row: {
           content_points: string[]

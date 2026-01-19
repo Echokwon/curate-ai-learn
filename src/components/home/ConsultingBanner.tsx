@@ -38,7 +38,7 @@ export const ConsultingBanner = () => {
               className="bg-accent text-accent-foreground hover:bg-accent/90"
               asChild
             >
-              <Link to="/contact">
+              <Link to="/contact-select">
                 문의하기
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
