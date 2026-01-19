@@ -50,6 +50,7 @@ import {
   useDeleteNews, 
   type NewsFormData,
   type NewsDbItem,
+  type NewsSourceType,
   dbToDifficulty 
 } from "@/hooks/useNewsAdmin";
 import { topicLabels, type NewsTopic, type NewsTab, type DifficultyLevel } from "@/data/dummyNews";
@@ -59,6 +60,10 @@ const tabs: { value: NewsTab; label: string }[] = [
   { value: "today", label: "오늘의 핵심" },
   { value: "weekly", label: "주간 정리" },
   { value: "tools", label: "툴/업데이트" },
+];
+const sourceTypes: { value: NewsSourceType; label: string }[] = [
+  { value: "kaec_pick", label: "KAEC PICK" },
+  { value: "ai_auto", label: "AI 추천" },
 ];
 
 const topicOptions = Object.entries(topicLabels) as [NewsTopic, string][];
@@ -78,6 +83,7 @@ const emptyFormData: NewsFormData = {
   kaec_comment_impact: "",
   kaec_comment_action: "",
   display_tab: "today",
+  source_type: "kaec_pick",
 };
 
 const tabColors: Record<NewsTab, string> = {
@@ -121,6 +127,7 @@ export function NewsManager() {
       kaec_comment_impact: news.kaec_comment_impact,
       kaec_comment_action: news.kaec_comment_action,
       display_tab: news.display_tab,
+      source_type: news.source_type || "kaec_pick",
     });
     setIsAddDialogOpen(true);
   };
@@ -265,6 +272,24 @@ export function NewsManager() {
                       </SelectContent>
                     </Select>
                   </div>
+                </div>
+
+                {/* Source Type */}
+                <div>
+                  <Label>출처 타입 *</Label>
+                  <Select
+                    value={formData.source_type}
+                    onValueChange={(v) => setFormData(prev => ({ ...prev, source_type: v as NewsSourceType }))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {sourceTypes.map((s) => (
+                        <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {/* Date & Read Time */}
