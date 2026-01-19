@@ -40,99 +40,89 @@ const DifficultyTabContent = ({ difficulty, onNextTab, isLast }: DifficultyTabCo
   const info = difficultyInfo[difficulty];
 
   return (
-    <div className="mt-0">
-      {/* Difficulty Header */}
-      <div className="bg-muted/30 border border-border rounded-xl p-6 mb-8">
-        <div className="flex items-start gap-4">
-          <div className={`w-12 h-12 rounded-xl bg-background flex items-center justify-center ${info.color}`}>
+    <div>
+      {/* Difficulty Header - Compact */}
+      <div className="bg-muted/30 border border-border rounded-lg p-4 mb-4">
+        <div className="flex items-center gap-3">
+          <div className={`w-10 h-10 rounded-lg bg-background flex items-center justify-center ${info.color}`}>
             {info.icon}
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold text-foreground mb-1">
-              {difficulty} 단계
-            </h2>
-            <p className="text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-bold text-foreground">
+                {difficulty} 단계
+              </h2>
+              <span className="text-xs text-primary font-medium bg-primary/10 px-2 py-0.5 rounded-full">
+                {videos.length}개 영상
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground line-clamp-1">
               {info.description}
-            </p>
-            <p className="text-sm text-primary mt-2 font-medium">
-              📚 총 {videos.length}개 영상
             </p>
           </div>
         </div>
       </div>
 
-      {/* Video List with Order */}
+      {/* Video Grid - Compact */}
       {isLoading ? (
-        <div className="space-y-6">
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className="flex gap-4 items-start">
-              <Skeleton className="w-10 h-10 rounded-full" />
-              <div className="flex-1 space-y-3">
-                <Skeleton className="aspect-video max-w-2xl rounded-lg" />
-                <Skeleton className="h-4 w-3/4 max-w-md" />
-              </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="space-y-2">
+              <Skeleton className="aspect-video rounded-lg" />
+              <Skeleton className="h-4 w-3/4" />
             </div>
           ))}
         </div>
       ) : videos.length > 0 ? (
-        <div className="space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {videos.map((video, index) => (
-            <div key={video.id} className="flex gap-4 items-start">
-              {/* Order Number */}
-              <div className="flex flex-col items-center">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
-                  difficulty === "입문" ? "bg-difficulty-beginner" :
-                  difficulty === "기초" ? "bg-difficulty-basic" :
-                  difficulty === "실전" ? "bg-difficulty-practical" :
-                  "bg-difficulty-advanced"
-                }`}>
-                  {index + 1}
-                </div>
-                {index < videos.length - 1 && (
-                  <div className="w-0.5 h-full min-h-[200px] bg-border mt-2" />
-                )}
+            <div key={video.id} className="relative">
+              {/* Order Badge */}
+              <div className={`absolute -top-2 -left-2 z-10 w-6 h-6 rounded-full flex items-center justify-center text-xs text-white font-bold shadow-md ${
+                difficulty === "입문" ? "bg-difficulty-beginner" :
+                difficulty === "기초" ? "bg-difficulty-basic" :
+                difficulty === "실전" ? "bg-difficulty-practical" :
+                "bg-difficulty-advanced"
+              }`}>
+                {index + 1}
               </div>
-
-              {/* Video Card */}
-              <div className="flex-1 pb-6">
-                <VideoCard video={video} className="max-w-2xl" />
-              </div>
+              <VideoCard video={video} />
             </div>
           ))}
         </div>
       ) : (
-        <p className="text-center text-muted-foreground py-8">
+        <p className="text-center text-muted-foreground py-6 text-sm">
           이 난이도의 영상이 아직 없습니다.
         </p>
       )}
 
-      {/* Next Step CTA */}
-      {!isLast && (
-        <div className="mt-8 p-6 bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 rounded-xl text-center">
-          <p className="text-muted-foreground mb-3">
+      {/* Next Step CTA - Compact */}
+      {!isLast && videos.length > 0 && (
+        <div className="mt-4 p-4 bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 rounded-lg flex items-center justify-between">
+          <p className="text-sm text-muted-foreground">
             {difficulty} 단계를 완료하셨나요?
           </p>
           <button
             onClick={onNextTab}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
           >
-            다음 단계로 이동
-            <Rocket className="w-4 h-4" />
+            다음 단계
+            <Rocket className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
-      {isLast && (
-        <div className="mt-8 p-6 bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/30 rounded-xl text-center">
-          <Crown className="w-12 h-12 text-primary mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-foreground mb-2">
-            축하합니다! 🎉
-          </h3>
-          <p className="text-muted-foreground mb-4">
-            모든 단계를 완료하면 AI 전문가로 거듭날 수 있습니다.
-            <br />
-            더 깊이 있는 학습을 원하시면 KAEC 교육 프로그램을 확인해보세요.
-          </p>
+      {isLast && videos.length > 0 && (
+        <div className="mt-4 p-4 bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/30 rounded-lg flex items-center gap-3">
+          <Crown className="w-8 h-8 text-primary flex-shrink-0" />
+          <div>
+            <h3 className="text-sm font-bold text-foreground">
+              축하합니다! 🎉 모든 단계를 완료하면 AI 전문가로 거듭날 수 있습니다.
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              더 깊이 있는 학습을 원하시면 KAEC 교육 프로그램을 확인해보세요.
+            </p>
+          </div>
         </div>
       )}
     </div>
@@ -152,35 +142,35 @@ const Roadmap = () => {
   return (
     <Layout>
       <div className="bg-gradient-to-b from-primary/5 to-background">
-        {/* Hero Section */}
-        <div className="container-custom py-12 md:py-16">
+        {/* Hero Section - Compact */}
+        <div className="container-custom py-6 md:py-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Map className="w-6 h-6 text-primary" />
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <Map className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+              <h1 className="text-xl md:text-2xl font-bold text-foreground">
                 AI 학습 로드맵
               </h1>
-              <p className="text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 단계별로 체계적으로 AI를 학습하세요
               </p>
             </div>
           </div>
 
-          {/* Progress Indicator */}
-          <div className="flex items-center gap-2 mt-8 mb-8 overflow-x-auto pb-2">
+          {/* Progress Indicator - Compact */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-2">
             {difficultyOrder.map((diff, index) => (
               <div key={diff} className="flex items-center">
                 <button
                   onClick={() => setActiveTab(diff)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap ${
                     activeTab === diff
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground hover:bg-muted/80"
                   }`}
                 >
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
                     activeTab === diff ? "bg-white/20" : "bg-background"
                   }`}>
                     {index + 1}
@@ -188,7 +178,7 @@ const Roadmap = () => {
                   {diff}
                 </button>
                 {index < difficultyOrder.length - 1 && (
-                  <div className="w-8 h-0.5 bg-border mx-1" />
+                  <div className="w-4 h-0.5 bg-border mx-0.5" />
                 )}
               </div>
             ))}
@@ -196,8 +186,8 @@ const Roadmap = () => {
         </div>
       </div>
 
-      {/* Content Section */}
-      <div className="container-custom py-8 pb-16">
+      {/* Content Section - Compact */}
+      <div className="container-custom py-4 pb-8">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as Video["difficulty"])}>
           <TabsList className="hidden">
             {difficultyOrder.map((diff) => (
@@ -208,7 +198,7 @@ const Roadmap = () => {
           </TabsList>
 
           {difficultyOrder.map((difficulty, index) => (
-            <TabsContent key={difficulty} value={difficulty}>
+            <TabsContent key={difficulty} value={difficulty} className="mt-0">
               <DifficultyTabContent 
                 difficulty={difficulty}
                 onNextTab={handleNextTab}
