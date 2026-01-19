@@ -3,21 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { type NewsTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
 
-type DatabaseDifficulty = 'beginner' | 'basic' | 'practical' | 'advanced';
-
-const difficultyToDb: Record<DifficultyLevel, DatabaseDifficulty> = {
-  '입문': 'beginner',
-  '기초': 'basic',
-  '실전': 'practical',
-  '심화': 'advanced',
-};
-
-const dbToDifficulty: Record<DatabaseDifficulty, DifficultyLevel> = {
-  beginner: '입문',
-  basic: '기초',
-  practical: '실전',
-  advanced: '심화',
-};
+// Database enum uses Korean values directly: "입문" | "기초" | "실전" | "심화"
+type DatabaseDifficulty = DifficultyLevel;
 
 export type NewsSourceType = 'kaec_pick' | 'ai_auto';
 
@@ -87,7 +74,7 @@ export function useAddNews() {
         content_points: formData.content_points,
         thumbnail_url: formData.thumbnail_url || null,
         topic: formData.topic,
-        difficulty: difficultyToDb[formData.difficulty] as any,
+        difficulty: formData.difficulty,
         published_at: formData.published_at,
         read_time_minutes: formData.read_time_minutes,
         source_name: formData.source_name,
@@ -127,7 +114,7 @@ export function useUpdateNews() {
           content_points: formData.content_points,
           thumbnail_url: formData.thumbnail_url || null,
           topic: formData.topic,
-          difficulty: difficultyToDb[formData.difficulty] as any,
+          difficulty: formData.difficulty,
           published_at: formData.published_at,
           read_time_minutes: formData.read_time_minutes,
           source_name: formData.source_name,
@@ -175,4 +162,4 @@ export function useDeleteNews() {
   });
 }
 
-export { dbToDifficulty, difficultyToDb };
+

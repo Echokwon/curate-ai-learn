@@ -41,7 +41,6 @@ import {
   useDeleteNews, 
   type NewsFormData,
   type NewsDbItem,
-  dbToDifficulty 
 } from "@/hooks/useNewsAdmin";
 import { topicLabels, type NewsTab } from "@/data/dummyNews";
 import { supabase } from "@/integrations/supabase/client";
@@ -253,7 +252,7 @@ export function NewsManager() {
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline" className="text-xs">
-                        {dbToDifficulty[news.difficulty]}
+                        {news.difficulty}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
