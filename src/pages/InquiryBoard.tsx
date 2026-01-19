@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,10 +26,12 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Upload, Eye, Heart, Paperclip, X } from "lucide-react";
+import { Upload, Eye, Heart, Paperclip, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { format } from "date-fns";
 import { ko } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
+
+const ITEMS_PER_PAGE = 10;
 
 // Form schema
 const inquirySchema = z.object({
@@ -58,6 +60,7 @@ const InquiryBoard = () => {
   const [isWriting, setIsWriting] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -316,83 +319,133 @@ const InquiryBoard = () => {
           )}
 
           {/* Inquiry Table */}
-          <div className="bg-card rounded-xl border border-border overflow-hidden">
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-muted/50">
-                  <TableHead className="w-16 text-center">번호</TableHead>
-                  <TableHead>제목</TableHead>
-                  <TableHead className="w-24 text-center">글쓴이</TableHead>
-                  <TableHead className="w-28 text-center">작성일</TableHead>
-                  <TableHead className="w-16 text-center">조회</TableHead>
-                  <TableHead className="w-16 text-center">좋아요</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {isLoading ? (
-                  Array.from({ length: 5 }).map((_, i) => (
-                    <TableRow key={i}>
-                      <TableCell><Skeleton className="h-4 w-8 mx-auto" /></TableCell>
-                      <TableCell><Skeleton className="h-4 w-full" /></TableCell>
-                      <TableCell><Skeleton className="h-4 w-16 mx-auto" /></TableCell>
-                      <TableCell><Skeleton className="h-4 w-20 mx-auto" /></TableCell>
-                      <TableCell><Skeleton className="h-4 w-8 mx-auto" /></TableCell>
-                      <TableCell><Skeleton className="h-4 w-8 mx-auto" /></TableCell>
-                    </TableRow>
-                  ))
-                ) : inquiries.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center py-16 text-muted-foreground">
-                      등록된 문의가 없습니다.
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  inquiries.map((inquiry, index) => (
-                    <TableRow 
-                      key={inquiry.id} 
-                      className="cursor-pointer hover:bg-muted/50 transition-colors"
-                      onClick={() => handleRowClick(inquiry)}
+          {(() => {
+            const totalPages = Math.ceil(inquiries.length / ITEMS_PER_PAGE);
+            const paginatedInquiries = inquiries.slice(
+              (currentPage - 1) * ITEMS_PER_PAGE,
+              currentPage * ITEMS_PER_PAGE
+            );
+            const startNumber = inquiries.length - (currentPage - 1) * ITEMS_PER_PAGE;
+
+            return (
+              <>
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-muted/50">
+                        <TableHead className="w-20 text-center">번호</TableHead>
+                        <TableHead>제목</TableHead>
+                        <TableHead className="w-28 text-center">글쓴이</TableHead>
+                        <TableHead className="w-32 text-center">작성일</TableHead>
+                        <TableHead className="w-24 text-center">조회수</TableHead>
+                        <TableHead className="w-24 text-center">좋아요</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {isLoading ? (
+                        Array.from({ length: 5 }).map((_, i) => (
+                          <TableRow key={i}>
+                            <TableCell><Skeleton className="h-4 w-10 mx-auto" /></TableCell>
+                            <TableCell><Skeleton className="h-4 w-full" /></TableCell>
+                            <TableCell><Skeleton className="h-4 w-16 mx-auto" /></TableCell>
+                            <TableCell><Skeleton className="h-4 w-20 mx-auto" /></TableCell>
+                            <TableCell><Skeleton className="h-4 w-12 mx-auto" /></TableCell>
+                            <TableCell><Skeleton className="h-4 w-12 mx-auto" /></TableCell>
+                          </TableRow>
+                        ))
+                      ) : inquiries.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={6} className="text-center py-16 text-muted-foreground">
+                            등록된 문의가 없습니다.
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        paginatedInquiries.map((inquiry, index) => (
+                          <TableRow 
+                            key={inquiry.id} 
+                            className="cursor-pointer hover:bg-muted/50 transition-colors"
+                            onClick={() => handleRowClick(inquiry)}
+                          >
+                            <TableCell className="text-center text-muted-foreground">
+                              {startNumber - index}
+                            </TableCell>
+                            <TableCell>
+                              <div className="flex items-center gap-2">
+                                <span className="font-medium hover:text-primary transition-colors">
+                                  {inquiry.title}
+                                </span>
+                                {inquiry.attachment_url && (
+                                  <Paperclip className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                                )}
+                                {inquiry.is_answered && (
+                                  <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded flex-shrink-0">
+                                    답변완료
+                                  </span>
+                                )}
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-center">{inquiry.author_name}</TableCell>
+                            <TableCell className="text-center text-muted-foreground text-sm">
+                              {format(new Date(inquiry.created_at), "yyyy.MM.dd", { locale: ko })}
+                            </TableCell>
+                            <TableCell className="text-center">
+                              <div className="flex items-center justify-center gap-1.5 text-muted-foreground">
+                                <Eye className="w-4 h-4" />
+                                <span>{inquiry.view_count}</span>
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-center">
+                              <div className="flex items-center justify-center gap-1.5 text-muted-foreground">
+                                <Heart className="w-4 h-4" />
+                                <span>{inquiry.like_count}</span>
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </Table>
+                </div>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-center gap-2 mt-6">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                      disabled={currentPage === 1}
+                      className="h-9 w-9"
                     >
-                      <TableCell className="text-center text-muted-foreground">
-                        {inquiries.length - index}
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium hover:text-primary transition-colors">
-                            {inquiry.title}
-                          </span>
-                          {inquiry.attachment_url && (
-                            <Paperclip className="w-4 h-4 text-muted-foreground" />
-                          )}
-                          {inquiry.is_answered && (
-                            <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded">
-                              답변완료
-                            </span>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-center">{inquiry.author_name}</TableCell>
-                      <TableCell className="text-center text-muted-foreground text-sm">
-                        {format(new Date(inquiry.created_at), "yyyy.MM.dd", { locale: ko })}
-                      </TableCell>
-                      <TableCell className="text-center">
-                        <div className="flex items-center justify-center gap-1 text-muted-foreground">
-                          <Eye className="w-3.5 h-3.5" />
-                          <span className="text-sm">{inquiry.view_count}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-center">
-                        <div className="flex items-center justify-center gap-1 text-muted-foreground">
-                          <Heart className="w-3.5 h-3.5" />
-                          <span className="text-sm">{inquiry.like_count}</span>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))
+                      <ChevronLeft className="h-4 w-4" />
+                    </Button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                      <Button
+                        key={page}
+                        variant={currentPage === page ? "default" : "outline"}
+                        size="icon"
+                        onClick={() => setCurrentPage(page)}
+                        className="h-9 w-9"
+                      >
+                        {page}
+                      </Button>
+                    ))}
+
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                      disabled={currentPage === totalPages}
+                      className="h-9 w-9"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                  </div>
                 )}
-              </TableBody>
-            </Table>
-          </div>
+              </>
+            );
+          })()}
         </div>
       </section>
     </Layout>
