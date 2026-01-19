@@ -61,6 +61,7 @@ export type Database = {
           read_time_minutes: number
           related_news_ids: string[]
           source_name: string
+          source_type: string
           source_url: string | null
           summary: string
           thumbnail_url: string | null
@@ -81,6 +82,7 @@ export type Database = {
           read_time_minutes?: number
           related_news_ids?: string[]
           source_name?: string
+          source_type?: string
           source_url?: string | null
           summary: string
           thumbnail_url?: string | null
@@ -101,6 +103,7 @@ export type Database = {
           read_time_minutes?: number
           related_news_ids?: string[]
           source_name?: string
+          source_type?: string
           source_url?: string | null
           summary?: string
           thumbnail_url?: string | null
