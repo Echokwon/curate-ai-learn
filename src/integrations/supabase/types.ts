@@ -47,6 +47,69 @@ export type Database = {
         }
         Relationships: []
       }
+      news: {
+        Row: {
+          content_points: string[]
+          created_at: string
+          difficulty: Database["public"]["Enums"]["difficulty_level"]
+          display_tab: Database["public"]["Enums"]["news_tab"]
+          id: string
+          kaec_comment_action: string
+          kaec_comment_impact: string
+          kaec_comment_importance: string
+          published_at: string
+          read_time_minutes: number
+          related_news_ids: string[]
+          source_name: string
+          source_url: string | null
+          summary: string
+          thumbnail_url: string | null
+          title: string
+          topic: Database["public"]["Enums"]["news_topic"]
+          updated_at: string
+        }
+        Insert: {
+          content_points?: string[]
+          created_at?: string
+          difficulty: Database["public"]["Enums"]["difficulty_level"]
+          display_tab?: Database["public"]["Enums"]["news_tab"]
+          id?: string
+          kaec_comment_action: string
+          kaec_comment_impact: string
+          kaec_comment_importance: string
+          published_at?: string
+          read_time_minutes?: number
+          related_news_ids?: string[]
+          source_name?: string
+          source_url?: string | null
+          summary: string
+          thumbnail_url?: string | null
+          title: string
+          topic: Database["public"]["Enums"]["news_topic"]
+          updated_at?: string
+        }
+        Update: {
+          content_points?: string[]
+          created_at?: string
+          difficulty?: Database["public"]["Enums"]["difficulty_level"]
+          display_tab?: Database["public"]["Enums"]["news_tab"]
+          id?: string
+          kaec_comment_action?: string
+          kaec_comment_impact?: string
+          kaec_comment_importance?: string
+          published_at?: string
+          read_time_minutes?: number
+          related_news_ids?: string[]
+          source_name?: string
+          source_url?: string | null
+          summary?: string
+          thumbnail_url?: string | null
+          title?: string
+          topic?: Database["public"]["Enums"]["news_topic"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       videos: {
         Row: {
           ai_reason: string | null
@@ -128,6 +191,16 @@ export type Database = {
     }
     Enums: {
       difficulty_level: "입문" | "기초" | "실전" | "심화"
+      news_tab: "today" | "weekly" | "tools"
+      news_topic:
+        | "generative_ai"
+        | "work_automation"
+        | "policy"
+        | "tools"
+        | "prompt"
+        | "video_ai"
+        | "education"
+        | "research"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -256,6 +329,17 @@ export const Constants = {
   public: {
     Enums: {
       difficulty_level: ["입문", "기초", "실전", "심화"],
+      news_tab: ["today", "weekly", "tools"],
+      news_topic: [
+        "generative_ai",
+        "work_automation",
+        "policy",
+        "tools",
+        "prompt",
+        "video_ai",
+        "education",
+        "research",
+      ],
     },
   },
 } as const
