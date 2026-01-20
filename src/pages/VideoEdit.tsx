@@ -47,6 +47,7 @@ const VideoEdit = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [newTag, setNewTag] = useState("");
+  const [thumbnailKey, setThumbnailKey] = useState(Date.now());
 
   useEffect(() => {
     if (video) {
@@ -69,7 +70,7 @@ const VideoEdit = () => {
     
     const videoId = extractYouTubeId(url);
     if (videoId && url !== video?.youtubeUrl) {
-      // Update thumbnail automatically
+      setThumbnailKey(Date.now());
       toast({
         title: "영상 URL 변경됨",
         description: "저장 시 썸네일이 자동으로 업데이트됩니다.",
@@ -465,8 +466,8 @@ const VideoEdit = () => {
                 <CardContent>
                   {previewVideoId ? (
                     <img
-                      key={previewVideoId}
-                      src={`${getYouTubeThumbnail(previewVideoId)}?t=${Date.now()}`}
+                      key={`${previewVideoId}-${thumbnailKey}`}
+                      src={`${getYouTubeThumbnail(previewVideoId)}?t=${thumbnailKey}`}
                       alt="Thumbnail preview"
                       className="w-full rounded-lg"
                     />
