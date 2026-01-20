@@ -66,6 +66,7 @@ const CmsDashboard = () => {
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
+  const [isFetchingMetadata, setIsFetchingMetadata] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const [newVideo, setNewVideo] = useState({
@@ -73,8 +74,10 @@ const CmsDashboard = () => {
     title: "",
     channelName: "",
     duration: "",
+    durationSeconds: 0,
     difficulty: "입문" as Video["difficulty"],
   });
+  const [metadataFetched, setMetadataFetched] = useState(false);
 
   const { data: kaecVideos = [], isLoading: kaecLoading } = useKaecPickVideos(100);
   const { data: aiVideos = [], isLoading: aiLoading } = useAiRecommendedVideos(100);
@@ -83,11 +86,63 @@ const CmsDashboard = () => {
   const videos = activeVideoTab === "kaec" ? kaecVideos : aiVideos;
   const isLoading = activeVideoTab === "kaec" ? kaecLoading : aiLoading;
 
+  const fetchYouTubeMetadata = async (url: string) => {
+    const videoId = extractYouTubeId(url);
+    if (!videoId) return;
+
+    setIsFetchingMetadata(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('fetch-youtube-metadata', {
+        body: { url }
+      });
+
+      if (error) throw error;
+
+      if (data?.success && data.data) {
+        setNewVideo(prev => ({
+          ...prev,
+          title: data.data.title || prev.title,
+          channelName: data.data.channelName || prev.channelName,
+          duration: data.data.duration || prev.duration,
+          durationSeconds: data.data.durationSeconds || 0,
+        }));
+        setMetadataFetched(true);
+        
+        if (!data.data.needsManualInput) {
+          toast({
+            title: "메타데이터 로드 완료",
+            description: "YouTube에서 영상 정보를 가져왔습니다.",
+          });
+        }
+      }
+    } catch (error) {
+      console.error("Fetch metadata error:", error);
+      toast({
+        title: "메타데이터 로드 실패",
+        description: "영상 정보를 가져오지 못했습니다. 수동으로 입력해주세요.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsFetchingMetadata(false);
+    }
+  };
+
+  const handleUrlChange = (url: string) => {
+    setNewVideo(prev => ({ ...prev, youtubeUrl: url }));
+    setMetadataFetched(false);
+    
+    // Auto-fetch metadata when valid URL is entered
+    const videoId = extractYouTubeId(url);
+    if (videoId) {
+      fetchYouTubeMetadata(url);
+    }
+  };
+
   const handleAddVideo = async () => {
-    if (!newVideo.youtubeUrl || !newVideo.title) {
+    if (!newVideo.youtubeUrl) {
       toast({
         title: "필수 정보 누락",
-        description: "유튜브 URL과 제목은 필수입니다.",
+        description: "유튜브 URL은 필수입니다.",
         variant: "destructive",
       });
       return;
@@ -107,11 +162,12 @@ const CmsDashboard = () => {
     try {
       const { error } = await supabase.from("videos").insert({
         source_type: "kaec_pick",
-        title: newVideo.title,
+        title: newVideo.title || "제목 없음",
         youtube_url: newVideo.youtubeUrl,
         youtube_id: videoId,
         channel_name: newVideo.channelName || "Unknown",
         duration: newVideo.duration || "0:00",
+        duration_seconds: newVideo.durationSeconds || null,
         difficulty: newVideo.difficulty,
         thumbnail_url: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
         summary: "",
@@ -134,8 +190,10 @@ const CmsDashboard = () => {
         title: "",
         channelName: "",
         duration: "",
+        durationSeconds: 0,
         difficulty: "입문",
       });
+      setMetadataFetched(false);
     } catch (error) {
       console.error("Add video error:", error);
       toast({
@@ -293,52 +351,46 @@ const CmsDashboard = () => {
                       <div className="space-y-4 py-4">
                         <div>
                           <Label htmlFor="youtubeUrl">유튜브 URL *</Label>
-                          <Input
-                            id="youtubeUrl"
-                            value={newVideo.youtubeUrl}
-                            onChange={(e) =>
-                              setNewVideo((prev) => ({ ...prev, youtubeUrl: e.target.value }))
-                            }
-                            placeholder="https://www.youtube.com/watch?v=..."
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="title">제목 *</Label>
-                          <Input
-                            id="title"
-                            value={newVideo.title}
-                            onChange={(e) =>
-                              setNewVideo((prev) => ({ ...prev, title: e.target.value }))
-                            }
-                            placeholder="영상 제목"
-                          />
-                        </div>
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <Label htmlFor="channelName">채널명</Label>
+                          <div className="relative">
                             <Input
-                              id="channelName"
-                              value={newVideo.channelName}
-                              onChange={(e) =>
-                                setNewVideo((prev) => ({ ...prev, channelName: e.target.value }))
-                              }
-                              placeholder="채널명"
+                              id="youtubeUrl"
+                              value={newVideo.youtubeUrl}
+                              onChange={(e) => handleUrlChange(e.target.value)}
+                              placeholder="https://www.youtube.com/watch?v=..."
                             />
+                            {isFetchingMetadata && (
+                              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-muted-foreground" />
+                            )}
                           </div>
-                          <div>
-                            <Label htmlFor="duration">재생시간</Label>
-                            <Input
-                              id="duration"
-                              value={newVideo.duration}
-                              onChange={(e) =>
-                                setNewVideo((prev) => ({ ...prev, duration: e.target.value }))
-                              }
-                              placeholder="10:30"
-                            />
-                          </div>
+                          {metadataFetched && newVideo.title && (
+                            <p className="text-sm text-muted-foreground mt-1">
+                              ✓ 메타데이터 로드됨
+                            </p>
+                          )}
                         </div>
+                        
+                        {metadataFetched && newVideo.title && (
+                          <div className="rounded-lg border bg-muted/50 p-3 space-y-2">
+                            <div className="flex items-start gap-3">
+                              {extractYouTubeId(newVideo.youtubeUrl) && (
+                                <img
+                                  src={`https://img.youtube.com/vi/${extractYouTubeId(newVideo.youtubeUrl)}/mqdefault.jpg`}
+                                  alt="Thumbnail"
+                                  className="w-24 h-14 rounded object-cover"
+                                />
+                              )}
+                              <div className="flex-1 min-w-0">
+                                <p className="font-medium text-sm line-clamp-2">{newVideo.title}</p>
+                                <p className="text-xs text-muted-foreground mt-1">
+                                  {newVideo.channelName} · {newVideo.duration}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                        
                         <div>
-                          <Label>난이도</Label>
+                          <Label>난이도 *</Label>
                           <Select
                             value={newVideo.difficulty}
                             onValueChange={(value) =>
