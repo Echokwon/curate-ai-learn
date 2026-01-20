@@ -5,3 +5,9 @@ verify_jwt = false
 
 [functions.summarize-video]
 verify_jwt = false
+
+[functions.scrape-news]
+verify_jwt = false
+
+[functions.fetch-youtube-metadata]
+verify_jwt = false
