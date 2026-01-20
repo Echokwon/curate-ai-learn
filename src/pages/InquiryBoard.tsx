@@ -138,7 +138,7 @@ const InquiryBoard = () => {
   const onSubmit = async (data: InquiryFormData) => {
     setIsUploading(true);
     try {
-      let attachmentUrl: string | undefined;
+      let attachmentPath: string | undefined;
 
       if (selectedFile) {
         const fileExt = selectedFile.name.split(".").pop();
@@ -150,14 +150,11 @@ const InquiryBoard = () => {
 
         if (uploadError) throw uploadError;
 
-        const { data: urlData } = supabase.storage
-          .from("inquiry-attachments")
-          .getPublicUrl(fileName);
-
-        attachmentUrl = urlData.publicUrl;
+        // Store the file path instead of public URL (bucket is now private)
+        attachmentPath = fileName;
       }
 
-      createInquiry.mutate({ ...data, attachment_url: attachmentUrl });
+      createInquiry.mutate({ ...data, attachment_url: attachmentPath });
     } catch (error) {
       toast.error("파일 업로드 중 오류가 발생했습니다.");
     } finally {
