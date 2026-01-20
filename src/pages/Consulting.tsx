@@ -21,8 +21,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useVisibleEducationRecords, useVisibleConsultingRecords } from "@/hooks/useRecords";
 
 const Consulting = () => {
+  const { data: educationRecords = [], isLoading: eduLoading } = useVisibleEducationRecords();
+  const { data: consultingRecords = [], isLoading: conLoading } = useVisibleConsultingRecords();
+
   const educationPrograms = [
     {
       icon: GraduationCap,
@@ -130,64 +135,6 @@ const Consulting = () => {
     { step: "04", title: "성과·수익 창출", description: "측정 가능한 결과와 실질적 가치를 만듭니다" }
   ];
 
-  // 교육 실적 데이터 (추후 CMS에서 관리 가능)
-  const educationRecords = [
-    {
-      id: 1,
-      topic: "기업 AI 역량 강화",
-      title: "삼성전자 임직원 AI 활용 교육",
-      date: "2024.12.15",
-      thumbnail: "/placeholder.svg",
-      tags: ["기업", "ChatGPT"]
-    },
-    {
-      id: 2,
-      topic: "공무원 AI 교육",
-      title: "서울시청 공무원 대상 AI 업무 활용",
-      date: "2024.11.20",
-      thumbnail: "/placeholder.svg",
-      tags: ["공공기관", "업무자동화"]
-    },
-    {
-      id: 3,
-      topic: "학생 AI 리터러시",
-      title: "서울대학교 AI 창업 특강",
-      date: "2024.10.05",
-      thumbnail: "/placeholder.svg",
-      tags: ["대학", "창업"]
-    },
-    {
-      id: 4,
-      topic: "강사 양성 과정",
-      title: "KAEC AI 강사 인증 프로그램 1기",
-      date: "2024.09.15",
-      thumbnail: "/placeholder.svg",
-      tags: ["강사양성", "인증"]
-    }
-  ];
-
-  // 컨설팅 실적 데이터 (추후 CMS에서 관리 가능)
-  const consultingRecords = [
-    {
-      id: 1,
-      date: "2024.12.10",
-      content: "중소기업 AI 도입 전략 컨설팅 - 업무 프로세스 분석 및 자동화 방안 수립",
-      thumbnail: "/placeholder.svg"
-    },
-    {
-      id: 2,
-      date: "2024.11.25",
-      content: "스타트업 AI 기반 사업 모델 컨설팅 - 제품 기획 및 MVP 설계",
-      thumbnail: "/placeholder.svg"
-    },
-    {
-      id: 3,
-      date: "2024.10.18",
-      content: "공공기관 AI 전환 로드맵 컨설팅 - 단계별 도입 전략 수립",
-      thumbnail: "/placeholder.svg"
-    }
-  ];
-
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -195,22 +142,23 @@ const Consulting = () => {
     }
   };
 
+  const formatDate = (dateStr: string) => {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace('.', '.');
+  };
+
   return (
     <Layout>
       {/* Edit Button - Fixed Position */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <Link to="/cms" className="fixed bottom-6 right-6 z-50">
         <Button
           size="lg"
           className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg rounded-full"
-          onClick={() => {
-            // TODO: 추후 CMS 연결
-            alert("교육/컨설팅 페이지 편집 기능은 추후 CMS에서 관리됩니다.");
-          }}
         >
           <Edit className="w-5 h-5 mr-2" />
           페이지 수정
         </Button>
-      </div>
+      </Link>
 
       {/* Hero Section */}
       <section className="gradient-navy py-20 lg:py-28">
@@ -264,43 +212,59 @@ const Consulting = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {educationRecords.map((record) => (
-              <div
-                key={record.id}
-                className="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent/30 hover:shadow-lg transition-all group"
-              >
-                <div className="aspect-video relative overflow-hidden bg-muted">
-                  <img
-                    src={record.thumbnail}
-                    alt={record.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-3 left-3">
-                    <Badge className="bg-accent text-accent-foreground">
-                      {record.topic}
-                    </Badge>
-                  </div>
+          {eduLoading ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="space-y-3">
+                  <Skeleton className="aspect-video w-full rounded-2xl" />
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-3 w-1/2" />
                 </div>
-                <div className="p-5">
-                  <h3 className="font-semibold text-foreground mb-2 line-clamp-2">
-                    {record.title}
-                  </h3>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
-                    <Calendar className="w-4 h-4" />
-                    {record.date}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {record.tags.map((tag, i) => (
-                      <Badge key={i} variant="secondary" className="text-xs">
-                        {tag}
+              ))}
+            </div>
+          ) : educationRecords.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              등록된 교육 실적이 없습니다.
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {educationRecords.map((record) => (
+                <div
+                  key={record.id}
+                  className="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent/30 hover:shadow-lg transition-all group"
+                >
+                  <div className="aspect-video relative overflow-hidden bg-muted">
+                    <img
+                      src={record.thumbnail_url || "/placeholder.svg"}
+                      alt={record.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <Badge className="bg-accent text-accent-foreground">
+                        {record.topic}
                       </Badge>
-                    ))}
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-semibold text-foreground mb-2 line-clamp-2">
+                      {record.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+                      <Calendar className="w-4 h-4" />
+                      {formatDate(record.date)}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {record.tags.map((tag, i) => (
+                        <Badge key={i} variant="secondary" className="text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -319,31 +283,47 @@ const Consulting = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {consultingRecords.map((record) => (
-              <div
-                key={record.id}
-                className="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent/30 hover:shadow-lg transition-all group"
-              >
-                <div className="aspect-video relative overflow-hidden bg-muted">
-                  <img
-                    src={record.thumbnail}
-                    alt={record.content}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+          {conLoading ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(3)].map((_, i) => (
+                <div key={i} className="space-y-3">
+                  <Skeleton className="aspect-video w-full rounded-2xl" />
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-3 w-1/2" />
                 </div>
-                <div className="p-5">
-                  <div className="flex items-center gap-2 text-sm text-accent font-medium mb-3">
-                    <Calendar className="w-4 h-4" />
-                    {record.date}
+              ))}
+            </div>
+          ) : consultingRecords.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              등록된 컨설팅 실적이 없습니다.
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {consultingRecords.map((record) => (
+                <div
+                  key={record.id}
+                  className="bg-card border border-border rounded-2xl overflow-hidden hover:border-accent/30 hover:shadow-lg transition-all group"
+                >
+                  <div className="aspect-video relative overflow-hidden bg-muted">
+                    <img
+                      src={record.thumbnail_url || "/placeholder.svg"}
+                      alt={record.content}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <p className="text-foreground leading-relaxed">
-                    {record.content}
-                  </p>
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 text-sm text-accent font-medium mb-3">
+                      <Calendar className="w-4 h-4" />
+                      {formatDate(record.date)}
+                    </div>
+                    <p className="text-foreground leading-relaxed">
+                      {record.content}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

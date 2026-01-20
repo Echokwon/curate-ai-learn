@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      consulting_records: {
+        Row: {
+          content: string
+          created_at: string
+          date: string
+          description: string | null
+          display_order: number
+          id: string
+          is_visible: boolean
+          thumbnail_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          date: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          is_visible?: boolean
+          thumbnail_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          date?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          is_visible?: boolean
+          thumbnail_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       contact_inquiries: {
         Row: {
           created_at: string
@@ -44,6 +80,48 @@ export type Database = {
           name?: string
           organization?: string | null
           phone?: string | null
+        }
+        Relationships: []
+      }
+      education_records: {
+        Row: {
+          created_at: string
+          date: string
+          description: string | null
+          display_order: number
+          id: string
+          is_visible: boolean
+          tags: string[]
+          thumbnail_url: string | null
+          title: string
+          topic: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          is_visible?: boolean
+          tags?: string[]
+          thumbnail_url?: string | null
+          title: string
+          topic: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          is_visible?: boolean
+          tags?: string[]
+          thumbnail_url?: string | null
+          title?: string
+          topic?: string
+          updated_at?: string
         }
         Relationships: []
       }
