@@ -43,7 +43,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
 import { getDifficultyColor, Video } from "@/hooks/useVideos";
 import { supabase } from "@/integrations/supabase/client";
@@ -59,6 +59,11 @@ function extractYouTubeId(url: string): string | null {
   return match ? match[1] : null;
 }
 
+type SortField = "title" | "difficulty" | "channelName" | "duration" | null;
+type SortDirection = "asc" | "desc";
+
+const difficultyOrder = ["입문", "기초", "실전", "심화"];
+
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -68,6 +73,9 @@ const CmsDashboard = () => {
   const [isAdding, setIsAdding] = useState(false);
   const [isFetchingMetadata, setIsFetchingMetadata] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortField, setSortField] = useState<SortField>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
   const [newVideo, setNewVideo] = useState({
     youtubeUrl: "",
@@ -83,8 +91,65 @@ const CmsDashboard = () => {
   const { data: aiVideos = [], isLoading: aiLoading } = useAiRecommendedVideos(100);
   const { data: newsList = [] } = useAllNews();
 
-  const videos = activeVideoTab === "kaec" ? kaecVideos : aiVideos;
+  const rawVideos = activeVideoTab === "kaec" ? kaecVideos : aiVideos;
   const isLoading = activeVideoTab === "kaec" ? kaecLoading : aiLoading;
+
+  // Filter and sort videos
+  const videos = rawVideos
+    .filter((video) => {
+      if (!searchQuery.trim()) return true;
+      const query = searchQuery.toLowerCase();
+      return (
+        video.title.toLowerCase().includes(query) ||
+        video.channelName.toLowerCase().includes(query) ||
+        video.toolTags.some(tag => tag.toLowerCase().includes(query)) ||
+        video.difficulty.toLowerCase().includes(query)
+      );
+    })
+    .sort((a, b) => {
+      if (!sortField) return 0;
+      
+      let comparison = 0;
+      switch (sortField) {
+        case "title":
+          comparison = a.title.localeCompare(b.title, "ko");
+          break;
+        case "difficulty":
+          comparison = difficultyOrder.indexOf(a.difficulty) - difficultyOrder.indexOf(b.difficulty);
+          break;
+        case "channelName":
+          comparison = a.channelName.localeCompare(b.channelName, "ko");
+          break;
+        case "duration":
+          comparison = (a.durationSeconds || 0) - (b.durationSeconds || 0);
+          break;
+      }
+      
+      return sortDirection === "asc" ? comparison : -comparison;
+    });
+
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      if (sortDirection === "asc") {
+        setSortDirection("desc");
+      } else {
+        setSortField(null);
+        setSortDirection("asc");
+      }
+    } else {
+      setSortField(field);
+      setSortDirection("asc");
+    }
+  };
+
+  const getSortIcon = (field: SortField) => {
+    if (sortField !== field) {
+      return <ArrowUpDown className="h-4 w-4 ml-1 opacity-50" />;
+    }
+    return sortDirection === "asc" 
+      ? <ArrowUp className="h-4 w-4 ml-1" />
+      : <ArrowDown className="h-4 w-4 ml-1" />;
+  };
 
   const fetchYouTubeMetadata = async (url: string) => {
     const videoId = extractYouTubeId(url);
@@ -430,6 +495,17 @@ const CmsDashboard = () => {
                   </Dialog>
                 )}
               </div>
+              
+              {/* Search Input */}
+              <div className="relative mt-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="제목, 채널, 태그로 검색..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -448,10 +524,42 @@ const CmsDashboard = () => {
                     <TableHeader>
                       <TableRow>
                         <TableHead className="w-[80px]">썸네일</TableHead>
-                        <TableHead>제목</TableHead>
-                        <TableHead className="w-[100px]">난이도</TableHead>
-                        <TableHead className="w-[120px]">채널</TableHead>
-                        <TableHead className="w-[80px]">시간</TableHead>
+                        <TableHead>
+                          <button 
+                            onClick={() => handleSort("title")}
+                            className="flex items-center hover:text-foreground transition-colors"
+                          >
+                            제목
+                            {getSortIcon("title")}
+                          </button>
+                        </TableHead>
+                        <TableHead className="w-[100px]">
+                          <button 
+                            onClick={() => handleSort("difficulty")}
+                            className="flex items-center hover:text-foreground transition-colors"
+                          >
+                            난이도
+                            {getSortIcon("difficulty")}
+                          </button>
+                        </TableHead>
+                        <TableHead className="w-[120px]">
+                          <button 
+                            onClick={() => handleSort("channelName")}
+                            className="flex items-center hover:text-foreground transition-colors"
+                          >
+                            채널
+                            {getSortIcon("channelName")}
+                          </button>
+                        </TableHead>
+                        <TableHead className="w-[80px]">
+                          <button 
+                            onClick={() => handleSort("duration")}
+                            className="flex items-center hover:text-foreground transition-colors"
+                          >
+                            시간
+                            {getSortIcon("duration")}
+                          </button>
+                        </TableHead>
                         <TableHead className="w-[120px] text-right">액션</TableHead>
                       </TableRow>
                     </TableHeader>
