@@ -76,7 +76,30 @@ export function ImageUpload({ value, onChange, folder, label = "이미지" }: Im
     }
   };
 
-  const handleRemove = () => {
+  const handleRemove = async () => {
+    if (value) {
+      try {
+        // Extract the file path from the public URL
+        const urlParts = value.split("/record-images/");
+        if (urlParts.length > 1) {
+          const filePath = urlParts[1];
+          const { error } = await supabase.storage
+            .from("record-images")
+            .remove([filePath]);
+          
+          if (error) {
+            console.error("Storage delete error:", error);
+            toast({
+              title: "이미지 삭제 실패",
+              description: "스토리지에서 이미지를 삭제하는 중 오류가 발생했습니다.",
+              variant: "destructive",
+            });
+          }
+        }
+      } catch (error) {
+        console.error("Delete error:", error);
+      }
+    }
     onChange(null);
   };
 
