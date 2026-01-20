@@ -12,7 +12,7 @@ const navItems = [
   { label: "AI News", href: "/news" },
   { label: "교육·컨설팅", href: "/consulting" },
   { label: "About", href: "/about" },
-  { label: "CMS", href: "/cms" },
+  // CMS link removed from public navigation for security
 ];
 
 export const Header = () => {

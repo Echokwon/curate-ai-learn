@@ -20,6 +20,7 @@ import InquiryDetail from "./pages/InquiryDetail";
 import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
 import NotFound from "./pages/NotFound";
+import { RequireAdmin } from "./components/auth/RequireAdmin";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -38,7 +39,7 @@ const App = () => (
             <Route path="/ai-recommendations" element={<AiRecommendations />} />
             <Route path="/news" element={<News />} />
             <Route path="/news/:id" element={<NewsDetail />} />
-            <Route path="/cms" element={<CmsDashboard />} />
+            <Route path="/cms" element={<RequireAdmin><CmsDashboard /></RequireAdmin>} />
             <Route path="/about" element={<About />} />
             <Route path="/consulting" element={<Consulting />} />
             <Route path="/contact" element={<Contact />} />
