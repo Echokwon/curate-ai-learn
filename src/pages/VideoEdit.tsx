@@ -465,7 +465,8 @@ const VideoEdit = () => {
                 <CardContent>
                   {previewVideoId ? (
                     <img
-                      src={getYouTubeThumbnail(previewVideoId)}
+                      key={previewVideoId}
+                      src={`${getYouTubeThumbnail(previewVideoId)}?t=${Date.now()}`}
                       alt="Thumbnail preview"
                       className="w-full rounded-lg"
                     />
