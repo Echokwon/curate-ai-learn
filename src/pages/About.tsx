@@ -1,5 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { Target, Eye, Heart, Lightbulb, Zap, Users, Shield } from "lucide-react";
+import kaecVisionImage from "@/assets/kaec-vision.jpg";
 
 const About = () => {
   const coreValues = [
@@ -37,23 +38,31 @@ const About = () => {
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="gradient-navy py-20 lg:py-28">
-        <div className="container-kaec text-center">
-          <p className="text-accent font-medium mb-4 tracking-wide">
-            KOREA AI EDUCATION CENTER
-          </p>
-          <h1 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-            About KAEC
-          </h1>
-          <p className="text-lg text-white/80 max-w-2xl mx-auto">
-            대한민국 AI 교육의 새로운 기준을 만들어갑니다
-          </p>
+      {/* Hero Image Section */}
+      <section className="relative bg-background">
+        <div className="container-kaec py-12 lg:py-20">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-8">
+              <p className="text-accent font-medium mb-4 tracking-wide uppercase">
+                Korea AI Education Center
+              </p>
+              <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                About KAEC
+              </h1>
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-2xl border border-border">
+              <img
+                src={kaecVisionImage}
+                alt="KAEC Vision - AI로 개인의 가능성을 확장하는 교육"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Mission Section */}
-      <section className="py-20 lg:py-28 bg-background">
+      <section className="py-20 lg:py-28 bg-secondary">
         <div className="container-kaec">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -82,7 +91,7 @@ const About = () => {
       </section>
 
       {/* Vision Section */}
-      <section className="py-20 lg:py-28 bg-secondary">
+      <section className="py-20 lg:py-28 bg-background">
         <div className="container-kaec">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1">
@@ -113,7 +122,7 @@ const About = () => {
       </section>
 
       {/* Core Values Section */}
-      <section className="py-20 lg:py-28 bg-background">
+      <section className="py-20 lg:py-28 bg-secondary">
         <div className="container-kaec">
           <div className="text-center mb-16">
             <div className="flex items-center justify-center gap-3 mb-6">

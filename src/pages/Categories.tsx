@@ -8,7 +8,7 @@ import {
   jobTags,
   toolTags,
 } from "@/components/category/TagFilter";
-import { Filter, X, Search } from "lucide-react";
+import { Filter, X, Search, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -151,110 +151,150 @@ const Categories = () => {
           </div>
 
           <div className="flex flex-col lg:flex-row gap-8">
-            {/* Filters Sidebar */}
+            {/* Filters Sidebar - Enhanced */}
             <aside
               className={cn(
-                "lg:w-72 shrink-0 space-y-6",
+                "lg:w-80 shrink-0 space-y-6",
                 showFilters ? "block" : "hidden lg:block"
               )}
             >
-              <div className="bg-card rounded-xl border border-border p-5 space-y-6">
-                {/* Filter Header */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Filter className="w-5 h-5 text-primary" />
-                    <span className="font-semibold text-foreground">필터</span>
-                    {activeFilterCount > 0 && (
-                      <Badge variant="secondary" className="text-xs">
-                        {activeFilterCount}
-                      </Badge>
+              {/* Filter Container with Enhanced Styling */}
+              <div className="bg-gradient-to-br from-accent/5 via-primary/5 to-secondary/10 rounded-2xl p-1">
+                <div className="bg-card rounded-xl border-2 border-accent/20 p-6 space-y-6 shadow-lg">
+                  {/* Filter Header with Icon Emphasis */}
+                  <div className="flex items-center justify-between pb-4 border-b border-accent/20">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center shadow-md">
+                        <Filter className="w-5 h-5 text-accent-foreground" />
+                      </div>
+                      <div>
+                        <span className="font-bold text-lg text-foreground">필터</span>
+                        {activeFilterCount > 0 && (
+                          <Badge className="ml-2 bg-accent text-accent-foreground">
+                            {activeFilterCount}
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                    {hasActiveFilters && (
+                      <button
+                        onClick={clearAllFilters}
+                        className="text-sm font-medium text-accent hover:text-accent/80 transition-colors flex items-center gap-1"
+                      >
+                        <X className="w-4 h-4" />
+                        초기화
+                      </button>
                     )}
                   </div>
-                  {hasActiveFilters && (
-                    <button
-                      onClick={clearAllFilters}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      초기화
-                    </button>
-                  )}
-                </div>
 
-                {/* Difficulty Filter */}
-                <div className="space-y-3">
-                  <h3 className="text-sm font-semibold text-foreground">난이도</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {difficulties.map((diff) => {
-                      const isSelected = selectedDifficulty.includes(diff);
-                      return (
-                        <button
-                          key={diff}
-                          onClick={() =>
-                            toggleTag(diff, selectedDifficulty, setSelectedDifficulty)
-                          }
-                          className={cn(
-                            "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
-                            "border border-border hover:border-primary/50",
-                            isSelected
-                              ? `${getDifficultyColor(diff)} text-white border-transparent`
-                              : "bg-background text-muted-foreground hover:text-foreground"
-                          )}
-                        >
-                          {diff}
-                        </button>
-                      );
-                    })}
+                  {/* Filter Tip */}
+                  <div className="flex items-start gap-2 p-3 bg-accent/10 rounded-lg border border-accent/20">
+                    <Sparkles className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-muted-foreground">
+                      여러 필터를 조합하여 나에게 딱 맞는 영상을 찾아보세요!
+                    </p>
+                  </div>
+
+                  {/* Difficulty Filter - Enhanced */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                      난이도
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {difficulties.map((diff) => {
+                        const isSelected = selectedDifficulty.includes(diff);
+                        return (
+                          <button
+                            key={diff}
+                            onClick={() =>
+                              toggleTag(diff, selectedDifficulty, setSelectedDifficulty)
+                            }
+                            className={cn(
+                              "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200",
+                              "border-2 hover:scale-105",
+                              isSelected
+                                ? `${getDifficultyColor(diff)} text-white border-transparent shadow-md`
+                                : "bg-background text-muted-foreground border-border hover:border-accent/50 hover:text-foreground"
+                            )}
+                          >
+                            {diff}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="border-t border-accent/20" />
+
+                  {/* Purpose Filter - Enhanced */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      목적
+                    </h3>
+                    <TagFilter
+                      title=""
+                      tags={purposeTags}
+                      selectedTags={selectedPurpose}
+                      onToggle={(tag) =>
+                        toggleTag(tag, selectedPurpose, setSelectedPurpose)
+                      }
+                      colorClass="bg-primary"
+                    />
+                  </div>
+
+                  <div className="border-t border-accent/20" />
+
+                  {/* Job Filter - Enhanced */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                      직업
+                    </h3>
+                    <TagFilter
+                      title=""
+                      tags={jobTags}
+                      selectedTags={selectedJob}
+                      onToggle={(tag) => toggleTag(tag, selectedJob, setSelectedJob)}
+                      colorClass="bg-accent"
+                    />
+                  </div>
+
+                  <div className="border-t border-accent/20" />
+
+                  {/* Tool Filter - Enhanced */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-secondary-foreground"></span>
+                      도구
+                    </h3>
+                    <TagFilter
+                      title=""
+                      tags={toolTags}
+                      selectedTags={selectedTool}
+                      onToggle={(tag) => toggleTag(tag, selectedTool, setSelectedTool)}
+                      colorClass="bg-secondary text-secondary-foreground"
+                    />
                   </div>
                 </div>
-
-                <div className="border-t border-border" />
-
-                {/* Purpose Filter */}
-                <TagFilter
-                  title="목적"
-                  tags={purposeTags}
-                  selectedTags={selectedPurpose}
-                  onToggle={(tag) =>
-                    toggleTag(tag, selectedPurpose, setSelectedPurpose)
-                  }
-                  colorClass="bg-primary"
-                />
-
-                <div className="border-t border-border" />
-
-                {/* Job Filter */}
-                <TagFilter
-                  title="직업"
-                  tags={jobTags}
-                  selectedTags={selectedJob}
-                  onToggle={(tag) => toggleTag(tag, selectedJob, setSelectedJob)}
-                  colorClass="bg-accent"
-                />
-
-                <div className="border-t border-border" />
-
-                {/* Tool Filter */}
-                <TagFilter
-                  title="도구"
-                  tags={toolTags}
-                  selectedTags={selectedTool}
-                  onToggle={(tag) => toggleTag(tag, selectedTool, setSelectedTool)}
-                  colorClass="bg-secondary text-secondary-foreground"
-                />
               </div>
             </aside>
 
-            {/* Mobile Filter Toggle */}
+            {/* Mobile Filter Toggle - Enhanced */}
             <div className="lg:hidden">
               <Button
                 variant="outline"
                 onClick={() => setShowFilters(!showFilters)}
-                className="w-full mb-4"
+                className={cn(
+                  "w-full mb-4 border-2",
+                  hasActiveFilters ? "border-accent bg-accent/10" : "border-border"
+                )}
               >
                 <Filter className="w-4 h-4 mr-2" />
                 필터 {showFilters ? "숨기기" : "보기"}
                 {activeFilterCount > 0 && (
-                  <Badge variant="secondary" className="ml-2">
+                  <Badge className="ml-2 bg-accent text-accent-foreground">
                     {activeFilterCount}
                   </Badge>
                 )}
