@@ -41,7 +41,7 @@ interface Inquiry {
   like_count: number;
   attachment_url: string | null;
   created_at: string;
-  password: string;
+  // password removed - not exposed to client
 }
 
 interface Reply {
@@ -109,30 +109,22 @@ const InquiryDetail = () => {
     },
   });
 
-  // Reply mutation
+  // Reply mutation - uses server-side RPC for secure admin check
   const createReply = useMutation({
     mutationFn: async (data: ReplyFormData) => {
       if (!inquiry) return;
       
-      const isAdmin = inquiry.password === data.password;
-      
-      const { error } = await supabase
-        .from("inquiry_replies")
-        .insert({
-          inquiry_id: id,
-          content: data.content,
-          author_name: data.author_name,
-          is_admin: isAdmin,
+      // Use server-side RPC to securely check password and create reply
+      const { data: replyId, error } = await supabase
+        .rpc('create_inquiry_reply', {
+          p_inquiry_id: id,
+          p_content: data.content,
+          p_author_name: data.author_name,
+          p_password: data.password,
         });
       
       if (error) throw error;
-
-      if (isAdmin) {
-        await supabase
-          .from("inquiry_board")
-          .update({ is_answered: true })
-          .eq("id", id);
-      }
+      return replyId;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["inquiry-replies", id] });

@@ -125,6 +125,13 @@ export type Database = {
             referencedRelation: "inquiry_board"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "inquiry_replies_inquiry_id_fkey"
+            columns: ["inquiry_id"]
+            isOneToOne: false
+            referencedRelation: "inquiry_board_public"
+            referencedColumns: ["id"]
+          },
         ]
       }
       news: {
@@ -190,6 +197,24 @@ export type Database = {
           title?: string
           topic?: Database["public"]["Enums"]["news_topic"]
           updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -267,12 +292,66 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      inquiry_board_public: {
+        Row: {
+          attachment_url: string | null
+          author_name: string | null
+          content: string | null
+          created_at: string | null
+          id: string | null
+          is_answered: boolean | null
+          like_count: number | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+        }
+        Insert: {
+          attachment_url?: string | null
+          author_name?: string | null
+          content?: string | null
+          created_at?: string | null
+          id?: string | null
+          is_answered?: boolean | null
+          like_count?: number | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+        }
+        Update: {
+          attachment_url?: string | null
+          author_name?: string | null
+          content?: string | null
+          created_at?: string | null
+          id?: string | null
+          is_answered?: boolean | null
+          like_count?: number | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      create_inquiry_reply: {
+        Args: {
+          p_author_name: string
+          p_content: string
+          p_inquiry_id: string
+          p_password: string
+        }
+        Returns: string
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
+      app_role: "admin" | "moderator" | "user"
       difficulty_level: "입문" | "기초" | "실전" | "심화"
       news_tab: "today" | "weekly" | "tools"
       news_topic:
@@ -411,6 +490,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["admin", "moderator", "user"],
       difficulty_level: ["입문", "기초", "실전", "심화"],
       news_tab: ["today", "weekly", "tools"],
       news_topic: [
