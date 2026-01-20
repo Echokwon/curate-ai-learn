@@ -39,7 +39,7 @@ const App = () => (
             <Route path="/ai-recommendations" element={<AiRecommendations />} />
             <Route path="/news" element={<News />} />
             <Route path="/news/:id" element={<NewsDetail />} />
-            <Route path="/cms" element={<RequireAdmin><CmsDashboard /></RequireAdmin>} />
+            <Route path="/cms" element={<CmsDashboard />} />
             <Route path="/about" element={<About />} />
             <Route path="/consulting" element={<Consulting />} />
             <Route path="/contact" element={<Contact />} />
