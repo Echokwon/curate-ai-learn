@@ -60,6 +60,7 @@ import {
   ConsultingRecord,
 } from "@/hooks/useRecords";
 import { useToast } from "@/hooks/use-toast";
+import { ImageUpload } from "./ImageUpload";
 
 export function RecordsManager() {
   const { toast } = useToast();
@@ -376,14 +377,12 @@ export function RecordsManager() {
                           placeholder="삼성전자 임직원 AI 활용 교육"
                         />
                       </div>
-                      <div>
-                        <Label>썸네일 URL</Label>
-                        <Input
-                          value={eduForm.thumbnail_url}
-                          onChange={(e) => setEduForm((p) => ({ ...p, thumbnail_url: e.target.value }))}
-                          placeholder="https://example.com/image.jpg"
-                        />
-                      </div>
+                      <ImageUpload
+                        value={eduForm.thumbnail_url || null}
+                        onChange={(url) => setEduForm((p) => ({ ...p, thumbnail_url: url || "" }))}
+                        folder="education"
+                        label="썸네일 이미지"
+                      />
                       <div>
                         <Label>태그 (쉼표로 구분)</Label>
                         <Input
@@ -470,14 +469,12 @@ export function RecordsManager() {
                           rows={3}
                         />
                       </div>
-                      <div>
-                        <Label>썸네일 URL</Label>
-                        <Input
-                          value={conForm.thumbnail_url}
-                          onChange={(e) => setConForm((p) => ({ ...p, thumbnail_url: e.target.value }))}
-                          placeholder="https://example.com/image.jpg"
-                        />
-                      </div>
+                      <ImageUpload
+                        value={conForm.thumbnail_url || null}
+                        onChange={(url) => setConForm((p) => ({ ...p, thumbnail_url: url || "" }))}
+                        folder="consulting"
+                        label="썸네일 이미지"
+                      />
                       <div>
                         <Label>상세 설명</Label>
                         <Textarea
