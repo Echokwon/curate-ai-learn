@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -58,6 +58,7 @@ const InquiryDetail = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [hasLiked, setHasLiked] = useState(false);
+  const [attachmentSignedUrl, setAttachmentSignedUrl] = useState<string | null>(null);
 
   // Fetch inquiry
   const { data: inquiry, isLoading } = useQuery({
@@ -75,7 +76,28 @@ const InquiryDetail = () => {
     enabled: !!id,
   });
 
-  // Fetch replies
+  // Fetch signed URL for attachment when inquiry has one
+  useEffect(() => {
+    async function fetchSignedUrl() {
+      if (inquiry?.attachment_url) {
+        // Check if it's already a full URL (legacy data) or just a file path
+        if (inquiry.attachment_url.startsWith('http')) {
+          setAttachmentSignedUrl(inquiry.attachment_url);
+        } else {
+          // Generate signed URL for private bucket
+          const { data, error } = await supabase.storage
+            .from('inquiry-attachments')
+            .createSignedUrl(inquiry.attachment_url, 3600); // 1 hour expiry
+          
+          if (!error && data) {
+            setAttachmentSignedUrl(data.signedUrl);
+          }
+        }
+      }
+    }
+    fetchSignedUrl();
+  }, [inquiry?.attachment_url]);
+
   const { data: replies = [] } = useQuery({
     queryKey: ["inquiry-replies", id],
     queryFn: async () => {
@@ -223,10 +245,10 @@ const InquiryDetail = () => {
               </p>
 
               {/* Attachment */}
-              {inquiry.attachment_url && (
+              {inquiry.attachment_url && attachmentSignedUrl && (
                 <div className="mt-6 pt-6 border-t border-border">
                   <a
-                    href={inquiry.attachment_url}
+                    href={attachmentSignedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-primary hover:underline"
