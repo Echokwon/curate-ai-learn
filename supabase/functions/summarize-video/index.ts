@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -17,12 +18,78 @@ serve(async (req) => {
   }
 
   try {
+    // Authentication check
+    const authHeader = req.headers.get('authorization');
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Unauthorized' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } }
+    });
+
+    // Verify the JWT token
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+    
+    if (claimsError || !claimsData?.claims) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Invalid or expired token' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const userId = claimsData.claims.sub;
+
+    // Check if user has admin role
+    const { data: roleData } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .maybeSingle();
+
+    if (!roleData) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Admin access required' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
     const { title, channelName, difficulty } = await req.json() as SummarizeRequest;
+
+    // Input validation
+    if (!title || typeof title !== 'string' || title.length > 500) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Invalid title' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (!channelName || typeof channelName !== 'string' || channelName.length > 200) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Invalid channel name' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const validDifficulties = ['입문', '기초', '실전', '심화'];
+    if (!difficulty || !validDifficulties.includes(difficulty)) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Invalid difficulty' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     const systemPrompt = `당신은 AI 학습 콘텐츠 큐레이터입니다. 
 유튜브 영상 제목과 채널명을 보고 다음을 생성해주세요:
@@ -37,7 +104,7 @@ JSON 형식으로만 응답해주세요.`;
 채널명: ${channelName}
 난이도: ${difficulty}`;
 
-    console.log("Calling Lovable AI for video summarization...");
+    console.log(`User ${userId} calling Lovable AI for video summarization...`);
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -63,7 +130,7 @@ JSON 형식으로만 응답해주세요.`;
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content || "";
 
-    console.log("AI response:", content);
+    console.log(`AI response received for user ${userId}`);
 
     // Parse JSON from response
     let parsed;

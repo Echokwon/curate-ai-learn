@@ -163,6 +163,49 @@ serve(async (req) => {
   }
 
   try {
+    // Authentication check
+    const authHeader = req.headers.get('authorization');
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Unauthorized' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } }
+    });
+
+    // Verify the JWT token
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+    
+    if (claimsError || !claimsData?.claims) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Invalid or expired token' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const userId = claimsData.claims.sub;
+
+    // Check if user has admin role
+    const { data: roleData } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .maybeSingle();
+
+    if (!roleData) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Admin access required' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const YOUTUBE_API_KEY = Deno.env.get("YOUTUBE_API_KEY");
     
     if (!YOUTUBE_API_KEY) {
@@ -178,17 +221,18 @@ serve(async (req) => {
     // Generate search query
     const query = generateSearchQuery({ difficulty, purposeTags, jobTags, toolTags });
     
+    console.log(`User ${userId} searching YouTube:`, query);
+    
     // Search YouTube
     const youtubeVideos = await searchYouTubeVideos(YOUTUBE_API_KEY, query, maxResults);
     
-    // Create Supabase client
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    // Create Supabase client with service role for database writes
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
     // Check for existing videos to avoid duplicates
     const existingIds = (
-      await supabase
+      await supabaseAdmin
         .from("videos")
         .select("youtube_id")
         .in("youtube_id", youtubeVideos.map((v) => v.id))
@@ -201,7 +245,7 @@ serve(async (req) => {
     for (const video of newVideos) {
       const aiReason = await generateAiReason(video.title, difficulty);
       
-      const { data, error } = await supabase
+      const { data, error } = await supabaseAdmin
         .from("videos")
         .insert({
           source_type: "ai_auto",
@@ -230,7 +274,7 @@ serve(async (req) => {
       }
     }
 
-    console.log(`Inserted ${insertedVideos.length} new AI recommended videos`);
+    console.log(`User ${userId} inserted ${insertedVideos.length} new AI recommended videos`);
 
     return new Response(
       JSON.stringify({ 
