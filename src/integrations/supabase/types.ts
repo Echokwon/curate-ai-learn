@@ -23,6 +23,7 @@ export type Database = {
           display_order: number
           id: string
           is_visible: boolean
+          tags: string[]
           thumbnail_url: string | null
           updated_at: string
         }
@@ -34,6 +35,7 @@ export type Database = {
           display_order?: number
           id?: string
           is_visible?: boolean
+          tags?: string[]
           thumbnail_url?: string | null
           updated_at?: string
         }
@@ -45,6 +47,7 @@ export type Database = {
           display_order?: number
           id?: string
           is_visible?: boolean
+          tags?: string[]
           thumbnail_url?: string | null
           updated_at?: string
         }
