@@ -11,6 +11,7 @@ const navItems = [
   { label: "주간추천", href: "/ai-recommendations" },
   { label: "AI News", href: "/news" },
   { label: "교육·컨설팅", href: "/consulting" },
+  { label: "창업·창직", href: "/startup-career" },
   { label: "About", href: "/about" },
   { label: "CMS", href: "/cms" },
 ];
