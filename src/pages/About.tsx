@@ -50,13 +50,13 @@ const About = () => {
       <section className="bg-background py-16 lg:py-24">
         <div className="container-kaec">
           <div className="max-w-5xl mx-auto">
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-              <div className="text-center">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-12">
+              <div className="text-center sm:text-left">
                 <span className="text-sm font-semibold text-accent tracking-wider uppercase">
                   CEO Message
                 </span>
                 <h2 className="text-2xl lg:text-3xl font-bold text-foreground mt-3">
-                  {isEnglish ? "CEO's Message" : "대표 인사말"}
+                  {isEnglish ? "CEO's Message" : "CEO 인사말"}
                 </h2>
               </div>
               <div className="flex gap-2">
