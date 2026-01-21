@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import kaecLogo from "@/assets/kaec-logo.png";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -26,12 +27,11 @@ export const Header = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-lg">
-              K
-            </div>
-            <span className="hidden font-bold text-lg text-foreground sm:inline-block">
-              KAEC
-            </span>
+            <img 
+              src={kaecLogo} 
+              alt="KAEC 한국AI에듀센터" 
+              className="h-10 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}

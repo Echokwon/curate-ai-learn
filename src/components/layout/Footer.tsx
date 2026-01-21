@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, MessageCircle } from "lucide-react";
+import kaecLogo from "@/assets/kaec-logo.png";
 
 export const Footer = () => {
   return (
@@ -9,10 +10,11 @@ export const Footer = () => {
           {/* Brand */}
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-xl">
-                K
-              </div>
-              <span className="font-bold text-xl text-foreground">KAEC</span>
+              <img 
+                src={kaecLogo} 
+                alt="KAEC 한국AI에듀센터" 
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               AI 공부, 여기서부터 시작하세요.
