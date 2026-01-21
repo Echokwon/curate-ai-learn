@@ -284,8 +284,8 @@ const Consulting = () => {
           </div>
 
           {conLoading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[...Array(3)].map((_, i) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[...Array(4)].map((_, i) => (
                 <div key={i} className="space-y-3">
                   <Skeleton className="aspect-video w-full rounded-2xl" />
                   <Skeleton className="h-4 w-3/4" />
@@ -298,7 +298,7 @@ const Consulting = () => {
               등록된 컨설팅 실적이 없습니다.
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {consultingRecords.map((record) => (
                 <div
                   key={record.id}
@@ -312,13 +312,13 @@ const Consulting = () => {
                     />
                   </div>
                   <div className="p-5">
-                    <div className="flex items-center gap-2 text-sm text-accent font-medium mb-3">
+                    <p className="font-semibold text-foreground mb-2 line-clamp-2">
+                      {record.content}
+                    </p>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Calendar className="w-4 h-4" />
                       {formatDate(record.date)}
                     </div>
-                    <p className="text-foreground leading-relaxed">
-                      {record.content}
-                    </p>
                   </div>
                 </div>
               ))}
