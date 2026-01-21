@@ -21,6 +21,7 @@ export interface ConsultingRecord {
   content: string;
   thumbnail_url: string | null;
   description: string | null;
+  tags: string[];
   display_order: number;
   is_visible: boolean;
   created_at: string;

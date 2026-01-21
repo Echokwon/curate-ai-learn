@@ -99,6 +99,7 @@ export function RecordsManager() {
     date: new Date().toISOString().split("T")[0],
     content: "",
     thumbnail_url: "",
+    tags: "",
     description: "",
     display_order: 0,
     is_visible: true,
@@ -193,6 +194,7 @@ export function RecordsManager() {
       date: new Date().toISOString().split("T")[0],
       content: "",
       thumbnail_url: "",
+      tags: "",
       description: "",
       display_order: 0,
       is_visible: true,
@@ -206,6 +208,7 @@ export function RecordsManager() {
       date: record.date,
       content: record.content,
       thumbnail_url: record.thumbnail_url || "",
+      tags: record.tags?.join(", ") || "",
       description: record.description || "",
       display_order: record.display_order,
       is_visible: record.is_visible,
@@ -227,6 +230,7 @@ export function RecordsManager() {
       date: conForm.date,
       content: conForm.content,
       thumbnail_url: conForm.thumbnail_url || null,
+      tags: conForm.tags.split(",").map((t) => t.trim()).filter(Boolean),
       description: conForm.description || null,
       display_order: conForm.display_order,
       is_visible: conForm.is_visible,
@@ -475,6 +479,14 @@ export function RecordsManager() {
                         folder="consulting"
                         label="썸네일 이미지"
                       />
+                      <div>
+                        <Label>태그 (쉼표로 구분)</Label>
+                        <Input
+                          value={conForm.tags}
+                          onChange={(e) => setConForm((p) => ({ ...p, tags: e.target.value }))}
+                          placeholder="기업, AI전환, 업무자동화"
+                        />
+                      </div>
                       <div>
                         <Label>상세 설명</Label>
                         <Textarea

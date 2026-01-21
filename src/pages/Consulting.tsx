@@ -315,10 +315,19 @@ const Consulting = () => {
                     <p className="font-semibold text-foreground mb-2 line-clamp-2">
                       {record.content}
                     </p>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
                       <Calendar className="w-4 h-4" />
                       {formatDate(record.date)}
                     </div>
+                    {record.tags && record.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {record.tags.map((tag, i) => (
+                          <Badge key={i} variant="secondary" className="text-xs">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
