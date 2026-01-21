@@ -79,19 +79,19 @@ const About = () => {
               </div>
             </div>
 
-            <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+            <div className="grid lg:grid-cols-3 gap-8 lg:gap-12 items-start">
               {/* CEO Photo */}
-              <div className="lg:col-span-2">
-                <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
+              <div className="lg:col-span-1">
+                <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card max-w-[280px] mx-auto lg:mx-0">
                   <img
                     src={ceoPhoto}
                     alt="대표이사 권재진"
                     className="w-full h-auto object-cover"
                   />
                 </div>
-                <div className="text-center mt-4">
+                <div className="text-center lg:text-left max-w-[280px] mx-auto lg:mx-0 mt-4">
                   <p className="text-lg font-bold text-foreground">
-                    {isEnglish ? "Jaejin Kwon" : "권재진"}
+                    {isEnglish ? "Jaejin (Jake) Kwon" : "권재진"}
                   </p>
                   <p className="text-muted-foreground">
                     {isEnglish ? "CEO, Korea AI Education Center" : "대표이사 / CEO"}
@@ -100,7 +100,7 @@ const About = () => {
               </div>
 
               {/* CEO Message Text */}
-              <div className="lg:col-span-3 space-y-5">
+              <div className="lg:col-span-2 space-y-5">
                 {isEnglish ? (
                   <>
                     <p className="text-muted-foreground leading-relaxed">
