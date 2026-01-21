@@ -1,178 +1,143 @@
 import { Layout } from "@/components/layout/Layout";
-import { Target, Eye, Heart, Lightbulb, Zap, Users, Shield } from "lucide-react";
-import kaecVisionImage from "@/assets/kaec-vision.jpg";
+import missionVisionImage from "@/assets/kaec-mission-vision.png";
+import ceoPhoto from "@/assets/ceo-photo.jpg";
+import organizationChart from "@/assets/organization-chart.png";
 
 const About = () => {
-  const coreValues = [
-    {
-      icon: Lightbulb,
-      titleEn: "Problem First",
-      titleKr: "문제를 먼저 묻습니다",
-      description: "We start every journey by understanding the real challenge you face.",
-    },
-    {
-      icon: Zap,
-      titleEn: "Action over Theory",
-      titleKr: "실행이 먼저입니다",
-      description: "We believe in learning by doing, not just studying concepts.",
-    },
-    {
-      icon: Users,
-      titleEn: "Human Amplification",
-      titleKr: "인간을 확장합니다",
-      description: "AI is a tool to enhance human potential, not replace it.",
-    },
-    {
-      icon: Shield,
-      titleEn: "Trusted Curation",
-      titleKr: "신뢰를 큐레이션합니다",
-      description: "We carefully select and verify every resource we recommend.",
-    },
-    {
-      icon: Heart,
-      titleEn: "Community & Compassion",
-      titleKr: "함께 성장합니다",
-      description: "We grow together, supporting each other on the AI journey.",
-    },
-  ];
-
   return (
     <Layout>
-      {/* Hero Image Section */}
-      <section className="relative bg-background">
-        <div className="container-kaec py-12 lg:py-20">
+      {/* Section 0: Hero */}
+      <section className="bg-background py-16 lg:py-20">
+        <div className="container-kaec">
+          <div className="max-w-3xl mx-auto text-center">
+            <p className="text-accent font-medium mb-3 tracking-wide uppercase text-sm">
+              Korea AI Education Center
+            </p>
+            <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+              About KAEC
+            </h1>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              AI로 배우고, 일하고, 새로운 직업을 만드는 사람들의 출발점
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 1: Mission · Vision · Core Value */}
+      <section className="bg-secondary py-16 lg:py-24">
+        <div className="container-kaec">
           <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-8">
-              <p className="text-accent font-medium mb-4 tracking-wide uppercase">
-                Korea AI Education Center
-              </p>
-              <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
-                About KAEC
-              </h1>
-            </div>
-            <div className="rounded-2xl overflow-hidden shadow-2xl border border-border">
+            <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
               <img
-                src={kaecVisionImage}
-                alt="KAEC Vision - AI로 개인의 가능성을 확장하는 교육"
+                src={missionVisionImage}
+                alt="KAEC Mission, Vision, Core Values"
                 className="w-full h-auto object-contain"
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission Section */}
-      <section className="py-20 lg:py-28 bg-secondary">
-        <div className="container-kaec">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <Target className="w-6 h-6 text-accent" />
-                </div>
-                <span className="text-sm font-semibold text-accent tracking-wider uppercase">
-                  Mission
-                </span>
-              </div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-6 leading-tight">
-                Empower individuals to learn, work, and create with AI.
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                AI를 통해 개인이 배우고, 일하고, 새로운 직업을 만들어갈 수 있도록 돕습니다.
-              </p>
-            </div>
-            <div className="relative">
-              <div className="aspect-square max-w-md mx-auto bg-gradient-to-br from-secondary to-mint-light rounded-3xl flex items-center justify-center">
-                <Target className="w-32 h-32 text-accent/30" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Vision Section */}
-      <section className="py-20 lg:py-28 bg-background">
-        <div className="container-kaec">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="relative">
-                <div className="aspect-square max-w-md mx-auto bg-gradient-to-br from-background to-mint-light rounded-3xl flex items-center justify-center">
-                  <Eye className="w-32 h-32 text-accent/30" />
-                </div>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <Eye className="w-6 h-6 text-accent" />
-                </div>
-                <span className="text-sm font-semibold text-accent tracking-wider uppercase">
-                  Vision
-                </span>
-              </div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-6 leading-tight">
-                The trusted starting point for AI learning, job innovation, and action in Korea.
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                대한민국에서 가장 신뢰받는 AI 학습·창직·실천의 출발점이 됩니다.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Values Section */}
-      <section className="py-20 lg:py-28 bg-secondary">
-        <div className="container-kaec">
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                <Heart className="w-6 h-6 text-accent" />
-              </div>
-            </div>
-            <span className="text-sm font-semibold text-accent tracking-wider uppercase">
-              Core Values
-            </span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">
-              What We Believe
-            </h2>
-            <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              우리가 믿는 가치
+            <p className="text-center text-muted-foreground mt-8 text-lg leading-relaxed max-w-2xl mx-auto">
+              KAEC는 생성형 AI 교육을 통해<br className="hidden sm:inline" />
+              더 많은 사람들이 기술을 이해하고<br className="hidden sm:inline" />
+              삶과 일에 활용하도록 돕습니다.
             </p>
           </div>
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {coreValues.map((value, index) => (
-              <div
-                key={index}
-                className="group p-8 bg-card border border-border rounded-2xl hover:border-accent/30 hover:shadow-lg transition-all duration-300"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors">
-                  <value.icon className="w-7 h-7 text-accent" />
+      {/* Section 2: CEO Message */}
+      <section className="bg-background py-16 lg:py-24">
+        <div className="container-kaec">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="text-sm font-semibold text-accent tracking-wider uppercase">
+                CEO Message
+              </span>
+              <h2 className="text-2xl lg:text-3xl font-bold text-foreground mt-3">
+                대표 인사말
+              </h2>
+            </div>
+
+            <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+              {/* CEO Photo */}
+              <div className="lg:col-span-2">
+                <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
+                  <img
+                    src={ceoPhoto}
+                    alt="대표이사 권재진"
+                    className="w-full h-auto object-cover"
+                  />
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">
-                  {value.titleEn}
-                </h3>
-                <p className="text-accent font-medium mb-4">
-                  {value.titleKr}
+                <div className="text-center mt-4">
+                  <p className="text-lg font-bold text-foreground">권재진</p>
+                  <p className="text-muted-foreground">대표이사 / CEO</p>
+                </div>
+              </div>
+
+              {/* CEO Message Text */}
+              <div className="lg:col-span-3 space-y-6">
+                <p className="text-muted-foreground leading-relaxed">
+                  안녕하세요, 한국AI교육센터 대표 권재진입니다.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  {value.description}
+                  우리는 생성형 AI가 일과 삶을 근본적으로 변화시키는 시대에 살고 있습니다. 
+                  하지만 많은 분들이 이 기술을 어디서부터, 어떻게 시작해야 할지 막막함을 느끼고 계십니다. 
+                  KAEC는 바로 그 출발점이 되고자 합니다.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  저희는 단순히 AI 도구를 가르치는 것이 아니라, 
+                  여러분이 AI를 통해 스스로의 가능성을 발견하고, 
+                  새로운 직업과 비즈니스를 만들어갈 수 있도록 돕고자 합니다. 
+                  청년부터 중·장년까지, 누구나 AI 시대의 주인공이 될 수 있습니다.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  KAEC는 신뢰할 수 있는 교육, 실질적인 컨설팅, 
+                  그리고 함께 성장하는 커뮤니티를 통해 여러분의 여정에 함께하겠습니다. 
+                  AI로 더 나은 내일을 만들어가는 그 길에, KAEC가 든든한 동반자가 되겠습니다.
+                </p>
+                <p className="text-foreground font-medium mt-8">
+                  감사합니다.
                 </p>
               </div>
-            ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Organization */}
+      <section className="bg-secondary py-16 lg:py-24">
+        <div className="container-kaec">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="text-sm font-semibold text-accent tracking-wider uppercase">
+                Organization
+              </span>
+              <h2 className="text-2xl lg:text-3xl font-bold text-foreground mt-3">
+                조직도
+              </h2>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
+              <img
+                src={organizationChart}
+                alt="KAEC 조직도"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+            <p className="text-center text-muted-foreground mt-8 text-lg leading-relaxed max-w-2xl mx-auto">
+              KAEC는 교육·연구·컨설팅이<br className="hidden sm:inline" />
+              유기적으로 연결된 구조로 운영됩니다.
+            </p>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-28 gradient-navy">
+      <section className="py-16 lg:py-20 gradient-navy">
         <div className="container-kaec text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
-            Start Your AI Journey Today
+          <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
+            KAEC와 함께 AI 여정을 시작하세요
           </h2>
-          <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
-            지금 바로 AI 학습을 시작하세요. KAEC가 함께합니다.
+          <p className="text-white/80 mb-8 max-w-xl mx-auto">
+            교육, 컨설팅, 창업·창직까지 — 당신의 목표에 맞는 프로그램을 찾아보세요.
           </p>
           <a
             href="/contact-select"
