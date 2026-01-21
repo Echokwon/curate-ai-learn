@@ -145,8 +145,7 @@ const StartupCareer = () => {
               </Button>
               <Button
                 size="lg"
-                variant="outline"
-                className="border-white/30 text-white hover:bg-white/10"
+                className="bg-white text-primary hover:bg-white/90 font-semibold"
                 asChild
               >
                 <Link to="/contact?type=startup">무료 상담 신청</Link>
