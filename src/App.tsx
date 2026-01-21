@@ -13,6 +13,7 @@ import AiRecommendations from "./pages/AiRecommendations";
 import CmsDashboard from "./pages/CmsDashboard";
 import About from "./pages/About";
 import Consulting from "./pages/Consulting";
+import StartupCareer from "./pages/StartupCareer";
 import Contact from "./pages/Contact";
 import ContactSelect from "./pages/ContactSelect";
 import InquiryBoard from "./pages/InquiryBoard";
@@ -42,6 +43,7 @@ const App = () => (
             <Route path="/cms" element={<CmsDashboard />} />
             <Route path="/about" element={<About />} />
             <Route path="/consulting" element={<Consulting />} />
+            <Route path="/startup-career" element={<StartupCareer />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/contact-select" element={<ContactSelect />} />
             <Route path="/inquiry-board" element={<InquiryBoard />} />
