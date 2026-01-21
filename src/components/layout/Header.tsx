@@ -26,7 +26,7 @@ export const Header = () => {
       <div className="container-kaec">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2" onClick={() => window.scrollTo(0, 0)}>
             <img 
               src={kaecLogo} 
               alt="KAEC 한국AI에듀센터" 
@@ -40,6 +40,7 @@ export const Header = () => {
               <Link
                 key={item.href}
                 to={item.href}
+                onClick={() => window.scrollTo(0, 0)}
                 className={cn(
                   "px-3 py-2 text-sm font-medium rounded-md transition-colors",
                   location.pathname === item.href
@@ -55,7 +56,7 @@ export const Header = () => {
           {/* CTA Button (Desktop) */}
           <div className="hidden md:flex items-center gap-2">
             <Button size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-              <Link to="/contact-select">문의</Link>
+              <Link to="/contact-select" onClick={() => window.scrollTo(0, 0)}>문의</Link>
             </Button>
           </div>
 
@@ -77,7 +78,10 @@ export const Header = () => {
                 <Link
                   key={item.href}
                   to={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.scrollTo(0, 0);
+                  }}
                   className={cn(
                     "px-4 py-3 text-base font-medium rounded-lg transition-colors",
                     location.pathname === item.href
@@ -91,7 +95,10 @@ export const Header = () => {
             </nav>
             <div className="flex flex-col gap-2 mt-4 px-4">
               <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-                <Link to="/contact-select" onClick={() => setMobileMenuOpen(false)}>
+                <Link to="/contact-select" onClick={() => {
+                  setMobileMenuOpen(false);
+                  window.scrollTo(0, 0);
+                }}>
                   문의
                 </Link>
               </Button>
