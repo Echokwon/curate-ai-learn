@@ -20,8 +20,10 @@ import InquiryBoard from "./pages/InquiryBoard";
 import InquiryDetail from "./pages/InquiryDetail";
 import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 import { RequireAdmin } from "./components/auth/RequireAdmin";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -48,6 +50,7 @@ const App = () => (
             <Route path="/contact-select" element={<ContactSelect />} />
             <Route path="/inquiry-board" element={<InquiryBoard />} />
             <Route path="/inquiry/:id" element={<InquiryDetail />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

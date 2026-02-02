@@ -93,13 +93,6 @@ export const trackSponsorImpression = async (
       sponsored_content_id: sponsoredContentId,
       impression_type: impressionType,
     });
-    
-    // Update impression/click count
-    if (impressionType === 'view') {
-      await supabase.rpc('increment_sponsor_impression', { content_id: sponsoredContentId });
-    } else {
-      await supabase.rpc('increment_sponsor_click', { content_id: sponsoredContentId });
-    }
   } catch (error) {
     console.error('Failed to track sponsor impression:', error);
   }

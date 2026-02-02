@@ -618,6 +618,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_sponsor_click: {
+        Args: { content_id: string }
+        Returns: undefined
+      }
+      increment_sponsor_impression: {
+        Args: { content_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
