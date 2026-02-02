@@ -43,7 +43,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone } from "lucide-react";
 import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
 import { getDifficultyColor, Video } from "@/hooks/useVideos";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,6 +51,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
 import { NewsManager } from "@/components/cms/NewsManager";
 import { RecordsManager } from "@/components/cms/RecordsManager";
+import { SponsorManager } from "@/components/cms/SponsorManager";
 import { useAllNews } from "@/hooks/useNewsAdmin";
 
 const difficulties = ["입문", "기초", "실전", "심화"] as const;
@@ -68,7 +69,7 @@ const difficultyOrder = ["입문", "기초", "실전", "심화"];
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [mainTab, setMainTab] = useState<"videos" | "news" | "records">("videos");
+  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors">("videos");
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
@@ -309,8 +310,8 @@ const CmsDashboard = () => {
 
         <div className="container-kaec py-8">
           {/* Main Tabs */}
-          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records")} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3 max-w-xl">
+          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records" | "sponsors")} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-4 max-w-2xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
                 영상 관리
@@ -322,6 +323,10 @@ const CmsDashboard = () => {
               <TabsTrigger value="records" className="gap-2">
                 <Award className="h-4 w-4" />
                 실적 관리
+              </TabsTrigger>
+              <TabsTrigger value="sponsors" className="gap-2">
+                <Megaphone className="h-4 w-4" />
+                스폰서 관리
               </TabsTrigger>
             </TabsList>
 
@@ -667,6 +672,10 @@ const CmsDashboard = () => {
 
             <TabsContent value="records">
               <RecordsManager />
+            </TabsContent>
+
+            <TabsContent value="sponsors">
+              <SponsorManager />
             </TabsContent>
           </Tabs>
         </div>

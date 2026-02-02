@@ -109,6 +109,12 @@ export const Header = () => {
                     </div>
                   </div>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild className="cursor-pointer">
+                    <Link to="/mypage" onClick={() => window.scrollTo(0, 0)}>
+                      <User className="mr-2 h-4 w-4" />
+                      마이페이지
+                    </Link>
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
                     로그아웃
@@ -169,13 +175,24 @@ export const Header = () => {
               </Button>
               
               {isAuthenticated ? (
-                <Button variant="destructive" onClick={() => {
-                  handleSignOut();
-                  setMobileMenuOpen(false);
-                }}>
-                  <LogOut className="w-4 h-4 mr-2" />
-                  로그아웃
-                </Button>
+                <>
+                  <Button variant="outline" asChild>
+                    <Link to="/mypage" onClick={() => {
+                      setMobileMenuOpen(false);
+                      window.scrollTo(0, 0);
+                    }}>
+                      <User className="w-4 h-4 mr-2" />
+                      마이페이지
+                    </Link>
+                  </Button>
+                  <Button variant="destructive" onClick={() => {
+                    handleSignOut();
+                    setMobileMenuOpen(false);
+                  }}>
+                    <LogOut className="w-4 h-4 mr-2" />
+                    로그아웃
+                  </Button>
+                </>
               ) : (
                 <Button className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
                   <Link to="/auth" onClick={() => {
