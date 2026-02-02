@@ -1,8 +1,17 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
 import kaecLogo from "@/assets/kaec-logo.png";
 
 const navItems = [
@@ -20,6 +29,22 @@ const navItems = [
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { user, isAuthenticated, signOut, loading } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+    window.scrollTo(0, 0);
+  };
+
+  const getUserInitial = () => {
+    if (user?.user_metadata?.full_name) {
+      return user.user_metadata.full_name.charAt(0).toUpperCase();
+    }
+    if (user?.email) {
+      return user.email.charAt(0).toUpperCase();
+    }
+    return "U";
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -53,11 +78,51 @@ export const Header = () => {
             ))}
           </nav>
 
-          {/* CTA Button (Desktop) */}
+          {/* CTA Button & Auth (Desktop) */}
           <div className="hidden md:flex items-center gap-2">
-            <Button size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+            <Button size="sm" variant="outline" asChild>
               <Link to="/contact-select" onClick={() => window.scrollTo(0, 0)}>문의</Link>
             </Button>
+            
+            {loading ? (
+              <div className="w-8 h-8 rounded-full bg-muted animate-pulse" />
+            ) : isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+                    <Avatar className="h-9 w-9">
+                      <AvatarFallback className="bg-primary text-primary-foreground text-sm">
+                        {getUserInitial()}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <div className="flex items-center justify-start gap-2 p-2">
+                    <div className="flex flex-col space-y-1 leading-none">
+                      {user?.user_metadata?.full_name && (
+                        <p className="font-medium">{user.user_metadata.full_name}</p>
+                      )}
+                      <p className="w-[200px] truncate text-sm text-muted-foreground">
+                        {user?.email}
+                      </p>
+                    </div>
+                  </div>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    로그아웃
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
+                <Link to="/auth" onClick={() => window.scrollTo(0, 0)}>
+                  <User className="w-4 h-4 mr-1" />
+                  로그인
+                </Link>
+              </Button>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -94,7 +159,7 @@ export const Header = () => {
               ))}
             </nav>
             <div className="flex flex-col gap-2 mt-4 px-4">
-              <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+              <Button variant="outline" asChild>
                 <Link to="/contact-select" onClick={() => {
                   setMobileMenuOpen(false);
                   window.scrollTo(0, 0);
@@ -102,6 +167,26 @@ export const Header = () => {
                   문의
                 </Link>
               </Button>
+              
+              {isAuthenticated ? (
+                <Button variant="destructive" onClick={() => {
+                  handleSignOut();
+                  setMobileMenuOpen(false);
+                }}>
+                  <LogOut className="w-4 h-4 mr-2" />
+                  로그아웃
+                </Button>
+              ) : (
+                <Button className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
+                  <Link to="/auth" onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.scrollTo(0, 0);
+                  }}>
+                    <User className="w-4 h-4 mr-2" />
+                    로그인
+                  </Link>
+                </Button>
+              )}
             </div>
           </div>
         )}
