@@ -94,8 +94,18 @@ export const Footer = () => {
           </div>
         </div>
 
+        {/* Trust Notice */}
+        <div className="mt-8 p-4 rounded-lg bg-primary/5 border border-primary/10">
+          <p className="text-xs text-muted-foreground text-center">
+            본 서비스는 개인정보를 판매하지 않으며, 더 나은 추천을 위해 익명화된 이용 데이터를 활용합니다.{" "}
+            <Link to="/privacy" className="text-primary hover:underline">
+              자세히 알아보기
+            </Link>
+          </p>
+        </div>
+
         {/* Bottom */}
-        <div className="mt-12 pt-6 border-t border-border">
+        <div className="mt-6 pt-6 border-t border-border">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="text-xs text-muted-foreground">
               © 2024 KAEC. All rights reserved.

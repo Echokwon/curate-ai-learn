@@ -8,11 +8,15 @@ import { Button } from "@/components/ui/button";
 import { NewsCard } from "@/components/news/NewsCard";
 import { NewsFilters } from "@/components/news/NewsFilters";
 import { useKaecPickNews, useAiPickNews } from "@/hooks/useNews";
+import { usePageTracking } from "@/hooks/useAnalytics";
 import { type NewsTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
 
 const ITEMS_PER_PAGE = 6;
 
 export default function News() {
+  // Track page view
+  usePageTracking();
+  
   const [contentTab, setContentTab] = useState<NewsTab>('today');
   const [search, setSearch] = useState('');
   const [topic, setTopic] = useState<NewsTopic | 'all'>('all');

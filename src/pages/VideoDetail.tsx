@@ -4,7 +4,9 @@ import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { KaecCommentaryBox } from "@/components/video/KaecCommentaryBox";
 import { RelatedVideos } from "@/components/video/RelatedVideos";
 import { VideoDetailCTA } from "@/components/video/VideoDetailCTA";
+import { SponsoredSection } from "@/components/sponsored/SponsoredSection";
 import { useVideo, useRelatedVideos, getDifficultyColor } from "@/hooks/useVideos";
+import { useDwellTimeTracking, usePageTracking } from "@/hooks/useAnalytics";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +16,10 @@ const VideoDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: video, isLoading: videoLoading } = useVideo(id || "");
   const { data: relatedVideos = [] } = useRelatedVideos(id || "", video?.relatedVideoIds || []);
+  
+  // Track page view and dwell time
+  usePageTracking();
+  useDwellTimeTracking('video', id);
 
   if (videoLoading) {
     return (
@@ -122,11 +128,17 @@ const VideoDetail = () => {
               <VideoDetailCTA />
             </div>
 
-            {/* Right Column - Related Videos */}
-            <div className="lg:col-span-1">
+            {/* Right Column - Related Videos & Sponsored */}
+            <div className="lg:col-span-1 space-y-8">
               <RelatedVideos 
                 videos={relatedVideos} 
                 currentVideoId={video.id}
+              />
+              
+              {/* Sponsored Content */}
+              <SponsoredSection 
+                title="이 단계의 사용자들이 함께 본 콘텐츠" 
+                limit={2} 
               />
             </div>
           </div>
