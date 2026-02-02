@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      anonymous_sessions: {
+        Row: {
+          created_at: string
+          id: string
+          interest_categories: string[] | null
+          last_seen_at: string
+          preferred_difficulty: string | null
+          session_id: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          interest_categories?: string[] | null
+          last_seen_at?: string
+          preferred_difficulty?: string | null
+          session_id: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          interest_categories?: string[] | null
+          last_seen_at?: string
+          preferred_difficulty?: string | null
+          session_id?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       consulting_records: {
         Row: {
           content: string
@@ -83,6 +113,39 @@ export type Database = {
           name?: string
           organization?: string | null
           phone?: string | null
+        }
+        Relationships: []
+      }
+      content_interactions: {
+        Row: {
+          content_id: string
+          content_type: string
+          created_at: string
+          dwell_time_seconds: number | null
+          id: string
+          interaction_type: string
+          session_id: string
+          user_id: string | null
+        }
+        Insert: {
+          content_id: string
+          content_type: string
+          created_at?: string
+          dwell_time_seconds?: number | null
+          id?: string
+          interaction_type: string
+          session_id: string
+          user_id?: string | null
+        }
+        Update: {
+          content_id?: string
+          content_type?: string
+          created_at?: string
+          dwell_time_seconds?: number | null
+          id?: string
+          interaction_type?: string
+          session_id?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -277,6 +340,131 @@ export type Database = {
           thumbnail_url?: string | null
           title?: string
           topic?: Database["public"]["Enums"]["news_topic"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      page_views: {
+        Row: {
+          created_at: string
+          id: string
+          page_path: string
+          page_title: string | null
+          referrer: string | null
+          session_id: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          page_path: string
+          page_title?: string | null
+          referrer?: string | null
+          session_id: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          page_path?: string
+          page_title?: string | null
+          referrer?: string | null
+          session_id?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      sponsor_impressions: {
+        Row: {
+          created_at: string
+          id: string
+          impression_type: string
+          session_id: string
+          sponsored_content_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          impression_type?: string
+          session_id: string
+          sponsored_content_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          impression_type?: string
+          session_id?: string
+          sponsored_content_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sponsor_impressions_sponsored_content_id_fkey"
+            columns: ["sponsored_content_id"]
+            isOneToOne: false
+            referencedRelation: "sponsored_content"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sponsored_content: {
+        Row: {
+          click_count: number | null
+          created_at: string
+          description: string
+          display_label: string | null
+          end_date: string | null
+          id: string
+          image_url: string | null
+          impression_count: number | null
+          is_active: boolean
+          link_url: string
+          min_dwell_time_seconds: number | null
+          min_views_required: number | null
+          sponsor_name: string
+          start_date: string | null
+          target_categories: string[] | null
+          target_difficulty: string[] | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          click_count?: number | null
+          created_at?: string
+          description: string
+          display_label?: string | null
+          end_date?: string | null
+          id?: string
+          image_url?: string | null
+          impression_count?: number | null
+          is_active?: boolean
+          link_url: string
+          min_dwell_time_seconds?: number | null
+          min_views_required?: number | null
+          sponsor_name: string
+          start_date?: string | null
+          target_categories?: string[] | null
+          target_difficulty?: string[] | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          click_count?: number | null
+          created_at?: string
+          description?: string
+          display_label?: string | null
+          end_date?: string | null
+          id?: string
+          image_url?: string | null
+          impression_count?: number | null
+          is_active?: boolean
+          link_url?: string
+          min_dwell_time_seconds?: number | null
+          min_views_required?: number | null
+          sponsor_name?: string
+          start_date?: string | null
+          target_categories?: string[] | null
+          target_difficulty?: string[] | null
+          title?: string
           updated_at?: string
         }
         Relationships: []
