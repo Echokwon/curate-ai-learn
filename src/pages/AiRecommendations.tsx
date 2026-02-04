@@ -47,8 +47,12 @@ const AiRecommendations = () => {
               </h1>
             </div>
             <p className="text-white/80 max-w-2xl">
-              AI가 유튜브에서 자동으로 찾아낸 AI 학습 영상입니다. 
+              AI가 유튜브에서 자동으로 찾아낸 AI 학습 영상입니다.<br />
               관심 분야를 선택하고 새 영상을 수집해보세요.
+            </p>
+            <p className="text-white/80 max-w-2xl mt-4">
+              KAEC는 AI를 단순한 도구 사용법이 아닌,<br />
+              실제 성과로 이어지는 실천 역량으로 다룹니다.
             </p>
           </div>
         </div>

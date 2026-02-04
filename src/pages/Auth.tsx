@@ -11,13 +11,14 @@ import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { toast } from "sonner";
-import { Mail, Lock, User, Loader2 } from "lucide-react";
+import { Mail, Lock, User, Loader2, Phone } from "lucide-react";
 import { z } from "zod";
 
 // Validation schemas
 const emailSchema = z.string().email("올바른 이메일 주소를 입력해주세요");
 const passwordSchema = z.string().min(6, "비밀번호는 최소 6자 이상이어야 합니다");
-
+const phoneSchema = z.string().regex(/^01[016789]\d{7,8}$/, "올바른 휴대폰 번호를 입력해주세요 (예: 01012345678)");
+const otpSchema = z.string().length(6, "인증번호는 6자리입니다");
 const Auth = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -25,6 +26,10 @@ const Auth = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [authMethod, setAuthMethod] = useState<"email" | "phone">("email");
 
   // Check if already logged in
   useEffect(() => {
@@ -147,6 +152,70 @@ const Auth = () => {
     }
   };
 
+  const handleSendOtp = async () => {
+    try {
+      phoneSchema.parse(phone);
+    } catch (err: any) {
+      toast.error(err.errors?.[0]?.message || "올바른 휴대폰 번호를 입력해주세요");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const formattedPhone = `+82${phone.slice(1)}`;
+      const { error } = await supabase.auth.signInWithOtp({
+        phone: formattedPhone,
+      });
+
+      if (error) {
+        toast.error("인증번호 발송 실패: " + error.message);
+        return;
+      }
+
+      setOtpSent(true);
+      toast.success("인증번호가 발송되었습니다.");
+    } catch (error: any) {
+      toast.error("오류가 발생했습니다: " + error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifyOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    try {
+      otpSchema.parse(otp);
+    } catch (err: any) {
+      toast.error(err.errors?.[0]?.message || "인증번호를 확인해주세요");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const formattedPhone = `+82${phone.slice(1)}`;
+      const { data, error } = await supabase.auth.verifyOtp({
+        phone: formattedPhone,
+        token: otp,
+        type: "sms",
+      });
+
+      if (error) {
+        toast.error("인증 실패: " + error.message);
+        return;
+      }
+
+      if (data.user) {
+        toast.success("로그인 성공!");
+        navigate("/");
+      }
+    } catch (error: any) {
+      toast.error("오류가 발생했습니다: " + error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Helmet>
@@ -205,105 +274,190 @@ const Auth = () => {
                 </div>
               </div>
 
-              {/* Email Login/Signup Tabs */}
-              <Tabs defaultValue="login" className="w-full">
-                <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="login">로그인</TabsTrigger>
-                  <TabsTrigger value="signup">회원가입</TabsTrigger>
-                </TabsList>
+              {/* Auth Method Toggle */}
+              <div className="flex gap-2 justify-center mb-4">
+                <Button
+                  variant={authMethod === "email" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setAuthMethod("email")}
+                >
+                  <Mail className="w-4 h-4 mr-2" />
+                  이메일
+                </Button>
+                <Button
+                  variant={authMethod === "phone" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setAuthMethod("phone")}
+                >
+                  <Phone className="w-4 h-4 mr-2" />
+                  휴대폰
+                </Button>
+              </div>
 
-                <TabsContent value="login" className="space-y-4 mt-4">
-                  <form onSubmit={handleEmailLogin} className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="login-email">이메일</Label>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                        <Input
-                          id="login-email"
-                          type="email"
-                          placeholder="your@email.com"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="pl-10"
-                          required
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="login-password">비밀번호</Label>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                        <Input
-                          id="login-password"
-                          type="password"
-                          placeholder="••••••••"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          className="pl-10"
-                          required
-                        />
-                      </div>
-                    </div>
-                    <Button type="submit" className="w-full" disabled={loading}>
-                      {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                      로그인
-                    </Button>
-                  </form>
-                </TabsContent>
+              {authMethod === "email" ? (
+                <Tabs defaultValue="login" className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="login">로그인</TabsTrigger>
+                    <TabsTrigger value="signup">회원가입</TabsTrigger>
+                  </TabsList>
 
-                <TabsContent value="signup" className="space-y-4 mt-4">
-                  <form onSubmit={handleEmailSignUp} className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="signup-name">이름 (선택)</Label>
-                      <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <TabsContent value="login" className="space-y-4 mt-4">
+                    <form onSubmit={handleEmailLogin} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="login-email">이메일</Label>
+                        <div className="relative">
+                          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="login-email"
+                            type="email"
+                            placeholder="your@email.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="pl-10"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="login-password">비밀번호</Label>
+                        <div className="relative">
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="login-password"
+                            type="password"
+                            placeholder="••••••••"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="pl-10"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <Button type="submit" className="w-full" disabled={loading}>
+                        {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                        로그인
+                      </Button>
+                    </form>
+                  </TabsContent>
+
+                  <TabsContent value="signup" className="space-y-4 mt-4">
+                    <form onSubmit={handleEmailSignUp} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="signup-name">이름 (선택)</Label>
+                        <div className="relative">
+                          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="signup-name"
+                            type="text"
+                            placeholder="홍길동"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            className="pl-10"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="signup-email">이메일</Label>
+                        <div className="relative">
+                          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="signup-email"
+                            type="email"
+                            placeholder="your@email.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="pl-10"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="signup-password">비밀번호</Label>
+                        <div className="relative">
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="signup-password"
+                            type="password"
+                            placeholder="6자 이상"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="pl-10"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <Button type="submit" className="w-full" disabled={loading}>
+                        {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                        회원가입
+                      </Button>
+                    </form>
+                  </TabsContent>
+                </Tabs>
+              ) : (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground text-center">
+                    휴대폰 번호로 간편하게 로그인하세요
+                  </p>
+                  {!otpSent ? (
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">휴대폰 번호</Label>
+                        <div className="relative">
+                          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="phone"
+                            type="tel"
+                            placeholder="01012345678"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                            className="pl-10"
+                            maxLength={11}
+                          />
+                        </div>
+                      </div>
+                      <Button 
+                        type="button" 
+                        className="w-full" 
+                        onClick={handleSendOtp}
+                        disabled={loading}
+                      >
+                        {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                        인증번호 받기
+                      </Button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleVerifyOtp} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="otp">인증번호</Label>
                         <Input
-                          id="signup-name"
+                          id="otp"
                           type="text"
-                          placeholder="홍길동"
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          className="pl-10"
+                          placeholder="6자리 인증번호"
+                          value={otp}
+                          onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+                          maxLength={6}
+                          className="text-center text-lg tracking-widest"
                         />
                       </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="signup-email">이메일</Label>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                        <Input
-                          id="signup-email"
-                          type="email"
-                          placeholder="your@email.com"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="pl-10"
-                          required
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="signup-password">비밀번호</Label>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                        <Input
-                          id="signup-password"
-                          type="password"
-                          placeholder="6자 이상"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          className="pl-10"
-                          required
-                        />
-                      </div>
-                    </div>
-                    <Button type="submit" className="w-full" disabled={loading}>
-                      {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                      회원가입
-                    </Button>
-                  </form>
-                </TabsContent>
-              </Tabs>
+                      <Button type="submit" className="w-full" disabled={loading}>
+                        {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                        인증 및 로그인
+                      </Button>
+                      <Button 
+                        type="button" 
+                        variant="ghost" 
+                        className="w-full"
+                        onClick={() => {
+                          setOtpSent(false);
+                          setOtp("");
+                        }}
+                      >
+                        번호 다시 입력
+                      </Button>
+                    </form>
+                  )}
+                </div>
+              )}
 
               <p className="text-xs text-center text-muted-foreground">
                 가입 시{" "}
