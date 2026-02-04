@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import missionVisionImage from "@/assets/kaec-mission-vision.png";
+import missionVisionImage from "@/assets/kaec-mission-vision-new.png";
 import ceoPhoto from "@/assets/ceo-photo.jpg";
 import organizationChart from "@/assets/organization-chart.png";
 

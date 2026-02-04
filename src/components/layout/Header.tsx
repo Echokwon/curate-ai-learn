@@ -16,9 +16,9 @@ import kaecLogo from "@/assets/kaec-logo.png";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "로드맵", href: "/roadmap" },
+  { label: "학습 로드맵", href: "/roadmap" },
   { label: "카테고리", href: "/categories" },
-  { label: "주간추천", href: "/ai-recommendations" },
+  { label: "AI추천", href: "/ai-recommendations" },
   { label: "AI News", href: "/news" },
   { label: "교육·컨설팅", href: "/consulting" },
   { label: "창업·창직", href: "/startup-career" },

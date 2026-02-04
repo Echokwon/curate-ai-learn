@@ -396,8 +396,7 @@ const StartupCareer = () => {
               </Button>
               <Button
                 size="lg"
-                variant="outline"
-                className="border-white/30 text-white hover:bg-white/10"
+                className="bg-white text-primary hover:bg-white/90 font-semibold"
                 asChild
               >
                 <Link to="/contact?type=program">프로그램 문의하기</Link>
