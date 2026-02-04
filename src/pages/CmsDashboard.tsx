@@ -43,7 +43,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen } from "lucide-react";
 import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
 import { getDifficultyColor, Video } from "@/hooks/useVideos";
 import { supabase } from "@/integrations/supabase/client";
@@ -52,7 +52,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { NewsManager } from "@/components/cms/NewsManager";
 import { RecordsManager } from "@/components/cms/RecordsManager";
 import { SponsorManager } from "@/components/cms/SponsorManager";
+import { BlogManager } from "@/components/cms/BlogManager";
 import { useAllNews } from "@/hooks/useNewsAdmin";
+import { useAllBlogPosts } from "@/hooks/useBlog";
 
 const difficulties = ["입문", "기초", "실전", "심화"] as const;
 
@@ -69,7 +71,7 @@ const difficultyOrder = ["입문", "기초", "실전", "심화"];
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors">("videos");
+  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog">("videos");
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
@@ -92,6 +94,7 @@ const CmsDashboard = () => {
   const { data: kaecVideos = [], isLoading: kaecLoading } = useKaecPickVideos(100);
   const { data: aiVideos = [], isLoading: aiLoading } = useAiRecommendedVideos(100);
   const { data: newsList = [] } = useAllNews();
+  const { data: blogPosts = [] } = useAllBlogPosts();
 
   const rawVideos = activeVideoTab === "kaec" ? kaecVideos : aiVideos;
   const isLoading = activeVideoTab === "kaec" ? kaecLoading : aiLoading;
@@ -310,8 +313,8 @@ const CmsDashboard = () => {
 
         <div className="container-kaec py-8">
           {/* Main Tabs */}
-          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records" | "sponsors")} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 max-w-2xl">
+          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records" | "sponsors" | "blog")} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-5 max-w-3xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
                 영상 관리
@@ -319,6 +322,10 @@ const CmsDashboard = () => {
               <TabsTrigger value="news" className="gap-2">
                 <Newspaper className="h-4 w-4" />
                 뉴스 관리
+              </TabsTrigger>
+              <TabsTrigger value="blog" className="gap-2">
+                <BookOpen className="h-4 w-4" />
+                가이드 관리
               </TabsTrigger>
               <TabsTrigger value="records" className="gap-2">
                 <Award className="h-4 w-4" />
@@ -378,11 +385,25 @@ const CmsDashboard = () => {
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">
+                  AI 가이드
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-2">
+                  <BookOpen className="h-5 w-5 text-blue-500" />
+                  <span className="text-2xl font-bold">{blogPosts.length}</span>
+                  <span className="text-muted-foreground">개</span>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">
                   전체 콘텐츠
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <span className="text-2xl font-bold">{kaecVideos.length + aiVideos.length + newsList.length}</span>
+                <span className="text-2xl font-bold">{kaecVideos.length + aiVideos.length + newsList.length + blogPosts.length}</span>
                 <span className="text-muted-foreground ml-1">개</span>
               </CardContent>
             </Card>
@@ -676,6 +697,10 @@ const CmsDashboard = () => {
 
             <TabsContent value="sponsors">
               <SponsorManager />
+            </TabsContent>
+
+            <TabsContent value="blog">
+              <BlogManager />
             </TabsContent>
           </Tabs>
         </div>
