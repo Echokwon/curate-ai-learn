@@ -28,6 +28,7 @@ import Auth from "./pages/Auth";
 import MyPage from "./pages/MyPage";
 import NotFound from "./pages/NotFound";
 import { RequireAdmin } from "./components/auth/RequireAdmin";
+import { Suspense } from "react";
 
 const queryClient = new QueryClient();
 
@@ -49,9 +50,9 @@ const App = () => (
             <Route path="/news/:id" element={<NewsDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogDetail />} />
-             <Route path="/blog/write" element={<BlogWrite />} />
-             <Route path="/blog/write/:id" element={<BlogWrite />} />
-            <Route path="/cms" element={<CmsDashboard />} />
+             <Route path="/blog/write" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
+             <Route path="/blog/write/:id" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
+            <Route path="/cms" element={<RequireAdmin><CmsDashboard /></RequireAdmin>} />
             <Route path="/about" element={<About />} />
             <Route path="/consulting" element={<Consulting />} />
             <Route path="/startup-career" element={<StartupCareer />} />
