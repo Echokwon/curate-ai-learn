@@ -22,6 +22,7 @@ import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
 import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
+ import BlogWrite from "./pages/BlogWrite";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Auth from "./pages/Auth";
 import MyPage from "./pages/MyPage";
@@ -48,6 +49,8 @@ const App = () => (
             <Route path="/news/:id" element={<NewsDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogDetail />} />
+             <Route path="/blog/write" element={<BlogWrite />} />
+             <Route path="/blog/write/:id" element={<BlogWrite />} />
             <Route path="/cms" element={<CmsDashboard />} />
             <Route path="/about" element={<About />} />
             <Route path="/consulting" element={<Consulting />} />

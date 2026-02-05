@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -15,15 +13,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-  DialogClose,
-} from "@/components/ui/dialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,38 +24,22 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Search, BookOpen, Upload, X } from "lucide-react";
+ import { Plus, Pencil, Trash2, Eye, EyeOff, Search, BookOpen, ExternalLink } from "lucide-react";
+ import { useNavigate } from "react-router-dom";
 import {
   useAllBlogPosts,
-  useAddBlogPost,
   useUpdateBlogPost,
   useDeleteBlogPost,
   type BlogPost,
-  type BlogFormData,
 } from "@/hooks/useBlog";
-import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
-
-const emptyFormData: BlogFormData = {
-  title: "",
-  summary: "",
-  content: "",
-  thumbnail_url: "",
-  is_published: false,
-};
 
 export function BlogManager() {
-  const { toast } = useToast();
+   const navigate = useNavigate();
   const { data: posts = [], isLoading } = useAllBlogPosts();
-  const addPost = useAddBlogPost();
   const updatePost = useUpdateBlogPost();
   const deletePost = useDeleteBlogPost();
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
-  const [formData, setFormData] = useState<BlogFormData>(emptyFormData);
-  const [isUploading, setIsUploading] = useState(false);
 
   const filteredPosts = posts.filter((post) => {
     if (!searchQuery.trim()) return true;
@@ -77,208 +50,22 @@ export function BlogManager() {
     );
   });
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    // Validate file type
-    if (!file.type.startsWith('image/')) {
-      toast({ title: "이미지 파일만 업로드 가능합니다.", variant: "destructive" });
-      return;
-    }
-
-    // Validate file size (5MB max)
-    if (file.size > 5 * 1024 * 1024) {
-      toast({ title: "파일 크기는 5MB 이하여야 합니다.", variant: "destructive" });
-      return;
-    }
-
-    setIsUploading(true);
-    try {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-      const filePath = `thumbnails/${fileName}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from('blog-images')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('blog-images')
-        .getPublicUrl(filePath);
-
-      setFormData(prev => ({ ...prev, thumbnail_url: publicUrl }));
-      toast({ title: "이미지가 업로드되었습니다." });
-    } catch (error) {
-      console.error('Image upload error:', error);
-      toast({ title: "이미지 업로드 실패", variant: "destructive" });
-    } finally {
-      setIsUploading(false);
-    }
-  };
-
-  const handleRemoveImage = () => {
-    setFormData(prev => ({ ...prev, thumbnail_url: "" }));
-  };
-
-  const handleAdd = () => {
-    if (!formData.title || !formData.summary || !formData.content) {
-      toast({ title: "필수 항목을 입력해주세요.", variant: "destructive" });
-      return;
-    }
-    addPost.mutate(formData, {
-      onSuccess: () => {
-        setIsAddDialogOpen(false);
-        setFormData(emptyFormData);
-      },
-    });
-  };
-
-  const handleUpdate = () => {
-    if (!editingPost) return;
-    if (!formData.title || !formData.summary || !formData.content) {
-      toast({ title: "필수 항목을 입력해주세요.", variant: "destructive" });
-      return;
-    }
-    updatePost.mutate(
-      { id: editingPost.id, formData },
-      {
-        onSuccess: () => {
-          setEditingPost(null);
-          setFormData(emptyFormData);
-        },
-      }
-    );
-  };
-
-  const openEditDialog = (post: BlogPost) => {
-    setEditingPost(post);
-    setFormData({
-      title: post.title,
-      summary: post.summary,
-      content: post.content,
-      thumbnail_url: post.thumbnail_url || "",
-      is_published: post.is_published,
+   const handleTogglePublish = (post: BlogPost) => {
+     updatePost.mutate({
+       id: post.id,
+       formData: {
+         title: post.title,
+         summary: post.summary,
+         content: post.content,
+         thumbnail_url: post.thumbnail_url || undefined,
+         is_published: !post.is_published,
+       },
     });
   };
 
   const handleDelete = (id: string) => {
     deletePost.mutate(id);
   };
-
-  const PostForm = ({ isEdit = false }: { isEdit?: boolean }) => (
-    <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
-      <div>
-        <Label htmlFor="title">제목 *</Label>
-        <Input
-          id="title"
-          value={formData.title}
-          onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-          placeholder="글 제목을 입력하세요"
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="summary">요약 *</Label>
-        <Textarea
-          id="summary"
-          value={formData.summary}
-          onChange={(e) => setFormData(prev => ({ ...prev, summary: e.target.value }))}
-          placeholder="목록에 표시될 요약을 입력하세요"
-          rows={2}
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="content">본문 *</Label>
-        <Textarea
-          id="content"
-          value={formData.content}
-          onChange={(e) => setFormData(prev => ({ ...prev, content: e.target.value }))}
-          placeholder="본문 내용을 입력하세요. 마크다운 형식을 지원합니다 (# 제목, ## 소제목, - 목록)"
-          rows={12}
-          className="font-mono text-sm"
-        />
-      </div>
-
-      <div>
-        <Label>대표 이미지</Label>
-        {formData.thumbnail_url ? (
-          <div className="mt-2 relative inline-block">
-            <img
-              src={formData.thumbnail_url}
-              alt="Thumbnail preview"
-              className="w-48 h-32 object-cover rounded-lg border"
-            />
-            <Button
-              type="button"
-              variant="destructive"
-              size="icon"
-              className="absolute -top-2 -right-2 h-6 w-6"
-              onClick={handleRemoveImage}
-            >
-              <X className="h-3 w-3" />
-            </Button>
-          </div>
-        ) : (
-          <div className="mt-2 space-y-2">
-            <div className="flex gap-2">
-              <Input
-                type="file"
-                accept="image/*"
-                onChange={handleImageUpload}
-                disabled={isUploading}
-                className="flex-1"
-              />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-muted-foreground">또는 URL 직접 입력:</span>
-              <Input
-                value={formData.thumbnail_url}
-                onChange={(e) => setFormData(prev => ({ ...prev, thumbnail_url: e.target.value }))}
-                placeholder="https://example.com/image.jpg"
-                className="flex-1"
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="flex items-center gap-2">
-        <Switch
-          id="is_published"
-          checked={formData.is_published}
-          onCheckedChange={(checked) => setFormData(prev => ({ ...prev, is_published: checked }))}
-        />
-        <Label htmlFor="is_published">게시 상태</Label>
-        {formData.is_published ? (
-          <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
-            <Eye className="h-3 w-3 mr-1" />
-            공개
-          </Badge>
-        ) : (
-          <Badge variant="secondary">
-            <EyeOff className="h-3 w-3 mr-1" />
-            비공개
-          </Badge>
-        )}
-      </div>
-
-      <DialogFooter>
-        <DialogClose asChild>
-          <Button variant="outline">취소</Button>
-        </DialogClose>
-        <Button
-          onClick={isEdit ? handleUpdate : handleAdd}
-          disabled={addPost.isPending || updatePost.isPending}
-        >
-          {isEdit ? "수정" : "추가"}
-        </Button>
-      </DialogFooter>
-    </div>
-  );
 
   if (isLoading) {
     return (
@@ -305,21 +92,14 @@ export function BlogManager() {
             <BookOpen className="h-5 w-5" />
             AI 가이드 관리
           </CardTitle>
-          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-            <DialogTrigger asChild>
-              <Button onClick={() => setFormData(emptyFormData)}>
-                <Plus className="h-4 w-4 mr-2" />
-                새 글 작성
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-2xl">
-              <DialogHeader>
-                <DialogTitle>새 글 작성</DialogTitle>
-              </DialogHeader>
-              <PostForm />
-            </DialogContent>
-          </Dialog>
+           <Button onClick={() => navigate('/blog/write')}>
+             <Plus className="h-4 w-4 mr-2" />
+             새 글 작성
+           </Button>
         </div>
+         <p className="text-sm text-muted-foreground mt-1">
+           글 작성 및 수정은 블로그 페이지에서 진행됩니다.
+         </p>
       </CardHeader>
       <CardContent>
         {/* Search */}
@@ -371,52 +151,50 @@ export function BlogManager() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      {post.is_published ? (
-                        <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
-                          <Eye className="h-3 w-3 mr-1" />
-                          공개
-                        </Badge>
-                      ) : (
-                        <Badge variant="secondary">
-                          <EyeOff className="h-3 w-3 mr-1" />
-                          비공개
-                        </Badge>
-                      )}
+                       <div className="flex items-center gap-2">
+                         <Switch
+                           checked={post.is_published}
+                           onCheckedChange={() => handleTogglePublish(post)}
+                           disabled={updatePost.isPending}
+                         />
+                         {post.is_published ? (
+                           <Badge className="bg-primary/10 text-primary border-primary/20">
+                             <Eye className="h-3 w-3 mr-1" />
+                             공개
+                           </Badge>
+                         ) : (
+                           <Badge variant="secondary">
+                             <EyeOff className="h-3 w-3 mr-1" />
+                             비공개
+                           </Badge>
+                         )}
+                       </div>
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
                       {new Date(post.created_at).toLocaleDateString('ko-KR')}
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex gap-1 justify-end">
-                        <Dialog
-                          open={editingPost?.id === post.id}
-                          onOpenChange={(open) => {
-                            if (!open) {
-                              setEditingPost(null);
-                              setFormData(emptyFormData);
-                            }
-                          }}
+                         <Button
+                           variant="ghost"
+                           size="icon"
+                           onClick={() => window.open(`/blog/${post.id}`, '_blank')}
+                           title="보기"
                         >
-                          <DialogTrigger asChild>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => openEditDialog(post)}
-                            >
-                              <Pencil className="h-4 w-4" />
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent className="max-w-2xl">
-                            <DialogHeader>
-                              <DialogTitle>글 수정</DialogTitle>
-                            </DialogHeader>
-                            <PostForm isEdit />
-                          </DialogContent>
-                        </Dialog>
+                           <ExternalLink className="h-4 w-4" />
+                         </Button>
+                         <Button
+                           variant="ghost"
+                           size="icon"
+                           onClick={() => navigate(`/blog/write/${post.id}`)}
+                           title="수정"
+                         >
+                           <Pencil className="h-4 w-4" />
+                         </Button>
 
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="icon">
+                             <Button variant="ghost" size="icon" title="삭제">
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
                           </AlertDialogTrigger>

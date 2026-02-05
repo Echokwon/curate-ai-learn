@@ -1,15 +1,36 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, Calendar, BookOpen } from "lucide-react";
+ import { ArrowLeft, Calendar, BookOpen, Pencil, Trash2 } from "lucide-react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { useBlogPost } from "@/hooks/useBlog";
+ import { useBlogPost, useDeleteBlogPost } from "@/hooks/useBlog";
+ import { useAuth } from "@/hooks/useAuth";
 import { Helmet } from "react-helmet-async";
+ import {
+   AlertDialog,
+   AlertDialogAction,
+   AlertDialogCancel,
+   AlertDialogContent,
+   AlertDialogDescription,
+   AlertDialogFooter,
+   AlertDialogHeader,
+   AlertDialogTitle,
+   AlertDialogTrigger,
+ } from "@/components/ui/alert-dialog";
 
 export default function BlogDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { data: post, isLoading, error } = useBlogPost(id);
+   const deletePost = useDeleteBlogPost();
+   const { isAdmin } = useAuth();
+ 
+   const handleDelete = async () => {
+     if (id) {
+       await deletePost.mutateAsync(id);
+       navigate('/blog');
+     }
+   };
 
   if (isLoading) {
     return (
@@ -69,12 +90,52 @@ export default function BlogDetail() {
 
         <div className="container-kaec py-8 max-w-4xl">
           {/* Back Button */}
-          <Link to="/blog">
-            <Button variant="ghost" size="sm" className="mb-6 -ml-2">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              목록으로
-            </Button>
-          </Link>
+           <div className="flex items-center justify-between mb-6">
+             <Link to="/blog">
+               <Button variant="ghost" size="sm" className="-ml-2">
+                 <ArrowLeft className="h-4 w-4 mr-2" />
+                 목록으로
+               </Button>
+             </Link>
+             {isAdmin && (
+               <div className="flex gap-2">
+                 <Button
+                   variant="outline"
+                   size="sm"
+                   onClick={() => navigate(`/blog/write/${id}`)}
+                   className="gap-1"
+                 >
+                   <Pencil className="h-4 w-4" />
+                   수정
+                 </Button>
+                 <AlertDialog>
+                   <AlertDialogTrigger asChild>
+                     <Button variant="outline" size="sm" className="gap-1 text-destructive hover:text-destructive">
+                       <Trash2 className="h-4 w-4" />
+                       삭제
+                     </Button>
+                   </AlertDialogTrigger>
+                   <AlertDialogContent>
+                     <AlertDialogHeader>
+                       <AlertDialogTitle>글 삭제</AlertDialogTitle>
+                       <AlertDialogDescription>
+                         이 글을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
+                       </AlertDialogDescription>
+                     </AlertDialogHeader>
+                     <AlertDialogFooter>
+                       <AlertDialogCancel>취소</AlertDialogCancel>
+                       <AlertDialogAction
+                         onClick={handleDelete}
+                         className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                       >
+                         삭제
+                       </AlertDialogAction>
+                     </AlertDialogFooter>
+                   </AlertDialogContent>
+                 </AlertDialog>
+               </div>
+             )}
+           </div>
 
           {/* Header */}
           <header className="mb-8">
@@ -101,35 +162,10 @@ export default function BlogDetail() {
           </div>
 
           {/* Content */}
-          <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
-            {/* Render content - supports basic formatting with line breaks */}
-            {post.content.split('\n').map((paragraph, index) => {
-              if (!paragraph.trim()) return <br key={index} />;
-              
-              // Check for headers (lines starting with #)
-              if (paragraph.startsWith('### ')) {
-                return <h3 key={index}>{paragraph.replace('### ', '')}</h3>;
-              }
-              if (paragraph.startsWith('## ')) {
-                return <h2 key={index}>{paragraph.replace('## ', '')}</h2>;
-              }
-              if (paragraph.startsWith('# ')) {
-                return <h1 key={index}>{paragraph.replace('# ', '')}</h1>;
-              }
-              
-              // Check for list items
-              if (paragraph.startsWith('- ') || paragraph.startsWith('* ')) {
-                return (
-                  <li key={index} className="ml-4 list-disc">
-                    {paragraph.replace(/^[-*]\s/, '')}
-                  </li>
-                );
-              }
-              
-              // Regular paragraph
-              return <p key={index}>{paragraph}</p>;
-            })}
-          </div>
+           <div 
+             className="blog-content prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary"
+             dangerouslySetInnerHTML={{ __html: post.content }}
+           />
 
           {/* Footer Navigation */}
           <div className="mt-12 pt-8 border-t">
