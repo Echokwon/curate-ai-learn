@@ -1,13 +1,17 @@
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
+ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Calendar, BookOpen } from "lucide-react";
-import { Link } from "react-router-dom";
+ import { Calendar, BookOpen, PenSquare } from "lucide-react";
+ import { Link, useNavigate } from "react-router-dom";
 import { usePublishedBlogPosts } from "@/hooks/useBlog";
+ import { useAuth } from "@/hooks/useAuth";
 import { Helmet } from "react-helmet-async";
 
 export default function Blog() {
   const { data: posts = [], isLoading } = usePublishedBlogPosts();
+   const { isAdmin } = useAuth();
+   const navigate = useNavigate();
 
   return (
     <Layout>
@@ -31,6 +35,16 @@ export default function Blog() {
             <br />
             초보자부터 전문가까지 모두를 위한 가이드입니다.
           </p>
+           {isAdmin && (
+             <Button
+               onClick={() => navigate('/blog/write')}
+               className="mt-6 gap-2"
+               size="lg"
+             >
+               <PenSquare className="h-5 w-5" />
+               글쓰기
+             </Button>
+           )}
         </div>
       </section>
 
@@ -88,7 +102,7 @@ export default function Blog() {
 
                       {/* Summary */}
                       <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
-                        {post.summary}
+                         {post.summary || ""}
                       </p>
 
                       {/* Date */}
