@@ -5,48 +5,66 @@ import { supabase } from '@/integrations/supabase/client';
 export const useAuth = () => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
-   const [isAdmin, setIsAdmin] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    // Set up auth state listener FIRST
+    let isMounted = true;
+
+    const checkAdminRole = async (userId: string) => {
+      try {
+        const { data } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', userId)
+          .eq('role', 'admin')
+          .maybeSingle();
+        if (isMounted) setIsAdmin(!!data);
+      } catch {
+        if (isMounted) setIsAdmin(false);
+      }
+    };
+
+    // Listener for ONGOING auth changes (does NOT control isLoading)
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-       async (event, session) => {
+      (event, session) => {
+        if (!isMounted) return;
         setSession(session);
         setUser(session?.user ?? null);
-         
-         if (session?.user) {
-           // Check admin role
-           const { data } = await supabase.rpc('has_role', {
-             _user_id: session.user.id,
-             _role: 'admin'
-           });
-           setIsAdmin(!!data);
-         } else {
-           setIsAdmin(false);
-         }
-         
-        setLoading(false);
+
+        // Fire and forget - don't await, don't set loading
+        if (session?.user) {
+          checkAdminRole(session.user.id);
+        } else {
+          setIsAdmin(false);
+        }
       }
     );
 
-    // THEN check for existing session
-     supabase.auth.getSession().then(async ({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-       
-       if (session?.user) {
-         const { data } = await supabase.rpc('has_role', {
-           _user_id: session.user.id,
-           _role: 'admin'
-         });
-         setIsAdmin(!!data);
-       }
-       
-      setLoading(false);
-    });
+    // INITIAL load (controls isLoading)
+    const initializeAuth = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!isMounted) return;
 
-    return () => subscription.unsubscribe();
+        setSession(session);
+        setUser(session?.user ?? null);
+
+        // Fetch role BEFORE setting loading false
+        if (session?.user) {
+          await checkAdminRole(session.user.id);
+        }
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    };
+
+    initializeAuth();
+
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const signOut = async () => {
@@ -56,9 +74,9 @@ export const useAuth = () => {
   return {
     user,
     session,
-    loading,
-     isLoading: loading,
-     isAdmin,
+    loading: isLoading,
+    isLoading,
+    isAdmin,
     signOut,
     isAuthenticated: !!user,
   };
