@@ -27,8 +27,6 @@ const Auth = () => {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [otp, setOtp] = useState("");
-  const [otpSent, setOtpSent] = useState(false);
   const [authMethod, setAuthMethod] = useState<"email" | "phone">("email");
 
   // Check if already logged in
@@ -152,28 +150,48 @@ const Auth = () => {
     }
   };
 
-  const handleSendOtp = async () => {
+  const handlePhoneSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
     try {
       phoneSchema.parse(phone);
+      passwordSchema.parse(password);
     } catch (err: any) {
-      toast.error(err.errors?.[0]?.message || "올바른 휴대폰 번호를 입력해주세요");
+      toast.error(err.errors?.[0]?.message || "입력값을 확인해주세요");
       return;
     }
 
     setLoading(true);
     try {
-      const formattedPhone = `+82${phone.slice(1)}`;
-      const { error } = await supabase.auth.signInWithOtp({
-        phone: formattedPhone,
+      // 휴대폰 번호를 이메일 형식으로 변환하여 가입
+      const phoneEmail = `${phone}@phone.kaec.app`;
+      
+      const { data, error } = await supabase.auth.signUp({
+        email: phoneEmail,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/`,
+          data: {
+            full_name: name,
+            phone: phone,
+            auth_type: 'phone',
+          },
+        },
       });
 
       if (error) {
-        toast.error("인증번호 발송 실패: " + error.message);
+        if (error.message.includes("already registered")) {
+          toast.error("이미 가입된 휴대폰 번호입니다. 로그인을 시도해주세요.");
+        } else {
+          toast.error("회원가입 실패: " + error.message);
+        }
         return;
       }
 
-      setOtpSent(true);
-      toast.success("인증번호가 발송되었습니다.");
+      if (data.user) {
+        toast.success("회원가입 완료!");
+        navigate("/");
+      }
     } catch (error: any) {
       toast.error("오류가 발생했습니다: " + error.message);
     } finally {
@@ -181,27 +199,32 @@ const Auth = () => {
     }
   };
 
-  const handleVerifyOtp = async (e: React.FormEvent) => {
+  const handlePhoneLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     
     try {
-      otpSchema.parse(otp);
+      phoneSchema.parse(phone);
+      passwordSchema.parse(password);
     } catch (err: any) {
-      toast.error(err.errors?.[0]?.message || "인증번호를 확인해주세요");
+      toast.error(err.errors?.[0]?.message || "입력값을 확인해주세요");
       return;
     }
 
     setLoading(true);
     try {
-      const formattedPhone = `+82${phone.slice(1)}`;
-      const { data, error } = await supabase.auth.verifyOtp({
-        phone: formattedPhone,
-        token: otp,
-        type: "sms",
+      const phoneEmail = `${phone}@phone.kaec.app`;
+      
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: phoneEmail,
+        password,
       });
 
       if (error) {
-        toast.error("인증 실패: " + error.message);
+        if (error.message.includes("Invalid login credentials")) {
+          toast.error("휴대폰 번호 또는 비밀번호가 올바르지 않습니다.");
+        } else {
+          toast.error("로그인 실패: " + error.message);
+        }
         return;
       }
 
@@ -394,69 +417,106 @@ const Auth = () => {
                   </TabsContent>
                 </Tabs>
               ) : (
-                <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground text-center">
-                    휴대폰 번호로 간편하게 로그인하세요
-                  </p>
-                  {!otpSent ? (
-                    <div className="space-y-4">
+                <Tabs defaultValue="login" className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="login">로그인</TabsTrigger>
+                    <TabsTrigger value="signup">회원가입</TabsTrigger>
+                  </TabsList>
+
+                  <TabsContent value="login" className="space-y-4 mt-4">
+                    <form onSubmit={handlePhoneLogin} className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="phone">휴대폰 번호</Label>
+                        <Label htmlFor="phone-login">휴대폰 번호</Label>
                         <div className="relative">
                           <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                           <Input
-                            id="phone"
+                            id="phone-login"
                             type="tel"
                             placeholder="01012345678"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                             className="pl-10"
                             maxLength={11}
+                            required
                           />
                         </div>
                       </div>
-                      <Button 
-                        type="button" 
-                        className="w-full" 
-                        onClick={handleSendOtp}
-                        disabled={loading}
-                      >
-                        {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                        인증번호 받기
-                      </Button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleVerifyOtp} className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="otp">인증번호</Label>
-                        <Input
-                          id="otp"
-                          type="text"
-                          placeholder="6자리 인증번호"
-                          value={otp}
-                          onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                          maxLength={6}
-                          className="text-center text-lg tracking-widest"
-                        />
+                        <Label htmlFor="phone-login-password">비밀번호</Label>
+                        <div className="relative">
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="phone-login-password"
+                            type="password"
+                            placeholder="••••••••"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="pl-10"
+                            required
+                          />
+                        </div>
                       </div>
                       <Button type="submit" className="w-full" disabled={loading}>
                         {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                        인증 및 로그인
-                      </Button>
-                      <Button 
-                        type="button" 
-                        variant="ghost" 
-                        className="w-full"
-                        onClick={() => {
-                          setOtpSent(false);
-                          setOtp("");
-                        }}
-                      >
-                        번호 다시 입력
+                        로그인
                       </Button>
                     </form>
-                  )}
-                </div>
+                  </TabsContent>
+
+                  <TabsContent value="signup" className="space-y-4 mt-4">
+                    <form onSubmit={handlePhoneSignUp} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="phone-signup-name">이름 (선택)</Label>
+                        <div className="relative">
+                          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="phone-signup-name"
+                            type="text"
+                            placeholder="홍길동"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            className="pl-10"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="phone-signup">휴대폰 번호</Label>
+                        <div className="relative">
+                          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="phone-signup"
+                            type="tel"
+                            placeholder="01012345678"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                            className="pl-10"
+                            maxLength={11}
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="phone-signup-password">비밀번호</Label>
+                        <div className="relative">
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Input
+                            id="phone-signup-password"
+                            type="password"
+                            placeholder="6자 이상"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="pl-10"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <Button type="submit" className="w-full" disabled={loading}>
+                        {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                        회원가입
+                      </Button>
+                    </form>
+                  </TabsContent>
+                </Tabs>
               )}
 
               <p className="text-xs text-center text-muted-foreground">
