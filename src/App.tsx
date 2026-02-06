@@ -22,7 +22,10 @@ import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
 import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
- import BlogWrite from "./pages/BlogWrite";
+import BlogWrite from "./pages/BlogWrite";
+import AiPlayground from "./pages/AiPlayground";
+import AiPlaygroundPlay from "./pages/AiPlaygroundPlay";
+import AiPlaygroundWrite from "./pages/AiPlaygroundWrite";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Auth from "./pages/Auth";
 import MyPage from "./pages/MyPage";
@@ -50,8 +53,12 @@ const App = () => (
             <Route path="/news/:id" element={<NewsDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogDetail />} />
-             <Route path="/blog/write" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
-             <Route path="/blog/write/:id" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
+            <Route path="/blog/write" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
+            <Route path="/blog/write/:id" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
+            <Route path="/ai-playground" element={<AiPlayground />} />
+            <Route path="/ai-playground/:id" element={<AiPlaygroundPlay />} />
+            <Route path="/ai-playground/write" element={<RequireAdmin><AiPlaygroundWrite /></RequireAdmin>} />
+            <Route path="/ai-playground/write/:id" element={<RequireAdmin><AiPlaygroundWrite /></RequireAdmin>} />
             <Route path="/cms" element={<RequireAdmin><CmsDashboard /></RequireAdmin>} />
             <Route path="/about" element={<About />} />
             <Route path="/consulting" element={<Consulting />} />
