@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import kaecLogo from "@/assets/kaec-logo.png";
 
-const navItems = [
+const baseNavItems = [
   { label: "Home", href: "/" },
   { label: "학습 로드맵", href: "/roadmap" },
   { label: "카테고리", href: "/categories" },
@@ -24,13 +24,17 @@ const navItems = [
   { label: "교육·컨설팅", href: "/consulting" },
   { label: "창업·창직", href: "/startup-career" },
   { label: "About", href: "/about" },
-  { label: "CMS", href: "/cms" },
 ];
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const { user, isAuthenticated, signOut, loading } = useAuth();
+  const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
+
+  // 관리자에게만 CMS 메뉴 표시
+  const navItems = isAdmin 
+    ? [...baseNavItems, { label: "CMS", href: "/cms" }]
+    : baseNavItems;
 
   const handleSignOut = async () => {
     await signOut();
