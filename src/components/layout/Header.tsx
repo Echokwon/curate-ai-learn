@@ -21,6 +21,7 @@ const baseNavItems = [
   { label: "AI추천", href: "/ai-recommendations" },
   { label: "AI News", href: "/news" },
   { label: "AI 가이드", href: "/blog" },
+  { label: "AI 체험관", href: "/ai-playground" },
   { label: "교육·컨설팅", href: "/consulting" },
   { label: "창업·창직", href: "/startup-career" },
   { label: "About", href: "/about" },
