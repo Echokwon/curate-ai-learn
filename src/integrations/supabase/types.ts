@@ -732,7 +732,7 @@ export type Database = {
     Enums: {
       app_role: "admin" | "moderator" | "user"
       difficulty_level: "입문" | "기초" | "실전" | "심화"
-      news_tab: "today" | "weekly" | "tools"
+      news_tab: "today" | "weekly" | "tools" | "ceo_column"
       news_topic:
         | "generative_ai"
         | "work_automation"
@@ -871,7 +871,7 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "moderator", "user"],
       difficulty_level: ["입문", "기초", "실전", "심화"],
-      news_tab: ["today", "weekly", "tools"],
+      news_tab: ["today", "weekly", "tools", "ceo_column"],
       news_topic: [
         "generative_ai",
         "work_automation",
