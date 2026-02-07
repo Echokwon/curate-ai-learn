@@ -26,6 +26,7 @@ import BlogWrite from "./pages/BlogWrite";
 import AiPlayground from "./pages/AiPlayground";
 import AiPlaygroundPlay from "./pages/AiPlaygroundPlay";
 import AiPlaygroundWrite from "./pages/AiPlaygroundWrite";
+import CeoColumnWrite from "./pages/CeoColumnWrite";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Auth from "./pages/Auth";
 import MyPage from "./pages/MyPage";
@@ -50,6 +51,8 @@ const App = () => (
             <Route path="/categories" element={<Categories />} />
             <Route path="/ai-recommendations" element={<AiRecommendations />} />
             <Route path="/news" element={<News />} />
+            <Route path="/news/ceo-column/write" element={<RequireAdmin><CeoColumnWrite /></RequireAdmin>} />
+            <Route path="/news/ceo-column/write/:id" element={<RequireAdmin><CeoColumnWrite /></RequireAdmin>} />
             <Route path="/news/:id" element={<NewsDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogDetail />} />

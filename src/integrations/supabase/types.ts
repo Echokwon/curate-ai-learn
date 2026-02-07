@@ -349,6 +349,7 @@ export type Database = {
       }
       news: {
         Row: {
+          content: string | null
           content_points: string[]
           created_at: string
           difficulty: Database["public"]["Enums"]["difficulty_level"]
@@ -370,6 +371,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          content?: string | null
           content_points?: string[]
           created_at?: string
           difficulty: Database["public"]["Enums"]["difficulty_level"]
@@ -391,6 +393,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          content?: string | null
           content_points?: string[]
           created_at?: string
           difficulty?: Database["public"]["Enums"]["difficulty_level"]

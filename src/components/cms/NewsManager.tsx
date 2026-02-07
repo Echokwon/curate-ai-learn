@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,7 +34,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Plus, Pencil, Trash2, ExternalLink, Loader2, Newspaper, Sparkles } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Loader2, Newspaper, Sparkles, PenLine } from "lucide-react";
 import { 
   useAllNews, 
   useAddNews, 
@@ -154,13 +155,20 @@ export function NewsManager() {
             AI News 관리
           </CardTitle>
 
-          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-            <DialogTrigger asChild>
-              <Button onClick={handleOpenAdd}>
-                <Plus className="h-4 w-4 mr-2" />
-                새 뉴스 추가
-              </Button>
-            </DialogTrigger>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" asChild>
+              <Link to="/news/ceo-column/write">
+                <PenLine className="h-4 w-4 mr-2" />
+                CEO 칼럼 작성
+              </Link>
+            </Button>
+            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+              <DialogTrigger asChild>
+                <Button onClick={handleOpenAdd}>
+                  <Plus className="h-4 w-4 mr-2" />
+                  새 뉴스 추가
+                </Button>
+              </DialogTrigger>
             <DialogContent className="max-w-lg">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
@@ -201,6 +209,7 @@ export function NewsManager() {
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
       </CardHeader>
 
