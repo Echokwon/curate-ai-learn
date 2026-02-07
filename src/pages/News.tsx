@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { Newspaper, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Newspaper, ChevronLeft, ChevronRight, PenLine } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -9,13 +10,14 @@ import { NewsCard } from "@/components/news/NewsCard";
 import { NewsFilters } from "@/components/news/NewsFilters";
 import { useKaecPickNews, useAiPickNews } from "@/hooks/useNews";
 import { usePageTracking } from "@/hooks/useAnalytics";
+import { useAuth } from "@/hooks/useAuth";
 import { type NewsTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
 
 const ITEMS_PER_PAGE = 6;
 
 export default function News() {
-  // Track page view
   usePageTracking();
+  const { isAdmin } = useAuth();
   
   const [contentTab, setContentTab] = useState<NewsTab>('today');
   const [search, setSearch] = useState('');
@@ -137,6 +139,18 @@ export default function News() {
                 <TabsTrigger value="tools">툴/업데이트</TabsTrigger>
                 <TabsTrigger value="ceo_column">CEO 칼럼</TabsTrigger>
               </TabsList>
+
+              {/* CEO 칼럼 글쓰기 버튼 */}
+              {contentTab === "ceo_column" && isAdmin && (
+                <div className="flex justify-end">
+                  <Button asChild>
+                    <Link to="/news/ceo-column/write">
+                      <PenLine className="h-4 w-4 mr-2" />
+                      칼럼 작성
+                    </Link>
+                  </Button>
+                </div>
+              )}
 
               {/* Filters */}
               <NewsFilters

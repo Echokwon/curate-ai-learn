@@ -7,6 +7,7 @@ export interface NewsItem {
   id: string;
   title: string;
   summary: string;
+  content?: string;
   content_points: string[];
   thumbnail_url?: string;
   topic: NewsTopic;

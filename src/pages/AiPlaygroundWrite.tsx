@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Layout } from "@/components/layout/Layout";
@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAiDemo, useCreateAiDemo, useUpdateAiDemo, useDeleteAiDemo } from "@/hooks/useAiDemos";
 import { ArrowLeft, Save, Trash2, Upload, Eye } from "lucide-react";
+import { IFRAME_ICON_DEFINITIONS } from "@/components/playground/iframeIcons";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -255,25 +256,17 @@ const AiPlaygroundWrite = () => {
             </CardContent>
           </Card>
 
-          {/* Preview */}
+          {/* Live Preview */}
           {content && (
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Eye className="w-5 h-5" />
-                  미리보기
+                  실시간 미리보기
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">
-                  저장 후 AI 체험관 페이지에서 실제 동작을 확인할 수 있습니다.
-                </p>
-                <div className="bg-muted rounded-lg p-4">
-                  <pre className="text-xs overflow-x-auto max-h-48">
-                    {content.slice(0, 500)}
-                    {content.length > 500 && "..."}
-                  </pre>
-                </div>
+                <LivePreview content={content} />
               </CardContent>
             </Card>
           )}
@@ -282,5 +275,88 @@ const AiPlaygroundWrite = () => {
     </Layout>
   );
 };
+
+// Live iframe preview component
+function LivePreview({ content }: { content: string }) {
+  const transformCodeForBrowser = (code: string): string => {
+    let transformed = code;
+    transformed = transformed.replace(/^import\s+.*?['"];?\s*$/gm, '');
+    transformed = transformed.replace(/export\s+default\s+function\s+/g, 'function ');
+    transformed = transformed.replace(/export\s+default\s+class\s+/g, 'class ');
+    transformed = transformed.replace(/export\s+default\s+(\w+)\s*;?\s*$/gm, '// Default export: $1');
+    transformed = transformed.replace(/export\s+(const|let|var)\s+/g, '$1 ');
+    transformed = transformed.replace(/export\s+function\s+/g, 'function ');
+    transformed = transformed.replace(/export\s+class\s+/g, 'class ');
+    return transformed;
+  };
+
+  const getDefaultExportName = (code: string): string | null => {
+    const funcMatch = code.match(/export\s+default\s+function\s+(\w+)/);
+    if (funcMatch) return funcMatch[1];
+    const classMatch = code.match(/export\s+default\s+class\s+(\w+)/);
+    if (classMatch) return classMatch[1];
+    const nameMatch = code.match(/export\s+default\s+(\w+)\s*;?\s*$/m);
+    if (nameMatch) return nameMatch[1];
+    return null;
+  };
+
+  const iframeContent = useMemo(() => {
+    if (!content) return "";
+    const defaultExport = getDefaultExportName(content);
+    const transformedCode = transformCodeForBrowser(content);
+    const fallbackNames = ['App', 'Game', 'Main', 'Component'];
+    const candidateList = defaultExport
+      ? [defaultExport, ...fallbackNames.filter(n => n !== defaultExport)]
+      : fallbackNames;
+    const candidateChecks = candidateList
+      .map(name => `typeof ${name} !== 'undefined' ? ${name} : null`)
+      .join(',\n        ');
+
+    return `<!DOCTYPE html>
+<html><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"><\/script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"><\/script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"><\/script>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1a2e; }
+    #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head><body>
+  <div id="root"><p style="color:white;font-family:sans-serif;">로딩 중...</p></div>
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect, useCallback, useRef, useMemo, useReducer, useContext, createContext, Fragment } = React;
+    ${IFRAME_ICON_DEFINITIONS}
+    try {
+      ${transformedCode}
+      const componentCandidates = [${candidateChecks}].filter(Boolean);
+      const MainComponent = componentCandidates[0];
+      if (MainComponent) {
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(MainComponent));
+      } else {
+        document.getElementById('root').innerHTML = '<div style="color:#ff6b6b;padding:20px;font-family:sans-serif;text-align:center;"><h3>컴포넌트를 찾을 수 없습니다</h3></div>';
+      }
+    } catch (err) {
+      document.getElementById('root').innerHTML = '<div style="color:#ff6b6b;padding:20px;font-family:sans-serif;text-align:center;"><h3>실행 오류</h3><p style="margin-top:10px;color:#aaa;">' + err.message + '</p></div>';
+    }
+  <\/script>
+</body></html>`;
+  }, [content]);
+
+  return (
+    <div className="w-full bg-muted rounded-lg overflow-hidden border">
+      <iframe
+        srcDoc={iframeContent}
+        className="w-full aspect-video"
+        sandbox="allow-scripts allow-same-origin"
+        title="미리보기"
+      />
+    </div>
+  );
+}
 
 export default AiPlaygroundWrite;

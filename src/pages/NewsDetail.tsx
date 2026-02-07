@@ -8,7 +8,8 @@ import {
   MessageSquare,
   Users,
   Lightbulb,
-  Zap
+  Zap,
+  Edit
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { NewsCard } from "@/components/news/NewsCard";
 import { useNewsById, useRelatedNews } from "@/hooks/useNews";
+import { useAuth } from "@/hooks/useAuth";
 import { topicLabels } from "@/data/dummyNews";
 
 const difficultyColors: Record<string, string> = {
@@ -30,6 +32,8 @@ export default function NewsDetail() {
   const { id } = useParams<{ id: string }>();
   const { data: news, isLoading, error } = useNewsById(id || '');
   const { data: relatedNews } = useRelatedNews(id || '', news?.topic || 'generative_ai');
+  const { isAdmin } = useAuth();
+  const isCeoColumn = news?.display_tab === 'ceo_column';
 
   if (isLoading) {
     return (
@@ -68,13 +72,23 @@ export default function NewsDetail() {
         <article className="py-8">
           <div className="container-kaec max-w-4xl">
             {/* Back Link */}
-            <Link 
-              to="/news" 
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              뉴스 목록으로
-            </Link>
+            <div className="flex items-center justify-between mb-6">
+              <Link 
+                to="/news" 
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                뉴스 목록으로
+              </Link>
+              {isCeoColumn && isAdmin && (
+                <Button variant="outline" size="sm" asChild>
+                  <Link to={`/news/ceo-column/write/${id}`}>
+                    <Edit className="h-4 w-4 mr-2" />
+                    수정
+                  </Link>
+                </Button>
+              )}
+            </div>
 
             {/* Header */}
             <header className="mb-8">
@@ -119,22 +133,30 @@ export default function NewsDetail() {
               <p className="text-foreground leading-relaxed">{news.summary}</p>
             </div>
 
-            {/* Content Points */}
-            <div className="mb-8">
-              <h2 className="text-lg font-semibold mb-4">📋 핵심 포인트</h2>
-              <ul className="space-y-3">
-                {news.content_points.map((point, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium flex items-center justify-center">
-                      {index + 1}
-                    </span>
-                    <span className="text-foreground">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* Rich text content for CEO columns */}
+            {isCeoColumn && news.content ? (
+              <div className="prose prose-lg max-w-none mb-8" dangerouslySetInnerHTML={{ __html: news.content }} />
+            ) : (
+              <>
+                {/* Content Points */}
+                <div className="mb-8">
+                  <h2 className="text-lg font-semibold mb-4">📋 핵심 포인트</h2>
+                  <ul className="space-y-3">
+                    {news.content_points.map((point, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium flex items-center justify-center">
+                          {index + 1}
+                        </span>
+                        <span className="text-foreground">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
 
-            {/* KAEC Commentary */}
+            {/* KAEC Commentary - hide for CEO columns */}
+            {!isCeoColumn && (
             <Card className="mb-8 border-primary/30 bg-primary/5">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
@@ -166,6 +188,7 @@ export default function NewsDetail() {
                 </div>
               </CardContent>
             </Card>
+            )}
 
             {/* Source Link */}
             {news.source_url && (
