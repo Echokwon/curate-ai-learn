@@ -18,6 +18,7 @@ import {
 import { User, Mail, Calendar, Settings, Loader2, Check } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
+import { UserManagement } from '@/components/admin/UserManagement';
 
 const difficulties = ['입문', '기초', '실전', '심화'] as const;
 const categories = [
@@ -31,7 +32,7 @@ const categories = [
 
 const MyPage = () => {
   const navigate = useNavigate();
-  const { user, loading: authLoading, isAuthenticated } = useAuth();
+  const { user, loading: authLoading, isAuthenticated, isAdmin } = useAuth();
   const { profile, loading: profileLoading, updateProfile } = useProfile();
   
   const [displayName, setDisplayName] = useState('');
@@ -247,6 +248,8 @@ const MyPage = () => {
                 </Button>
               </CardContent>
             </Card>
+            {/* Admin: User Management */}
+            {isAdmin && <UserManagement />}
           </div>
         </div>
       </div>
