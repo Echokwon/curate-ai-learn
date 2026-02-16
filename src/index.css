@@ -246,7 +246,14 @@
    @apply border-l-4 border-primary pl-4 py-2 my-4 bg-muted/50 italic;
  }
  
- .ProseMirror img {
-   @apply max-w-full h-auto my-4 mx-auto rounded-lg;
-   display: block;
- }
+  .ProseMirror img {
+    @apply max-w-full h-auto my-4 mx-auto rounded-lg;
+    display: block;
+    cursor: pointer;
+    transition: outline 0.15s ease;
+  }
+
+  .ProseMirror img.ProseMirror-selectednode {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
