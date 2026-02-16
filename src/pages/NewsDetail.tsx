@@ -116,8 +116,8 @@ export default function NewsDetail() {
               </div>
             </header>
 
-            {/* Thumbnail */}
-            {news.thumbnail_url && (
+            {/* Thumbnail - hide for CEO columns */}
+            {!isCeoColumn && news.thumbnail_url && (
               <div className="rounded-xl overflow-hidden mb-8">
                 <img
                   src={news.thumbnail_url}

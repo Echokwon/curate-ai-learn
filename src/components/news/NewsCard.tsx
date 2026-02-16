@@ -16,18 +16,22 @@ const difficultyColors: Record<string, string> = {
 };
 
 export function NewsCard({ news }: NewsCardProps) {
+  const isCeoColumn = news.display_tab === 'ceo_column';
+
   return (
     <Link to={`/news/${news.id}`}>
       <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/30">
         <div className="flex flex-col sm:flex-row">
-          {/* Thumbnail */}
-          <div className="relative w-full sm:w-40 md:w-48 h-40 sm:h-auto flex-shrink-0 overflow-hidden">
-            <img
-              src={news.thumbnail_url || '/placeholder.svg'}
-              alt={news.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-          </div>
+          {/* Thumbnail - hide for CEO columns */}
+          {!isCeoColumn && (
+            <div className="relative w-full sm:w-40 md:w-48 h-40 sm:h-auto flex-shrink-0 overflow-hidden">
+              <img
+                src={news.thumbnail_url || '/placeholder.svg'}
+                alt={news.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          )}
 
           <CardContent className="flex-1 p-4">
             {/* Tags */}

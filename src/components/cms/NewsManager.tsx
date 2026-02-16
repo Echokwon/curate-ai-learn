@@ -242,11 +242,15 @@ export function NewsManager() {
                 {newsList.map((news) => (
                   <TableRow key={news.id}>
                     <TableCell>
-                      <img
-                        src={news.thumbnail_url || "/placeholder.svg"}
-                        alt={news.title}
-                        className="w-16 h-10 object-cover rounded"
-                      />
+                      {news.display_tab === 'ceo_column' ? (
+                        <div className="w-16 h-10 rounded bg-muted flex items-center justify-center text-xs text-muted-foreground">칼럼</div>
+                      ) : (
+                        <img
+                          src={news.thumbnail_url || "/placeholder.svg"}
+                          alt={news.title}
+                          className="w-16 h-10 object-cover rounded"
+                        />
+                      )}
                     </TableCell>
                     <TableCell>
                       <p className="font-medium truncate max-w-[250px]">{news.title}</p>
