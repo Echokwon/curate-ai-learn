@@ -76,9 +76,9 @@ const AiPlaygroundPlay = () => {
   <script src="https://cdn.tailwindcss.com"><\/script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1a2e; }
-    #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-    .loading { color: white; font-family: sans-serif; }
+    html, body { width: 100%; height: 100%; overflow: auto; background: #1a1a2e; }
+    #root { width: 100%; min-height: 100%; }
+    .loading { color: white; font-family: sans-serif; text-align: center; padding: 20px; }
   </style>
 </head>
 <body>
@@ -177,11 +177,11 @@ const AiPlaygroundPlay = () => {
         {isLoading ? (
           <Skeleton className="w-full aspect-video rounded-lg" />
         ) : (
-          <div className="w-full bg-muted rounded-lg overflow-hidden border">
+          <div className="w-full bg-muted rounded-lg overflow-hidden border" style={{ height: '70vh' }}>
             <iframe
               ref={iframeRef}
               srcDoc={iframeContent}
-              className="w-full aspect-video"
+              className="w-full h-full border-0"
               sandbox="allow-scripts allow-same-origin"
               title={demo?.title || "AI Demo"}
             />
