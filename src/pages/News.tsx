@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Newspaper, ChevronLeft, ChevronRight, PenLine } from "lucide-react";
+import { Newspaper, ChevronLeft, ChevronRight, PenLine, Plus } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -140,15 +140,24 @@ export default function News() {
                 <TabsTrigger value="ceo_column">CEO 칼럼</TabsTrigger>
               </TabsList>
 
-              {/* CEO 칼럼 글쓰기 버튼 */}
-              {contentTab === "ceo_column" && isAdmin && (
+              {/* 관리자 액션 버튼 */}
+              {isAdmin && (
                 <div className="flex justify-end">
-                  <Button asChild>
-                    <Link to="/news/ceo-column/write">
-                      <PenLine className="h-4 w-4 mr-2" />
-                      칼럼 작성
-                    </Link>
-                  </Button>
+                  {contentTab === "ceo_column" ? (
+                    <Button asChild>
+                      <Link to="/news/ceo-column/write">
+                        <PenLine className="h-4 w-4 mr-2" />
+                        칼럼 작성
+                      </Link>
+                    </Button>
+                  ) : (
+                    <Button asChild>
+                      <Link to="/cms">
+                        <Plus className="h-4 w-4 mr-2" />
+                        새 뉴스 추가
+                      </Link>
+                    </Button>
+                  )}
                 </div>
               )}
 
