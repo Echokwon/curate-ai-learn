@@ -1,6 +1,6 @@
  import { useEditor, EditorContent } from '@tiptap/react';
  import StarterKit from '@tiptap/starter-kit';
- import Image from '@tiptap/extension-image';
+ import ImageResize from 'tiptap-extension-resize-image';
  import Link from '@tiptap/extension-link';
  import Placeholder from '@tiptap/extension-placeholder';
  import Underline from '@tiptap/extension-underline';
@@ -46,11 +46,7 @@
            levels: [1, 2, 3],
          },
        }),
-       Image.configure({
-         HTMLAttributes: {
-           class: 'blog-image',
-         },
-       }),
+        ImageResize,
        Link.configure({
          openOnClick: false,
          HTMLAttributes: {
@@ -124,7 +120,7 @@
          .from('blog-images')
          .getPublicUrl(filePath);
  
-       editor?.chain().focus().setImage({ src: publicUrl }).run();
+       (editor?.chain().focus() as any).setImage({ src: publicUrl }).run();
        toast({ title: "이미지가 업로드되었습니다." });
      } catch (error) {
        console.error('Image upload error:', error);
