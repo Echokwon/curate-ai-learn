@@ -8,12 +8,6 @@ interface NewsCardProps {
   news: NewsItem;
 }
 
-const difficultyColors: Record<string, string> = {
-  '입문': 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
-  '기초': 'bg-blue-500/10 text-blue-600 border-blue-500/20',
-  '실전': 'bg-amber-500/10 text-amber-600 border-amber-500/20',
-  '심화': 'bg-red-500/10 text-red-600 border-red-500/20',
-};
 
 export function NewsCard({ news }: NewsCardProps) {
   const isCeoColumn = news.display_tab === 'ceo_column';
@@ -38,9 +32,6 @@ export function NewsCard({ news }: NewsCardProps) {
             <div className="flex flex-wrap gap-2 mb-2">
               <Badge variant="outline" className="text-xs">
                 {topicLabels[news.topic]}
-              </Badge>
-              <Badge variant="outline" className={`text-xs ${difficultyColors[news.difficulty]}`}>
-                {news.difficulty}
               </Badge>
             </div>
 
