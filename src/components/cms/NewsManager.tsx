@@ -232,8 +232,7 @@ export function NewsManager() {
                   <TableHead className="w-[80px]">썸네일</TableHead>
                   <TableHead>제목</TableHead>
                   <TableHead className="w-[100px]">탭</TableHead>
-                  <TableHead className="w-[80px]">주제</TableHead>
-                  <TableHead className="w-[80px]">난이도</TableHead>
+                   <TableHead className="w-[80px]">주제</TableHead>
                   <TableHead className="w-[100px]">발행일</TableHead>
                   <TableHead className="w-[80px] text-right">액션</TableHead>
                 </TableRow>
@@ -263,11 +262,6 @@ export function NewsManager() {
                     <TableCell>
                       <Badge variant="secondary" className="text-xs">
                         {topicLabels[news.topic]}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline" className="text-xs">
-                        {news.difficulty}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
