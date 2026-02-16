@@ -11,7 +11,7 @@ import { NewsFilters } from "@/components/news/NewsFilters";
 import { useKaecPickNews, useAiPickNews } from "@/hooks/useNews";
 import { usePageTracking } from "@/hooks/useAnalytics";
 import { useAuth } from "@/hooks/useAuth";
-import { type NewsTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
+import { type NewsTab, type NewsTopic } from "@/data/dummyNews";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -22,7 +22,7 @@ export default function News() {
   const [contentTab, setContentTab] = useState<NewsTab>('today');
   const [search, setSearch] = useState('');
   const [topic, setTopic] = useState<NewsTopic | 'all'>('all');
-  const [difficulty, setDifficulty] = useState<DifficultyLevel | 'all'>('all');
+  
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data: kaecNews = [], isLoading: kaecLoading } = useKaecPickNews();
@@ -38,14 +38,13 @@ export default function News() {
     return allNews.filter(news => {
       const matchesTab = news.display_tab === contentTab;
       const matchesTopic = topic === 'all' || news.topic === topic;
-      const matchesDifficulty = difficulty === 'all' || news.difficulty === difficulty;
       const matchesSearch = !search || 
         news.title.toLowerCase().includes(search.toLowerCase()) ||
         news.summary.toLowerCase().includes(search.toLowerCase());
       
-      return matchesTab && matchesTopic && matchesDifficulty && matchesSearch;
+      return matchesTab && matchesTopic && matchesSearch;
     });
-  }, [allNews, contentTab, topic, difficulty, search]);
+  }, [allNews, contentTab, topic, search]);
 
   const totalPages = Math.ceil(filteredNews.length / ITEMS_PER_PAGE);
   
@@ -167,8 +166,6 @@ export default function News() {
                 onSearchChange={handleFilterChange(setSearch)}
                 topic={topic}
                 onTopicChange={handleFilterChange(setTopic)}
-                difficulty={difficulty}
-                onDifficultyChange={handleFilterChange(setDifficulty)}
               />
 
               {/* Results Count */}
