@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { VideoCard } from "@/components/video/VideoCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Bot, Loader2, Filter } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Bot, Loader2, Filter, Search } from "lucide-react";
 import { useAiRecommendedVideos, useFetchAiRecommendations, useAiVideoCount } from "@/hooks/useAiRecommendations";
 import { useAuth } from "@/hooks/useAuth";
+import { cn } from "@/lib/utils";
 import {
   Select,
   SelectContent,
@@ -18,13 +20,30 @@ const difficulties = ["입문", "기초", "실전", "심화"] as const;
 const purposes = ["업무", "학습", "돈", "취미"] as const;
 const tools = ["ChatGPT", "Claude", "Gemini", "Midjourney", "Runway", "Notion AI", "Cursor"] as const;
 
+// 일반 사용자용 툴 필터
+const userTools = ["전체", "ChatGPT", "Claude", "Gemini", "Midjourney", "Runway", "Notion AI"] as const;
+
+const difficultyColors: Record<string, string> = {
+  입문: "bg-green-500",
+  기초: "bg-blue-500",
+  실전: "bg-orange-500",
+  심화: "bg-red-500",
+};
+
 const AiRecommendations = () => {
+  // Admin filter state
   const [difficulty, setDifficulty] = useState<string>("입문");
   const [purpose, setPurpose] = useState<string>("업무");
   const [tool, setTool] = useState<string>("ChatGPT");
+
+  // User filter state
+  const [selectedDifficulty, setSelectedDifficulty] = useState<string>("전체");
+  const [selectedTool, setSelectedTool] = useState<string>("전체");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+
   const { isAdmin } = useAuth();
-  
-  const { data: videos = [], isLoading } = useAiRecommendedVideos(50);
+
+  const { data: videos = [], isLoading } = useAiRecommendedVideos(200);
   const { data: count = 0 } = useAiVideoCount();
   const fetchMutation = useFetchAiRecommendations();
 
@@ -35,6 +54,28 @@ const AiRecommendations = () => {
       toolTags: [tool],
     });
   };
+
+  // 일반 사용자용 필터링 로직
+  const filteredVideos = useMemo(() => {
+    if (isAdmin) return videos;
+
+    return videos.filter((video) => {
+      const matchesDifficulty =
+        selectedDifficulty === "전체" || video.difficulty === selectedDifficulty;
+
+      const matchesTool =
+        selectedTool === "전체" ||
+        (video.toolTags && video.toolTags.some((tag: string) =>
+          tag.toLowerCase().includes(selectedTool.toLowerCase())
+        ));
+
+      const matchesSearch =
+        searchQuery.trim() === "" ||
+        video.title.toLowerCase().includes(searchQuery.toLowerCase());
+
+      return matchesDifficulty && matchesTool && matchesSearch;
+    });
+  }, [videos, isAdmin, selectedDifficulty, selectedTool, searchQuery]);
 
   return (
     <Layout>
@@ -62,46 +103,47 @@ const AiRecommendations = () => {
         {/* Filter Section */}
         <div className="border-b bg-muted/30">
           <div className="container-kaec py-4">
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2">
-                <Filter className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">필터:</span>
-              </div>
-              
-              <Select value={difficulty} onValueChange={setDifficulty}>
-                <SelectTrigger className="w-[120px]">
-                  <SelectValue placeholder="난이도" />
-                </SelectTrigger>
-                <SelectContent>
-                  {difficulties.map((d) => (
-                    <SelectItem key={d} value={d}>{d}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+            {isAdmin ? (
+              /* 관리자 필터 */
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <Filter className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm font-medium">필터:</span>
+                </div>
 
-              <Select value={purpose} onValueChange={setPurpose}>
-                <SelectTrigger className="w-[120px]">
-                  <SelectValue placeholder="목적" />
-                </SelectTrigger>
-                <SelectContent>
-                  {purposes.map((p) => (
-                    <SelectItem key={p} value={p}>{p}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <Select value={difficulty} onValueChange={setDifficulty}>
+                  <SelectTrigger className="w-[120px]">
+                    <SelectValue placeholder="난이도" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {difficulties.map((d) => (
+                      <SelectItem key={d} value={d}>{d}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
 
-              <Select value={tool} onValueChange={setTool}>
-                <SelectTrigger className="w-[140px]">
-                  <SelectValue placeholder="도구" />
-                </SelectTrigger>
-                <SelectContent>
-                  {tools.map((t) => (
-                    <SelectItem key={t} value={t}>{t}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <Select value={purpose} onValueChange={setPurpose}>
+                  <SelectTrigger className="w-[120px]">
+                    <SelectValue placeholder="목적" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {purposes.map((p) => (
+                      <SelectItem key={p} value={p}>{p}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
 
-              {isAdmin && (
+                <Select value={tool} onValueChange={setTool}>
+                  <SelectTrigger className="w-[140px]">
+                    <SelectValue placeholder="도구" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {tools.map((t) => (
+                      <SelectItem key={t} value={t}>{t}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
                 <Button onClick={handleFetch} disabled={fetchMutation.isPending}>
                   {fetchMutation.isPending ? (
                     <>
@@ -112,12 +154,68 @@ const AiRecommendations = () => {
                     "새 영상 수집"
                   )}
                 </Button>
-              )}
 
-              <span className="text-sm text-muted-foreground ml-auto">
-                총 {count}개 보유
-              </span>
-            </div>
+                <span className="text-sm text-muted-foreground ml-auto">
+                  총 {count}개 보유
+                </span>
+              </div>
+            ) : (
+              /* 일반 사용자 필터 */
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* 난이도 버튼 */}
+                  {["전체", ...difficulties].map((d) => (
+                    <button
+                      key={d}
+                      onClick={() => setSelectedDifficulty(d)}
+                      className={cn(
+                        "px-4 py-1.5 rounded-full text-sm font-medium transition-all border",
+                        selectedDifficulty === d
+                          ? d === "전체"
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : `${difficultyColors[d]} text-white border-transparent`
+                          : "bg-background text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+                      )}
+                    >
+                      {d}
+                    </button>
+                  ))}
+
+                  <div className="w-px h-5 bg-border mx-1" />
+
+                  {/* 툴 필터 */}
+                  {userTools.map((t) => (
+                    <button
+                      key={t}
+                      onClick={() => setSelectedTool(t)}
+                      className={cn(
+                        "px-4 py-1.5 rounded-full text-sm font-medium transition-all border",
+                        selectedTool === t
+                          ? "bg-accent text-primary border-transparent"
+                          : "bg-background text-muted-foreground border-border hover:border-accent/50 hover:text-foreground"
+                      )}
+                    >
+                      {t}
+                    </button>
+                  ))}
+
+                  {/* 검색창 */}
+                  <div className="relative ml-auto w-full sm:w-52">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      placeholder="제목 검색..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-9 h-9 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <p className="text-xs text-muted-foreground">
+                  총 {filteredVideos.length}개 영상
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -133,9 +231,9 @@ const AiRecommendations = () => {
                 </div>
               ))}
             </div>
-          ) : videos.length > 0 ? (
+          ) : filteredVideos.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
-              {videos.map((video) => (
+              {filteredVideos.map((video) => (
                 <VideoCard key={video.id} video={video} />
               ))}
             </div>
