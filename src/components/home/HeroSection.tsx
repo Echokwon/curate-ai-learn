@@ -69,7 +69,7 @@ export const HeroSection = () => {
               AI 활용 능력 테스트
               <span className="text-xs opacity-70">→</span>
             </a>
-            <p className="text-white/40 text-xs mt-2">나의 AI 활용 수준을 진단해보세요</p>
+            <p className="text-white/40 text-xs mt-2">나의 AI 활용 수준을 모르겠다면? <span className="text-white/60">나의 AI 활용 수준을 진단해보세요</span></p>
           </div>
         </div>
       </div>
