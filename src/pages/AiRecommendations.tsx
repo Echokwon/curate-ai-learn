@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Bot, Loader2, Filter } from "lucide-react";
 import { useAiRecommendedVideos, useFetchAiRecommendations, useAiVideoCount } from "@/hooks/useAiRecommendations";
+import { useAuth } from "@/hooks/useAuth";
 import {
   Select,
   SelectContent,
@@ -21,6 +22,7 @@ const AiRecommendations = () => {
   const [difficulty, setDifficulty] = useState<string>("입문");
   const [purpose, setPurpose] = useState<string>("업무");
   const [tool, setTool] = useState<string>("ChatGPT");
+  const { isAdmin } = useAuth();
   
   const { data: videos = [], isLoading } = useAiRecommendedVideos(50);
   const { data: count = 0 } = useAiVideoCount();
@@ -99,16 +101,18 @@ const AiRecommendations = () => {
                 </SelectContent>
               </Select>
 
-              <Button onClick={handleFetch} disabled={fetchMutation.isPending}>
-                {fetchMutation.isPending ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    수집 중...
-                  </>
-                ) : (
-                  "새 영상 수집"
-                )}
-              </Button>
+              {isAdmin && (
+                <Button onClick={handleFetch} disabled={fetchMutation.isPending}>
+                  {fetchMutation.isPending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      수집 중...
+                    </>
+                  ) : (
+                    "새 영상 수집"
+                  )}
+                </Button>
+              )}
 
               <span className="text-sm text-muted-foreground ml-auto">
                 총 {count}개 보유
@@ -139,19 +143,23 @@ const AiRecommendations = () => {
             <div className="text-center py-16">
               <Bot className="h-16 w-16 mx-auto text-muted-foreground/50 mb-4" />
               <h3 className="text-lg font-medium mb-2">아직 AI 추천 영상이 없습니다</h3>
-              <p className="text-muted-foreground mb-6">
-                위의 필터를 선택하고 "새 영상 수집" 버튼을 클릭해보세요.
-              </p>
-              <Button onClick={handleFetch} disabled={fetchMutation.isPending}>
-                {fetchMutation.isPending ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    수집 중...
-                  </>
-                ) : (
-                  "영상 수집 시작"
-                )}
-              </Button>
+              {isAdmin && (
+                <>
+                  <p className="text-muted-foreground mb-6">
+                    위의 필터를 선택하고 "새 영상 수집" 버튼을 클릭해보세요.
+                  </p>
+                  <Button onClick={handleFetch} disabled={fetchMutation.isPending}>
+                    {fetchMutation.isPending ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        수집 중...
+                      </>
+                    ) : (
+                      "영상 수집 시작"
+                    )}
+                  </Button>
+                </>
+              )}
             </div>
           )}
         </div>
