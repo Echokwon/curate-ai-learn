@@ -146,64 +146,31 @@ serve(async (req) => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'google/gemini-3-flash-preview',
         messages: [
           {
             role: 'system',
             content: `You are a news analyst for an AI education platform. Analyze the given news article and extract structured data in Korean.
 
-Return a JSON object with these fields:
-- title: Korean title for the news (max 60 chars, engaging)
-- summary: 1-2 sentence summary in Korean
-- content_points: array of 3 key bullet points in Korean
-- topic: one of "generative_ai", "work_automation", "policy", "tools", "prompt", "video_ai", "education", "research"
-- difficulty: one of "입문", "기초", "실전", "심화"
-- read_time_minutes: estimated reading time (number)
-- source_name: name of the original source
-- kaec_comment_importance: why this news matters (Korean, 1-2 sentences)
-- kaec_comment_impact: who is affected by this (Korean, 1-2 sentences)
-- kaec_comment_action: one actionable step readers can take (Korean, 1 sentence)
-
-Only return valid JSON, no markdown.`
+Return ONLY a valid JSON object with these exact fields (no markdown, no code blocks):
+{
+  "title": "Korean title (max 60 chars, engaging)",
+  "summary": "1-2 sentence summary in Korean",
+  "content_points": ["key point 1 in Korean", "key point 2 in Korean", "key point 3 in Korean"],
+  "topic": "one of: generative_ai, work_automation, policy, tools, prompt, video_ai, education, research",
+  "difficulty": "one of: 입문, 기초, 실전, 심화",
+  "read_time_minutes": 3,
+  "source_name": "name of the original source",
+  "kaec_comment_importance": "why this news matters (Korean, 1-2 sentences)",
+  "kaec_comment_impact": "who is affected by this (Korean, 1-2 sentences)",
+  "kaec_comment_action": "one actionable step readers can take (Korean, 1 sentence)"
+}`
           },
           {
             role: 'user',
             content: `Article URL: ${formattedUrl}\n\nOriginal Title: ${metadata.title || 'Unknown'}\n\nContent:\n${markdown.slice(0, 8000)}`
           }
         ],
-        tools: [
-          {
-            type: "function",
-            function: {
-              name: "extract_news_data",
-              description: "Extract structured news data from article",
-              parameters: {
-                type: "object",
-                properties: {
-                  title: { type: "string" },
-                  summary: { type: "string" },
-                  content_points: { type: "array", items: { type: "string" } },
-                  topic: { 
-                    type: "string", 
-                    enum: ["generative_ai", "work_automation", "policy", "tools", "prompt", "video_ai", "education", "research"] 
-                  },
-                  difficulty: { 
-                    type: "string", 
-                    enum: ["입문", "기초", "실전", "심화"] 
-                  },
-                  read_time_minutes: { type: "number" },
-                  source_name: { type: "string" },
-                  kaec_comment_importance: { type: "string" },
-                  kaec_comment_impact: { type: "string" },
-                  kaec_comment_action: { type: "string" }
-                },
-                required: ["title", "summary", "content_points", "topic", "difficulty", "read_time_minutes", "source_name", "kaec_comment_importance", "kaec_comment_impact", "kaec_comment_action"],
-                additionalProperties: false
-              }
-            }
-          }
-        ],
-        tool_choice: { type: "function", function: { name: "extract_news_data" } }
       }),
     });
 
@@ -225,7 +192,7 @@ Only return valid JSON, no markdown.`
       }
       
       return new Response(
-        JSON.stringify({ success: false, error: 'AI processing failed' }),
+        JSON.stringify({ success: false, error: `AI processing failed: ${aiResponse.status}` }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -233,16 +200,27 @@ Only return valid JSON, no markdown.`
     const aiData = await aiResponse.json();
     console.log('AI response received');
 
-    // Extract the function call result
-    const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
-    if (!toolCall || toolCall.function.name !== 'extract_news_data') {
+    // Extract content from the response
+    const content = aiData.choices?.[0]?.message?.content;
+    if (!content) {
       return new Response(
         JSON.stringify({ success: false, error: 'AI did not return expected data' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    const newsData = JSON.parse(toolCall.function.arguments);
+    // Parse JSON (strip markdown code blocks if present)
+    let newsData;
+    try {
+      const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      newsData = JSON.parse(cleaned);
+    } catch {
+      console.error('Failed to parse AI JSON:', content);
+      return new Response(
+        JSON.stringify({ success: false, error: 'AI returned invalid JSON' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     return new Response(
       JSON.stringify({
