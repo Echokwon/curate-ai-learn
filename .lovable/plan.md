@@ -1,45 +1,44 @@
 
+# 메인 홈페이지에 회사 홍보 영상 추가
 
-# AI 가이드 블로그 에디터 이미지 리사이즈 기능 추가
+## 개요
+메인 홈페이지의 히어로 섹션과 추천영상 탭 사이에 KAEC 홍보 영상 섹션을 새로 추가합니다.
 
-## 현재 문제
-블로그 글 작성 시 이미지를 삽입하면 크기 조절이 불가능합니다. 기본 TipTap Image 확장만 사용 중이라 이미지가 고정 크기로 들어가고, 드래그로 크기를 바꾸거나 정렬을 변경할 수 없습니다.
+## 배치 위치
 
-## 해결 방안
-`tiptap-extension-resize-image` 패키지를 설치하여 이미지 드래그 리사이즈 기능을 추가합니다. 이 패키지는 이미지 모서리를 드래그하여 자유롭게 크기를 조절할 수 있게 해줍니다.
-
-## 변경 사항
-
-### 1. 패키지 설치
-- `tiptap-extension-resize-image` 추가
-
-### 2. BlogRichEditor.tsx 수정
-- 기존 `@tiptap/extension-image` 대신 `tiptap-extension-resize-image`의 `ImageResize`로 교체
-- 이미지 삽입 시 자동으로 리사이즈 핸들이 표시됨
-
-### 3. CSS 스타일 보완 (index.css)
-- 에디터 내 이미지 리사이즈 핸들 스타일 추가
-- 이미지 선택 시 테두리 표시
-- 드래그 커서 스타일 적용
-
----
-
-### 기술 상세
-
-**BlogRichEditor.tsx 핵심 변경:**
 ```text
-// 변경 전
-import Image from '@tiptap/extension-image';
-Image.configure({ HTMLAttributes: { class: 'blog-image' } })
-
-// 변경 후
-import ImageResize from 'tiptap-extension-resize-image';
-ImageResize
++---------------------+
+|    HeroSection      |
++---------------------+
+|  CompanyVideoSection |  <-- 새로 추가
++---------------------+
+|  RecommendationTabs  |
++---------------------+
+|       ...           |
++---------------------+
 ```
 
-**index.css 추가 스타일:**
-- `.ProseMirror img` 에 cursor, transition 속성 추가
-- 리사이즈 핸들 시각적 피드백 스타일
+## 구현 내용
 
-이 변경으로 이미지를 클릭하면 모서리에 리사이즈 핸들이 나타나고, 드래그하여 자유롭게 크기를 조절할 수 있게 됩니다.
+### 1. 영상 파일 복사
+- 업로드된 MP4 파일을 `public/videos/kaec-intro.mp4`로 복사하여 정적 파일로 제공
 
+### 2. 새 컴포넌트 생성: `CompanyVideoSection`
+- 파일: `src/components/home/CompanyVideoSection.tsx`
+- 깔끔한 섹션 레이아웃 (배경: 밝은 톤)
+- 섹션 제목: "KAEC를 소개합니다" 또는 유사 문구
+- HTML5 `<video>` 태그로 영상 재생
+  - controls 속성 포함 (재생/일시정지/볼륨 등)
+  - poster 이미지 (선택사항)
+  - 자동재생 안 함 (사용자가 직접 재생)
+  - 최대 너비 제한으로 깔끔한 비율 유지
+- 반응형: 모바일에서도 영상이 화면 너비에 맞게 조정
+
+### 3. Index 페이지 수정
+- `src/pages/Index.tsx`에서 `HeroSection` 바로 아래에 `CompanyVideoSection` 추가
+
+## 기술 세부사항
+
+- 영상은 `public/` 폴더에 두어 빌드 최적화 없이 직접 서빙 (MP4 파일은 번들링 불필요)
+- `<video>` 태그 사용으로 외부 의존성 없이 구현
+- 둥근 모서리, 그림자 등 기존 디자인 시스템과 일관된 스타일 적용
