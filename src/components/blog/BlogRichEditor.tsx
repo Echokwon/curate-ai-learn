@@ -38,6 +38,9 @@ import {
   Palette,
   Highlighter,
   Space,
+  PanelLeft,
+  PanelRight,
+  Maximize2,
 } from 'lucide-react';
 
 // Custom FontSize extension
@@ -109,9 +112,26 @@ const FONT_SIZES = [
   { label: '36', value: '36px' },
 ];
 
+// Helper to set data-float on the currently selected image
+function setImageFloat(editor: any, float: 'left' | 'right' | 'none') {
+  const { state, view } = editor;
+  const { selection } = state;
+  const node = state.doc.nodeAt(selection.from);
+  if (node?.type.name === 'image') {
+    const pos = selection.from;
+    const tr = state.tr.setNodeMarkup(pos, undefined, {
+      ...node.attrs,
+      'data-float': float === 'none' ? null : float,
+    });
+    view.dispatch(tr);
+  }
+}
+
 export function BlogRichEditor({ content, onChange, placeholder = "본문을 입력하세요..." }: BlogRichEditorProps) {
   const { toast } = useToast();
   const [paragraphSpacing, setParagraphSpacing] = useState<'compact' | 'normal' | 'wide'>('normal');
+  const [showImageFloat, setShowImageFloat] = useState(false);
+  const [currentFloat, setCurrentFloat] = useState<string | null>(null);
 
   const editor = useEditor({
     extensions: [
@@ -126,7 +146,7 @@ export function BlogRichEditor({ content, onChange, placeholder = "본문을 입
       Placeholder.configure({ placeholder }),
       Underline,
       TextAlign.configure({
-        types: ['heading', 'paragraph', 'image'],
+        types: ['heading', 'paragraph'],
       }),
       TextStyle,
       Color,
@@ -136,6 +156,16 @@ export function BlogRichEditor({ content, onChange, placeholder = "본문을 입
     content,
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
+    },
+    onSelectionUpdate: ({ editor }) => {
+      const node = editor.state.doc.nodeAt(editor.state.selection.from);
+      if (node?.type.name === 'image') {
+        setShowImageFloat(true);
+        setCurrentFloat(node.attrs['data-float'] || null);
+      } else {
+        setShowImageFloat(false);
+        setCurrentFloat(null);
+      }
     },
     editorProps: {
       attributes: {
@@ -440,20 +470,77 @@ export function BlogRichEditor({ content, onChange, placeholder = "본문을 입
         </ToolbarButton>
       </div>
 
+      {/* Image Float Toolbar - shown when image is selected */}
+      {showImageFloat && (
+        <div className="sticky top-[82px] z-10 bg-accent/10 backdrop-blur border-b p-2 flex flex-wrap gap-1 items-center justify-center">
+          <span className="text-xs text-muted-foreground mr-2">이미지 배치:</span>
+          <ToolbarButton
+            onClick={() => { setImageFloat(editor, 'left'); setCurrentFloat('left'); onChange(editor.getHTML()); }}
+            isActive={currentFloat === 'left'}
+            title="왼쪽 배치 (텍스트 오른쪽 래핑)"
+          >
+            <PanelLeft className="h-4 w-4" />
+          </ToolbarButton>
+          <ToolbarButton
+            onClick={() => { setImageFloat(editor, 'none'); setCurrentFloat(null); onChange(editor.getHTML()); }}
+            isActive={!currentFloat}
+            title="가운데 (기본)"
+          >
+            <Maximize2 className="h-4 w-4" />
+          </ToolbarButton>
+          <ToolbarButton
+            onClick={() => { setImageFloat(editor, 'right'); setCurrentFloat('right'); onChange(editor.getHTML()); }}
+            isActive={currentFloat === 'right'}
+            title="오른쪽 배치 (텍스트 왼쪽 래핑)"
+          >
+            <PanelRight className="h-4 w-4" />
+          </ToolbarButton>
+        </div>
+      )}
+
       {/* Editor Content */}
       <div className="p-6 md:p-10">
         <EditorContent editor={editor} />
       </div>
 
-      {/* Editor styles for image alignment and code blocks */}
+      {/* Editor styles for image float/alignment and code blocks */}
       <style>{`
         .ProseMirror img {
           cursor: pointer;
           max-width: 100%;
+          height: auto;
         }
         .ProseMirror img.ProseMirror-selectednode {
           outline: 2px solid hsl(var(--primary));
           outline-offset: 2px;
+        }
+        /* Float left */
+        .ProseMirror img[data-float="left"] {
+          float: left;
+          margin: 0 1rem 0.75rem 0;
+          max-width: 45%;
+          height: auto;
+          display: inline;
+        }
+        /* Float right */
+        .ProseMirror img[data-float="right"] {
+          float: right;
+          margin: 0 0 0.75rem 1rem;
+          max-width: 45%;
+          height: auto;
+          display: inline;
+        }
+        /* Default center (no float) */
+        .ProseMirror img:not([data-float]) {
+          display: block;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        /* Clear float after floated images' parent */
+        .ProseMirror::after {
+          content: "";
+          display: table;
+          clear: both;
         }
         .ProseMirror pre {
           background: hsl(var(--muted));
@@ -462,6 +549,7 @@ export function BlogRichEditor({ content, onChange, placeholder = "본문을 입
           font-family: 'JetBrains Mono', 'Fira Code', monospace;
           font-size: 0.875rem;
           overflow-x: auto;
+          clear: both;
         }
         .ProseMirror pre code {
           color: inherit;
@@ -474,15 +562,21 @@ export function BlogRichEditor({ content, onChange, placeholder = "본문을 입
           padding: 0.1em 0.2em;
           box-decoration-break: clone;
         }
-        .ProseMirror p[style*="text-align: center"] img,
-        .ProseMirror div[style*="text-align: center"] img {
-          margin-left: auto;
-          margin-right: auto;
+        .ProseMirror blockquote {
+          clear: both;
         }
-        .ProseMirror p[style*="text-align: right"] img,
-        .ProseMirror div[style*="text-align: right"] img {
-          margin-left: auto;
-          margin-right: 0;
+        .ProseMirror h1, .ProseMirror h2, .ProseMirror h3 {
+          clear: both;
+        }
+        /* Mobile: disable float */
+        @media (max-width: 768px) {
+          .ProseMirror img[data-float="left"],
+          .ProseMirror img[data-float="right"] {
+            float: none;
+            display: block;
+            margin: 1rem auto;
+            max-width: 100%;
+          }
         }
       `}</style>
     </div>

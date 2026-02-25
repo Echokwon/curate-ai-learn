@@ -163,7 +163,7 @@ export default function BlogDetail() {
 
           {/* Content */}
            <div 
-             className="blog-content prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary"
+             className="blog-content prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary [&_img]:!display-revert"
              dangerouslySetInnerHTML={{ __html: post.content }}
            />
 

@@ -196,8 +196,56 @@
  
  .blog-content img,
  .blog-image {
-   @apply max-w-full h-auto my-6 mx-auto rounded-lg;
+   @apply max-w-full h-auto my-6 rounded-lg;
+ }
+
+ /* Float left image */
+ .blog-content img[data-float="left"] {
+   float: left;
+   margin: 0 1rem 0.75rem 0;
+   max-width: 45%;
+   height: auto;
+   display: inline;
+ }
+
+ /* Float right image */
+ .blog-content img[data-float="right"] {
+   float: right;
+   margin: 0 0 0.75rem 1rem;
+   max-width: 45%;
+   height: auto;
+   display: inline;
+ }
+
+ /* Default center (no float) */
+ .blog-content img:not([data-float]) {
    display: block;
+   margin-left: auto;
+   margin-right: auto;
+ }
+
+ /* Clear after blog content */
+ .blog-content::after {
+   content: "";
+   display: table;
+   clear: both;
+ }
+
+ /* Clear floats before headings/blockquotes */
+ .blog-content h1, .blog-content h2, .blog-content h3,
+ .blog-content blockquote, .blog-content pre {
+   clear: both;
+ }
+
+ /* Mobile: disable float */
+ @media (max-width: 768px) {
+   .blog-content img[data-float="left"],
+   .blog-content img[data-float="right"] {
+     float: none;
+     display: block;
+     margin: 1rem auto;
+     max-width: 100%;
+   }
  }
  
  /* TipTap Editor Styles */
@@ -247,8 +295,7 @@
  }
  
   .ProseMirror img {
-    @apply max-w-full h-auto my-4 mx-auto rounded-lg;
-    display: block;
+    @apply max-w-full h-auto my-4 rounded-lg;
     cursor: pointer;
     transition: outline 0.15s ease;
   }
