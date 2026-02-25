@@ -40,7 +40,7 @@ export default function Blog() {
                 onClick={() => navigate('/prompt-library')}
                 variant="outline"
                 size="lg"
-                className="gap-2 border-white/20 text-white hover:bg-white/10"
+                className="gap-2 border-white/30 text-white bg-white/10 hover:bg-white/20"
               >
                 <Library className="h-5 w-5" />
                 프롬프트 라이브러리
