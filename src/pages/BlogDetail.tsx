@@ -1,10 +1,11 @@
+import { useEffect, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
- import { ArrowLeft, Calendar, BookOpen, Pencil, Trash2 } from "lucide-react";
+import { ArrowLeft, Calendar, BookOpen, Pencil, Trash2 } from "lucide-react";
 import { Link, useParams, useNavigate } from "react-router-dom";
- import { useBlogPost, useDeleteBlogPost } from "@/hooks/useBlog";
- import { useAuth } from "@/hooks/useAuth";
+import { useBlogPost, useDeleteBlogPost } from "@/hooks/useBlog";
+import { useAuth } from "@/hooks/useAuth";
 import { Helmet } from "react-helmet-async";
  import {
    AlertDialog,
@@ -17,6 +18,75 @@ import { Helmet } from "react-helmet-async";
    AlertDialogTitle,
    AlertDialogTrigger,
  } from "@/components/ui/alert-dialog";
+
+/**
+ * Processes blog HTML to apply containerstyle/wrapperstyle as actual inline styles
+ * so that float-based image layouts render correctly in the view page.
+ */
+function processBlogHtml(html: string): string {
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  
+  // Find all img elements with containerstyle attribute
+  const images = div.querySelectorAll('img[containerstyle]');
+  images.forEach((img) => {
+    const containerStyle = img.getAttribute('containerstyle') || '';
+    const wrapperStyle = img.getAttribute('wrapperstyle') || '';
+    
+    const hasFloat = containerStyle.includes('float:') || wrapperStyle.includes('float:');
+    
+    if (hasFloat) {
+      // Wrap image in a div that applies the float layout
+      const wrapper = document.createElement('div');
+      wrapper.setAttribute('style', wrapperStyle || containerStyle);
+      wrapper.classList.add('blog-image-float-wrapper');
+      
+      // Apply width from containerStyle to the wrapper
+      const widthMatch = containerStyle.match(/width:\s*([0-9.]+px)/);
+      if (widthMatch) {
+        wrapper.style.width = widthMatch[1];
+        wrapper.style.maxWidth = '45%';
+      }
+      
+      const imgClone = img.cloneNode(true) as HTMLElement;
+      imgClone.setAttribute('style', 'width: 100%; height: auto; border-radius: 0.5rem;');
+      imgClone.removeAttribute('containerstyle');
+      imgClone.removeAttribute('wrapperstyle');
+      
+      wrapper.appendChild(imgClone);
+      img.parentNode?.replaceChild(wrapper, img);
+    } else {
+      // Non-float: apply width from containerStyle directly
+      const widthMatch = containerStyle.match(/width:\s*([0-9.]+px)/);
+      if (widthMatch) {
+        (img as HTMLElement).style.width = widthMatch[1];
+        (img as HTMLElement).style.maxWidth = '100%';
+      }
+      (img as HTMLElement).style.height = 'auto';
+      img.removeAttribute('containerstyle');
+      img.removeAttribute('wrapperstyle');
+    }
+  });
+  
+  return div.innerHTML;
+}
+
+function BlogContentRenderer({ content }: { content: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    if (ref.current) {
+      ref.current.innerHTML = processBlogHtml(content);
+    }
+  }, [content]);
+  
+  return (
+    <div 
+      ref={ref}
+      className="blog-content prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary"
+    />
+  );
+}
 
 export default function BlogDetail() {
   const { id } = useParams<{ id: string }>();
@@ -162,10 +232,7 @@ export default function BlogDetail() {
           </div>
 
           {/* Content */}
-           <div 
-             className="blog-content prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary [&_img]:!display-revert"
-             dangerouslySetInnerHTML={{ __html: post.content }}
-           />
+           <BlogContentRenderer content={post.content} />
 
           {/* Footer Navigation */}
           <div className="mt-12 pt-8 border-t">

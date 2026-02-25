@@ -199,29 +199,23 @@
    @apply max-w-full h-auto my-6 rounded-lg;
  }
 
- /* Float left image */
- .blog-content img[data-float="left"] {
-   float: left;
-   margin: 0 1rem 0.75rem 0;
-   max-width: 45%;
-   height: auto;
-   display: inline;
- }
-
- /* Float right image */
- .blog-content img[data-float="right"] {
-   float: right;
-   margin: 0 0 0.75rem 1rem;
-   max-width: 45%;
-   height: auto;
-   display: inline;
- }
-
  /* Default center (no float) */
- .blog-content img:not([data-float]) {
+ .blog-content img:not(.blog-image-float-wrapper img) {
    display: block;
    margin-left: auto;
    margin-right: auto;
+ }
+
+ /* Float wrapper for left/right image layout */
+ .blog-content .blog-image-float-wrapper {
+   margin-bottom: 0.75rem;
+   border-radius: 0.5rem;
+   overflow: hidden;
+ }
+
+ .blog-content .blog-image-float-wrapper img {
+   margin: 0;
+   display: block;
  }
 
  /* Clear after blog content */
@@ -239,12 +233,13 @@
 
  /* Mobile: disable float */
  @media (max-width: 768px) {
-   .blog-content img[data-float="left"],
-   .blog-content img[data-float="right"] {
-     float: none;
-     display: block;
-     margin: 1rem auto;
-     max-width: 100%;
+   .blog-content .blog-image-float-wrapper {
+     float: none !important;
+     display: block !important;
+     width: 100% !important;
+     max-width: 100% !important;
+     margin: 1rem auto !important;
+     padding: 0 !important;
    }
  }
  
