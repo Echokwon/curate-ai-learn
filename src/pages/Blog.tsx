@@ -2,7 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
  import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
- import { Calendar, BookOpen, PenSquare } from "lucide-react";
+ import { Calendar, BookOpen, PenSquare, Library } from "lucide-react";
  import { Link, useNavigate } from "react-router-dom";
 import { usePublishedBlogPosts } from "@/hooks/useBlog";
  import { useAuth } from "@/hooks/useAuth";
@@ -35,16 +35,27 @@ export default function Blog() {
             <br />
             초보자부터 전문가까지 모두를 위한 가이드입니다.
           </p>
-           {isAdmin && (
-             <Button
-               onClick={() => navigate('/blog/write')}
-               className="mt-6 gap-2"
-               size="lg"
-             >
-               <PenSquare className="h-5 w-5" />
-               글쓰기
-             </Button>
-           )}
+           <div className="flex gap-3 mt-6 justify-center flex-wrap">
+              <Button
+                onClick={() => navigate('/prompt-library')}
+                variant="outline"
+                size="lg"
+                className="gap-2 border-white/20 text-white hover:bg-white/10"
+              >
+                <Library className="h-5 w-5" />
+                프롬프트 라이브러리
+              </Button>
+              {isAdmin && (
+                <Button
+                  onClick={() => navigate('/blog/write')}
+                  size="lg"
+                  className="gap-2"
+                >
+                  <PenSquare className="h-5 w-5" />
+                  글쓰기
+                </Button>
+              )}
+            </div>
         </div>
       </section>
 
