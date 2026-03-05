@@ -32,6 +32,7 @@ import Auth from "./pages/Auth";
 import MyPage from "./pages/MyPage";
 import NotFound from "./pages/NotFound";
 import PromptLibrary from "./pages/PromptLibrary";
+import AiToolsGuide from "./pages/AiToolsGuide";
 import { RequireAdmin } from "./components/auth/RequireAdmin";
 import { Suspense } from "react";
 
@@ -72,6 +73,7 @@ const App = () => (
             <Route path="/inquiry-board" element={<InquiryBoard />} />
             <Route path="/inquiry/:id" element={<InquiryDetail />} />
             <Route path="/prompt-library" element={<PromptLibrary />} />
+            <Route path="/ai-tools-guide" element={<AiToolsGuide />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/mypage" element={<MyPage />} />
