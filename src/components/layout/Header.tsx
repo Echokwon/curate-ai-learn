@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, User, LogOut } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -27,8 +27,9 @@ const baseNavItems = [
   { label: "About", href: "/about" },
 ];
 
-const adminOnlyNavItems = [
-  { label: "AI추천", href: "/ai-recommendations" },
+const adminSubItems = [
+  { label: "CMS 대시보드", href: "/cms", icon: Settings },
+  { label: "AI추천 영상", href: "/ai-recommendations", icon: Sparkles },
 ];
 
 export const Header = () => {
@@ -36,10 +37,7 @@ export const Header = () => {
   const location = useLocation();
   const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
 
-  // 관리자에게만 CMS 메뉴 표시
-  const navItems = isAdmin 
-    ? [...baseNavItems, ...adminOnlyNavItems, { label: "CMS", href: "/cms" }]
-    : baseNavItems;
+  const navItems = baseNavItems;
 
   const handleSignOut = async () => {
     await signOut();
@@ -86,6 +84,33 @@ export const Header = () => {
                 {item.label}
               </Link>
             ))}
+            {isAdmin && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    className={cn(
+                      "px-3 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1",
+                      adminSubItems.some(i => location.pathname === i.href)
+                        ? "text-primary bg-primary/5"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    )}
+                  >
+                    관리자
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-44">
+                  {adminSubItems.map((item) => (
+                    <DropdownMenuItem key={item.href} asChild className="cursor-pointer">
+                      <Link to={item.href} onClick={() => window.scrollTo(0, 0)}>
+                        <item.icon className="mr-2 h-4 w-4" />
+                        {item.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </nav>
 
           {/* CTA Button & Auth (Desktop) */}
@@ -173,6 +198,32 @@ export const Header = () => {
                   {item.label}
                 </Link>
               ))}
+              {isAdmin && (
+                <>
+                  <div className="px-4 pt-3 pb-1">
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">관리자</p>
+                  </div>
+                  {adminSubItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
+                      className={cn(
+                        "px-4 py-3 text-base font-medium rounded-lg transition-colors flex items-center gap-2",
+                        location.pathname === item.href
+                          ? "text-primary bg-primary/5"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      )}
+                    >
+                      <item.icon className="h-4 w-4" />
+                      {item.label}
+                    </Link>
+                  ))}
+                </>
+              )}
             </nav>
             <div className="flex flex-col gap-2 mt-4 px-4">
               <Button variant="outline" asChild>
