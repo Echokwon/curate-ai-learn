@@ -1,12 +1,12 @@
 import { DifficultyButton } from "@/components/video/DifficultyButton";
 import { Difficulty } from "@/data/dummyVideos";
 
-const difficultyData: { difficulty: Difficulty; description: string }[] = [
-  { difficulty: "입문", description: "AI가 뭔지 궁금해요" },
-  { difficulty: "기초", description: "기본기를 다지고 싶어요" },
-  { difficulty: "실전", description: "업무에 바로 적용할래요" },
-  { difficulty: "심화", description: "전문가가 되고 싶어요" },
-];
+const difficultyData: {difficulty: Difficulty;description: string;}[] = [
+{ difficulty: "입문", description: "AI가 뭔지 궁금해요" },
+{ difficulty: "기초", description: "기본기를 다지고 싶어요" },
+{ difficulty: "실전", description: "업무에 바로 적용할래요" },
+{ difficulty: "심화", description: "전문가가 되고 싶어요" }];
+
 
 export const HeroSection = () => {
   return (
@@ -14,7 +14,7 @@ export const HeroSection = () => {
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
         }} />
       </div>
 
@@ -48,13 +48,13 @@ export const HeroSection = () => {
         <div className="max-w-3xl mx-auto">
           <p className="text-center text-white/60 text-sm mb-4">내 수준을 선택하세요</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {difficultyData.map((item) => (
-              <DifficultyButton
-                key={item.difficulty}
-                difficulty={item.difficulty}
-                description={item.description}
-              />
-            ))}
+            {difficultyData.map((item) =>
+            <DifficultyButton
+              key={item.difficulty}
+              difficulty={item.difficulty}
+              description={item.description} />
+
+            )}
           </div>
 
           {/* AI Assessment Button */}
@@ -63,8 +63,8 @@ export const HeroSection = () => {
               href="/ai-assessment.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-primary font-semibold text-sm hover:bg-accent/90 transition-all hover:scale-105 shadow-lg"
-            >
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent font-semibold text-sm hover:bg-accent/90 transition-all hover:scale-105 shadow-lg border-white text-primary-foreground">
+              
               <span>🧠</span>
               AI 활용 능력 테스트
               <span className="text-xs opacity-70">→</span>
@@ -73,6 +73,6 @@ export const HeroSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
