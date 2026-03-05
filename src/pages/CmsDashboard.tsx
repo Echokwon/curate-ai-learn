@@ -43,7 +43,8 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users } from "lucide-react";
+import { UserManagement } from "@/components/admin/UserManagement";
 import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
 import { getDifficultyColor, Video } from "@/hooks/useVideos";
 import { supabase } from "@/integrations/supabase/client";
@@ -71,7 +72,7 @@ const difficultyOrder = ["입문", "기초", "실전", "심화"];
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog">("videos");
+  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users">("videos");
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
@@ -313,8 +314,8 @@ const CmsDashboard = () => {
 
         <div className="container-kaec py-8">
           {/* Main Tabs */}
-          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records" | "sponsors" | "blog")} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-5 max-w-3xl">
+          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records" | "sponsors" | "blog" | "users")} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-6 max-w-4xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
                 영상 관리
@@ -334,6 +335,10 @@ const CmsDashboard = () => {
               <TabsTrigger value="sponsors" className="gap-2">
                 <Megaphone className="h-4 w-4" />
                 스폰서 관리
+              </TabsTrigger>
+              <TabsTrigger value="users" className="gap-2">
+                <Users className="h-4 w-4" />
+                유저 관리
               </TabsTrigger>
             </TabsList>
 
@@ -701,6 +706,10 @@ const CmsDashboard = () => {
 
             <TabsContent value="blog">
               <BlogManager />
+            </TabsContent>
+
+            <TabsContent value="users">
+              <UserManagement />
             </TabsContent>
           </Tabs>
         </div>
