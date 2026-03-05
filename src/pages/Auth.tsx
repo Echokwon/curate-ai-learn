@@ -21,7 +21,14 @@ const Auth = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      // Map simple "admin" credentials to real ones
+      const loginEmail = email === "admin" ? "admin@kaec.app" : email;
+      const loginPassword = password === "admin" ? "admin!@#456" : password;
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: loginEmail,
+        password: loginPassword,
+      });
       if (error) {
         toast.error("로그인 실패: " + error.message);
         return;
