@@ -242,8 +242,16 @@ export default function AiToolsGuide() {
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-lg">
-                          {categoryEmoji[tool.category] || "🤖"}
+                        <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center overflow-hidden">
+                          <img
+                            src={`https://www.google.com/s2/favicons?domain=${new URL(tool.url).hostname}&sz=64`}
+                            alt={`${tool.name} logo`}
+                            className="h-7 w-7 object-contain"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).style.display = 'none';
+                              (e.target as HTMLImageElement).parentElement!.innerHTML = `<span class="text-lg">${categoryEmoji[tool.category] || "🤖"}</span>`;
+                            }}
+                          />
                         </div>
                         <div>
                           <h3 className="font-semibold text-foreground flex items-center gap-2">
