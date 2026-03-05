@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Compass, X } from "lucide-react";
 
 const categories = [
@@ -24,6 +25,8 @@ const categories = [
 export const BottomDock = () => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -53,12 +56,24 @@ export const BottomDock = () => {
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-4 pb-1">
           <h3 className="text-sm font-semibold text-white/90">AI 바로가기</h3>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="rounded-lg p-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white/80"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                navigate("/ai-tools-guide");
+                window.scrollTo(0, 0);
+              }}
+              className="text-[11px] text-white/50 hover:text-white/80 transition-colors"
+            >
+              더보기 →
+            </button>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="rounded-lg p-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white/80"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Categories */}
