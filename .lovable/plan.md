@@ -1,68 +1,46 @@
 
 
-# 리치 텍스트 에디터 업그레이드
+# 하단 고정 바로가기 버튼 + 드로어 구현
 
-## 현재 상태
-BlogRichEditor는 이미 TipTap 기반으로 다음 기능을 지원합니다:
-- 굵게/기울임/밑줄/취소선
-- 제목 (H1~H3)
-- 텍스트 정렬 (좌/중/우)
-- 목록 (순서/비순서)
-- 인용구
-- 링크/이미지 업로드
-- 이미지 드래그 리사이즈
-- Ctrl+V 이미지 붙여넣기
+## 개요
+화면 하단에 고정된 "바로가기" 플로팅 버튼을 추가하고, 클릭 시 위로 펼쳐지는 드로어 패널에 AI 챗봇/도구 바로가기 링크를 2열 그리드로 표시합니다. 첨부 파일의 다크 테마 톤을 따릅니다.
 
-## 추가할 기능
+## 새 파일
 
-### 1. 텍스트 색상 / 배경색
-- TipTap `@tiptap/extension-color` + `@tiptap/extension-text-style` 설치
-- TipTap `@tiptap/extension-highlight` 설치 (배경색)
-- 툴바에 컬러 피커 드롭다운 추가 (프리셋 색상 팔레트)
+### `src/components/layout/BottomDock.tsx`
+- `position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%)` 고정 버튼
+- 다크 글래스모피즘 스타일 (반투명 배경 + backdrop-blur + border)
+- "바로가기" 토글 버튼 (Compass 또는 ExternalLink 아이콘 + 텍스트)
+- 클릭 시 위에 absolute 드로어 패널 표시/숨김 (useState 토글)
+- 패널 외부 클릭 닫기 (useEffect + ref 기반 클릭 감지)
 
-### 2. 글자 크기 조절
-- TipTap `@tiptap/extension-text-style` (위에서 이미 설치) 활용
-- 커스텀 FontSize 확장 생성 (TipTap에 내장 fontSize 확장이 없으므로)
-- 툴바에 글자 크기 셀렉트 드롭다운 추가 (12px ~ 36px)
+### 드로어 패널 내용
+**챗봇 섹션** (17개 링크):
+- ChatGPT, Gemini, Claude, Perplexity, Grok, Microsoft Copilot, Midjourney, Leonardo AI, Stable Diffusion, Runway, Sora, Suno AI, Udio, Notion AI, Grammarly, Futurepedia, AIxploria
 
-### 3. 코드블록
-- StarterKit에 이미 `codeBlock` 포함되어 있음
-- 툴바에 코드블록 버튼 추가
+**구성**: 
+- 2열 그리드 (`grid-cols-2`)
+- 각 항목: 아이콘(lucide ExternalLink 또는 Globe) + 서비스명
+- `target="_blank"` 외부 링크
+- max-height + 스크롤 (링크가 많으므로)
 
-### 4. 문단 간격 조절
-- 커스텀 CSS로 문단 간격 옵션 제공 (좁게/보통/넓게)
-- 또는 빈 줄 삽입 버튼
+### 애니메이션
+- 기본: `opacity-0 translate-y-4 pointer-events-none`
+- 오픈: `opacity-100 translate-y-0 pointer-events-auto`
+- `transition-all duration-300 ease-out`
 
-### 5. 이미지 정렬 (좌/우/중앙)
-- 이미지 선택 시 정렬 옵션 (기존 TextAlign이 이미지에는 미적용)
-- ImageResize 확장에 data-align 속성 활용 + CSS
+### 반응형
+- 모바일: 버튼/패널 폭 조정, 2열 유지, 패딩 축소
+- 패널 `max-w-sm` 또는 `w-[90vw] max-w-md`
 
-## 구현 계획
+## 수정 파일
 
-### 파일 변경
+### `src/components/layout/Layout.tsx`
+- `<BottomDock />` 컴포넌트를 Layout에 추가 (Footer 뒤)
 
-**새 패키지 설치:**
-- `@tiptap/extension-color`
-- `@tiptap/extension-text-style`
-- `@tiptap/extension-highlight`
-
-**수정 파일:**
-- `src/components/blog/BlogRichEditor.tsx` - 에디터 확장 추가 및 툴바 UI 확장
-
-### 툴바 레이아웃 (2줄 구성)
-
-```text
-[실행취소][다시실행] | [H1][H2][H3] | [굵게][기울임][밑줄][취소선] | [왼쪽][가운데][오른쪽]
-[글자크기 v] | [글자색 v][배경색 v] | [목록][번호][인용구][코드블록] | [링크][이미지]
-```
-
-### 기술 세부사항
-
-1. **FontSize 커스텀 확장**: `@tiptap/extension-text-style`을 기반으로 `fontSize` 스타일 속성을 처리하는 커스텀 확장 생성
-2. **컬러 피커**: Popover + 프리셋 컬러 그리드 (8~12색) 방식으로 구현, 외부 컬러 피커 라이브러리 없이 처리
-3. **코드블록**: StarterKit에 내장된 codeBlock 활용, 버튼만 툴바에 추가
-4. **문단 간격**: 에디터 prose 클래스에 spacing 변수 적용 + 툴바에 간격 토글 버튼
-5. **이미지 정렬**: TextAlign types에 'image' 추가 시도, 또는 커스텀 CSS로 처리
-6. **반응형**: 툴바가 모바일에서 줄바꿈되도록 `flex-wrap` 유지
-7. **DB 변경 없음**: 기존 `content` 컬럼에 HTML로 저장하는 구조 유지
+## 스타일 상세
+- 버튼: `bg-[rgba(15,20,35,0.85)] backdrop-blur-xl border border-white/10 rounded-2xl shadow-lg`
+- 패널: 동일 다크 글래스 톤, `rounded-2xl`, 내부 스크롤
+- 링크 hover: `bg-white/10` 배경 변화
+- z-index: 9999 (헤더보다 위)
 
