@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Shield, ShieldCheck, Loader2 } from 'lucide-react';
+import { Shield, ShieldCheck, Loader2, Search, Users, CalendarDays } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -13,25 +14,25 @@ interface UserWithRole {
   display_name: string | null;
   email: string;
   is_admin: boolean;
+  created_at: string;
 }
 
 export const UserManagement = () => {
   const [users, setUsers] = useState<UserWithRole[]>([]);
   const [loading, setLoading] = useState(true);
   const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const fetchUsers = async () => {
     setLoading(true);
     try {
-      // Get all profiles
       const { data: profiles, error: profileError } = await supabase
         .from('profiles')
-        .select('user_id, display_name')
+        .select('user_id, display_name, created_at')
         .order('created_at', { ascending: true });
 
       if (profileError) throw profileError;
 
-      // Get all admin roles
       const { data: roles, error: roleError } = await supabase
         .from('user_roles')
         .select('user_id, role')
@@ -41,13 +42,12 @@ export const UserManagement = () => {
 
       const adminUserIds = new Set(roles?.map(r => r.user_id) || []);
 
-      // Get emails from auth - we'll use the profile display_name and user_id
-      // Since we can't query auth.users directly, we'll show what we have
       const usersWithRoles: UserWithRole[] = (profiles || []).map(p => ({
         user_id: p.user_id,
         display_name: p.display_name,
-        email: '', // Will be filled if available
+        email: '',
         is_admin: adminUserIds.has(p.user_id),
+        created_at: p.created_at,
       }));
 
       setUsers(usersWithRoles);
@@ -63,11 +63,20 @@ export const UserManagement = () => {
     fetchUsers();
   }, []);
 
+  const filteredUsers = useMemo(() => {
+    if (!searchQuery.trim()) return users;
+    const q = searchQuery.toLowerCase();
+    return users.filter(u =>
+      u.display_name?.toLowerCase().includes(q)
+    );
+  }, [users, searchQuery]);
+
+  const adminCount = users.filter(u => u.is_admin).length;
+
   const toggleAdmin = async (userId: string, currentlyAdmin: boolean) => {
     setTogglingId(userId);
     try {
       if (currentlyAdmin) {
-        // Remove admin role
         const { error } = await supabase
           .from('user_roles')
           .delete()
@@ -76,7 +85,6 @@ export const UserManagement = () => {
         if (error) throw error;
         toast.success('관리자 권한이 해제되었습니다.');
       } else {
-        // Add admin role
         const { error } = await supabase
           .from('user_roles')
           .insert({ user_id: userId, role: 'admin' });
@@ -90,6 +98,11 @@ export const UserManagement = () => {
     } finally {
       setTogglingId(null);
     }
+  };
+
+  const formatDate = (dateStr: string) => {
+    const d = new Date(dateStr);
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   };
 
   if (loading) {
@@ -118,10 +131,29 @@ export const UserManagement = () => {
         <CardDescription>
           가입된 유저의 등급을 관리합니다. 관리자는 CMS 및 글쓰기 기능을 사용할 수 있습니다.
         </CardDescription>
+        <div className="flex items-center gap-4 pt-3">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Users className="h-4 w-4" />
+            전체 <span className="font-semibold text-foreground">{users.length}</span>명
+          </div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <ShieldCheck className="h-4 w-4" />
+            관리자 <span className="font-semibold text-foreground">{adminCount}</span>명
+          </div>
+        </div>
+        <div className="relative pt-2">
+          <Search className="absolute left-3 top-1/2 translate-y-[1px] h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="이름으로 검색..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9 max-w-sm"
+          />
+        </div>
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
-          {users.map(user => {
+          {filteredUsers.map(user => {
             const initials = user.display_name
               ? user.display_name.slice(0, 2).toUpperCase()
               : 'U';
@@ -142,19 +174,24 @@ export const UserManagement = () => {
                     <p className="font-medium text-sm">
                       {user.display_name || '이름 없음'}
                     </p>
-                    <Badge
-                      variant={user.is_admin ? 'default' : 'secondary'}
-                      className="mt-1"
-                    >
-                      {user.is_admin ? (
-                        <>
-                          <ShieldCheck className="h-3 w-3 mr-1" />
-                          관리자
-                        </>
-                      ) : (
-                        '일반'
-                      )}
-                    </Badge>
+                    <div className="flex items-center gap-2 mt-1">
+                      <Badge
+                        variant={user.is_admin ? 'default' : 'secondary'}
+                      >
+                        {user.is_admin ? (
+                          <>
+                            <ShieldCheck className="h-3 w-3 mr-1" />
+                            관리자
+                          </>
+                        ) : (
+                          '일반'
+                        )}
+                      </Badge>
+                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <CalendarDays className="h-3 w-3" />
+                        {formatDate(user.created_at)}
+                      </span>
+                    </div>
                   </div>
                 </div>
                 <Button
@@ -174,9 +211,9 @@ export const UserManagement = () => {
               </div>
             );
           })}
-          {users.length === 0 && (
+          {filteredUsers.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">
-              가입된 유저가 없습니다.
+              {searchQuery ? '검색 결과가 없습니다.' : '가입된 유저가 없습니다.'}
             </p>
           )}
         </div>
