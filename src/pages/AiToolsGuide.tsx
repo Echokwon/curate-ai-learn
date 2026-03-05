@@ -270,14 +270,23 @@ export default function AiToolsGuide() {
                       ))}
                     </ul>
 
-                    <Button
-                      className="w-full gap-2"
-                      size="sm"
-                      onClick={() => window.open(tool.url, "_blank", "noopener,noreferrer")}
+                    <a
+                      href={tool.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const w = window.open(tool.url, "_blank", "noopener,noreferrer");
+                        if (!w) {
+                          window.location.href = tool.url;
+                        }
+                      }}
                     >
-                      <ExternalLink className="h-4 w-4" />
-                      사이트 바로가기
-                    </Button>
+                      <Button className="w-full gap-2" size="sm">
+                        <ExternalLink className="h-4 w-4" />
+                        사이트 바로가기
+                      </Button>
+                    </a>
                   </CardContent>
                 </Card>
               ))}
