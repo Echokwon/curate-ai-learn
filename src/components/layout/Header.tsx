@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import kaecLogo from "@/assets/kaec-logo.png";
+import { useTheme } from "@/hooks/useTheme";
 
 const baseNavItems = [
   { label: "Home", href: "/" },
@@ -36,6 +37,7 @@ export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   const navItems = baseNavItems;
 
@@ -115,6 +117,15 @@ export const Header = () => {
 
           {/* CTA Button & Auth (Desktop) */}
           <div className="hidden md:flex items-center gap-2">
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={toggleTheme}
+              className="h-9 w-9"
+              aria-label="테마 전환"
+            >
+              {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            </Button>
             <Button size="sm" variant="outline" asChild>
               <Link to="/contact-select" onClick={() => window.scrollTo(0, 0)}>문의</Link>
             </Button>
@@ -226,6 +237,10 @@ export const Header = () => {
               )}
             </nav>
             <div className="flex flex-col gap-2 mt-4 px-4">
+              <Button variant="outline" onClick={toggleTheme} className="w-full">
+                {theme === "light" ? <Moon className="h-4 w-4 mr-2" /> : <Sun className="h-4 w-4 mr-2" />}
+                {theme === "light" ? "다크모드" : "라이트모드"}
+              </Button>
               <Button variant="outline" asChild>
                 <Link to="/contact-select" onClick={() => {
                   setMobileMenuOpen(false);
