@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Shield, ShieldCheck, Loader2, Search, Users, CalendarDays } from 'lucide-react';
+import { Shield, ShieldCheck, Loader2, Search, Users, CalendarDays, Mail } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -42,10 +42,21 @@ export const UserManagement = () => {
 
       const adminUserIds = new Set(roles?.map(r => r.user_id) || []);
 
+      // Fetch emails via edge function
+      let emailMap: Record<string, string> = {};
+      try {
+        const { data, error } = await supabase.functions.invoke('get-user-emails');
+        if (!error && data?.emailMap) {
+          emailMap = data.emailMap;
+        }
+      } catch {
+        // Silently fail - emails just won't show
+      }
+
       const usersWithRoles: UserWithRole[] = (profiles || []).map(p => ({
         user_id: p.user_id,
         display_name: p.display_name,
-        email: '',
+        email: emailMap[p.user_id] || '',
         is_admin: adminUserIds.has(p.user_id),
         created_at: p.created_at,
       }));
@@ -67,7 +78,8 @@ export const UserManagement = () => {
     if (!searchQuery.trim()) return users;
     const q = searchQuery.toLowerCase();
     return users.filter(u =>
-      u.display_name?.toLowerCase().includes(q)
+      u.display_name?.toLowerCase().includes(q) ||
+      u.email?.toLowerCase().includes(q)
     );
   }, [users, searchQuery]);
 
@@ -144,7 +156,7 @@ export const UserManagement = () => {
         <div className="relative pt-2">
           <Search className="absolute left-3 top-1/2 translate-y-[1px] h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="이름으로 검색..."
+            placeholder="이름 또는 이메일로 검색..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 max-w-sm"
@@ -174,6 +186,12 @@ export const UserManagement = () => {
                     <p className="font-medium text-sm">
                       {user.display_name || '이름 없음'}
                     </p>
+                    {user.email && (
+                      <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <Mail className="h-3 w-3" />
+                        {user.email}
+                      </p>
+                    )}
                     <div className="flex items-center gap-2 mt-1">
                       <Badge
                         variant={user.is_admin ? 'default' : 'secondary'}

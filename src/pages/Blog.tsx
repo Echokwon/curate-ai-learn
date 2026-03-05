@@ -2,7 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
  import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
- import { Calendar, BookOpen, PenSquare, Library, Wrench } from "lucide-react";
+ import { Calendar, BookOpen, PenSquare, Library } from "lucide-react";
  import { Link, useNavigate } from "react-router-dom";
 import { usePublishedBlogPosts } from "@/hooks/useBlog";
  import { useAuth } from "@/hooks/useAuth";
@@ -44,15 +44,6 @@ export default function Blog() {
               >
                 <Library className="h-5 w-5" />
                 프롬프트 라이브러리
-              </Button>
-              <Button
-                onClick={() => navigate('/ai-tools-guide')}
-                variant="outline"
-                size="lg"
-                className="gap-2 border-white/30 text-white bg-white/10 hover:bg-white/20"
-              >
-                <Wrench className="h-5 w-5" />
-                AI 도구 가이드
               </Button>
               {isAdmin && (
                 <Button
