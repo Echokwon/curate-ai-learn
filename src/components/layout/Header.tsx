@@ -18,13 +18,17 @@ const baseNavItems = [
   { label: "Home", href: "/" },
   { label: "학습 로드맵", href: "/roadmap" },
   { label: "카테고리", href: "/categories" },
-  { label: "AI추천", href: "/ai-recommendations" },
   { label: "AI News", href: "/news" },
   { label: "AI 가이드", href: "/blog" },
+  { label: "AI 관련 사이트", href: "/ai-tools-guide" },
   { label: "AI 체험관", href: "/ai-playground" },
   { label: "교육·컨설팅", href: "/consulting" },
   { label: "창업·창직", href: "/startup-career" },
   { label: "About", href: "/about" },
+];
+
+const adminOnlyNavItems = [
+  { label: "AI추천", href: "/ai-recommendations" },
 ];
 
 export const Header = () => {
@@ -34,7 +38,7 @@ export const Header = () => {
 
   // 관리자에게만 CMS 메뉴 표시
   const navItems = isAdmin 
-    ? [...baseNavItems, { label: "CMS", href: "/cms" }]
+    ? [...baseNavItems, ...adminOnlyNavItems, { label: "CMS", href: "/cms" }]
     : baseNavItems;
 
   const handleSignOut = async () => {
