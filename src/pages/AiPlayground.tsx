@@ -31,14 +31,14 @@ const AiPlayground = () => {
           <h1 className="text-3xl md:text-4xl font-bold mb-4">
             AI로 만든 콘텐츠를 직접 체험해보세요
           </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Claude, GPT 등 AI 도구로 제작된 게임과 인터랙티브 콘텐츠를
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Claude, GPT 등 AI 도구로 제작된 게임과 인터랙티브 콘텐츠를 
 브라우저에서 바로 즐겨보세요.
+          
           </p>
         </div>
 
         {/* Admin Button */}
-        {isAdmin &&
-        <div className="flex justify-end mb-6">
+        {isAdmin && <div className="flex justify-end mb-6">
             <Button asChild>
               <Link to="/ai-playground/write">
                 <Plus className="w-4 h-4 mr-2" />
