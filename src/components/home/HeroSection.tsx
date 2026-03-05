@@ -33,7 +33,7 @@ export const HeroSection = () => {
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
             AI 공부,
             <br className="md:hidden" />
-            <span className="text-accent"> 뭐부터 해야지?</span>
+            <span className="text-amber-300"> 뭐부터 해야지?</span>
           </h1>
 
           {/* Subheading */}
@@ -46,7 +46,7 @@ export const HeroSection = () => {
 
         {/* Difficulty Selection */}
         <div className="max-w-3xl mx-auto">
-          <p className="text-center text-white/60 text-sm mb-4">내 수준을 선택하세요</p>
+          <p className="text-center mb-4 text-xl font-bold text-amber-400">내 수준을 선택하세요</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {difficultyData.map((item) =>
             <DifficultyButton
