@@ -143,7 +143,7 @@ const PrivacyPolicy = () => {
               </p>
 
               <p className="text-sm text-muted-foreground mt-8">
-                최종 수정일: 2024년 1월
+                최종 수정일: 2026년 3월
               </p>
             </div>
           </div>
