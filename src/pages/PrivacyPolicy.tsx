@@ -125,13 +125,8 @@ const PrivacyPolicy = () => {
                 <h2>4. 사용자의 권리</h2>
               </div>
               <ul>
-                <li>
-
-
-                </li>
-                <li>
-</li>
-                <li>데이터 활용에 관한 문의는 contact@kaec.ai로 연락주세요.</li>
+                <li>회원가입 없이도 핵심 서비스를 이용할 수 있습니다.</li>
+                <li>데이터 활용에 관한 문의는 kaeckwon@gmail.com 으로 연락주세요.<br />데이터 보안 담당자: 권민구</li>
               </ul>
 
               <div className="mt-8">
