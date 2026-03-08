@@ -75,7 +75,9 @@ const PrivacyPolicy = () => {
                 <li>클릭한 콘텐츠</li>
                 <li>콘텐츠 체류 시간</li>
                 <li>선택한 관심 카테고리</li>
-                <li>학습 단계 (입문/초급/중급 등)</li>
+                <li>학습 단계 (입문/초급/중급 등)
+
+</li>
               </ul>
               <p className="text-sm bg-muted/50 p-4 rounded-lg border-l-4 border-primary">
                 <strong>중요:</strong> 위 데이터는 개인을 식별할 수 없는 형태로만 수집되며, 
@@ -123,7 +125,10 @@ const PrivacyPolicy = () => {
                 <h2>4. 사용자의 권리</h2>
               </div>
               <ul>
-                <li>언제든지 브라우저 데이터를 삭제하여 추적을 중단할 수 있습니다.</li>
+                <li>데이터 활용에 관한 문의는 kaeckwon@gmail.com 으로 연락주세요.
+데이터 보안 담당자: 권민구
+
+                </li>
                 <li>회원가입 없이도 핵심 서비스를 이용할 수 있습니다.</li>
                 <li>데이터 활용에 관한 문의는 contact@kaec.ai로 연락주세요.</li>
               </ul>
@@ -132,8 +137,9 @@ const PrivacyPolicy = () => {
                 <h2>5. 정책 변경</h2>
               </div>
               <p>
-                본 개인정보처리방침은 관련 법령 및 서비스 변경에 따라 수정될 수 있으며,
-                변경 시 웹사이트를 통해 공지합니다.
+                
+
+최종 수정일: 2026년 3월
               </p>
 
               <p className="text-sm text-muted-foreground mt-8">
@@ -143,8 +149,4 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </Layout>
-    </>
-  );
-};
-
-export default PrivacyPolicy;
+    </>);};export default PrivacyPolicy;
