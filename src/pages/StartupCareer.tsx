@@ -17,94 +17,94 @@ import {
   Building2,
   HeartHandshake,
   ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
+  CheckCircle2 } from
+"lucide-react";
 
 const StartupCareer = () => {
   const programs = [
-    {
-      icon: GraduationCap,
-      title: "생성형 AI 창업 교육",
-      description:
-        "ChatGPT, 이미지 생성 등 최신 생성형 AI 도구를 활용한 비즈니스 모델 개발과 실전 창업 역량을 키웁니다.",
-    },
-    {
-      icon: Briefcase,
-      title: "커리어 재설계(창직) 워크숍",
-      description:
-        "기존 경력과 AI를 결합해 새로운 직업을 설계합니다. 중·장년의 경험이 곧 경쟁력이 됩니다.",
-    },
-    {
-      icon: Lightbulb,
-      title: "비즈니스 모델 및 시장 진입 컨설팅",
-      description:
-        "아이디어를 실현 가능한 비즈니스로 발전시키고, 시장 진입 전략을 함께 수립합니다.",
-    },
-    {
-      icon: TrendingUp,
-      title: "AI 창업 인큐베이팅 & 멘토링",
-      description:
-        "초기 창업팀을 위한 집중 지원 프로그램. 전문가 멘토링과 네트워크 연결을 제공합니다.",
-    },
-    {
-      icon: Globe,
-      title: "온·오프라인 블렌디드 플랫폼",
-      description:
-        "시간과 장소에 구애받지 않는 학습 환경. 온라인 콘텐츠와 오프라인 실습을 결합합니다.",
-    },
-    {
-      icon: Network,
-      title: "커뮤니티 & 세대 융합 네트워크",
-      description:
-        "청년과 중·장년이 함께 배우고 협업하는 커뮤니티. 세대를 넘는 시너지를 창출합니다.",
-    },
-  ];
+  {
+    icon: GraduationCap,
+    title: "생성형 AI 창업 교육",
+    description:
+    "ChatGPT, 이미지 생성 등 최신 생성형 AI 도구를 활용한 비즈니스 모델 개발과 실전 창업 역량을 키웁니다."
+  },
+  {
+    icon: Briefcase,
+    title: "커리어 재설계(창직) 워크숍",
+    description:
+    "기존 경력과 AI를 결합해 새로운 직업을 설계합니다. 중·장년의 경험이 곧 경쟁력이 됩니다."
+  },
+  {
+    icon: Lightbulb,
+    title: "비즈니스 모델 및 시장 진입 컨설팅",
+    description:
+    "아이디어를 실현 가능한 비즈니스로 발전시키고, 시장 진입 전략을 함께 수립합니다."
+  },
+  {
+    icon: TrendingUp,
+    title: "AI 창업 인큐베이팅 & 멘토링",
+    description:
+    "초기 창업팀을 위한 집중 지원 프로그램. 전문가 멘토링과 네트워크 연결을 제공합니다."
+  },
+  {
+    icon: Globe,
+    title: "온·오프라인 블렌디드 플랫폼",
+    description:
+    "시간과 장소에 구애받지 않는 학습 환경. 온라인 콘텐츠와 오프라인 실습을 결합합니다."
+  },
+  {
+    icon: Network,
+    title: "커뮤니티 & 세대 융합 네트워크",
+    description:
+    "청년과 중·장년이 함께 배우고 협업하는 커뮤니티. 세대를 넘는 시너지를 창출합니다."
+  }];
+
 
   const targetAudiences = [
-    {
-      icon: Rocket,
-      title: "청년 예비창업자",
-      description: "AI 시대의 새로운 사업 기회를 찾는 청년",
-    },
-    {
-      icon: Users,
-      title: "중·장년 커리어 전환자",
-      description: "축적된 경험을 AI와 결합해 새 직업을 만들고 싶은 분",
-    },
-    {
-      icon: Sparkles,
-      title: "AI 기반 창업/창직 관심자",
-      description: "AI를 활용한 비즈니스에 관심 있는 모든 분",
-    },
-    {
-      icon: Building2,
-      title: "지자체·기관 담당자",
-      description: "지역 AI 창업 생태계 구축을 계획하는 공공기관",
-    },
-  ];
+  {
+    icon: Rocket,
+    title: "청년 예비창업자",
+    description: "AI 시대의 새로운 사업 기회를 찾는 청년"
+  },
+  {
+    icon: Users,
+    title: "중·장년 커리어 전환자",
+    description: "축적된 경험을 AI와 결합해 새 직업을 만들고 싶은 분"
+  },
+  {
+    icon: Sparkles,
+    title: "AI 기반 창업/창직 관심자",
+    description: "AI를 활용한 비즈니스에 관심 있는 모든 분"
+  },
+  {
+    icon: Building2,
+    title: "지자체·기관 담당자",
+    description: "지역 AI 창업 생태계 구축을 계획하는 공공기관"
+  }];
+
 
   const expectedEffects = [
-    {
-      icon: Lightbulb,
-      title: "새로운 직업과 비즈니스 창출",
-      description: "AI 기반의 혁신적인 일자리와 사업 모델 탄생",
-    },
-    {
-      icon: GraduationCap,
-      title: "AI 인재 저변 확대",
-      description: "다양한 세대가 AI를 활용할 수 있는 역량 확보",
-    },
-    {
-      icon: HeartHandshake,
-      title: "세대 융합형 창업 생태계",
-      description: "청년의 기술력과 중·장년의 경험이 만나는 협력 구조",
-    },
-    {
-      icon: Target,
-      title: "삶의 질 향상",
-      description: "자기주도적 커리어 설계를 통한 개인 만족도 증가",
-    },
-  ];
+  {
+    icon: Lightbulb,
+    title: "새로운 직업과 비즈니스 창출",
+    description: "AI 기반의 혁신적인 일자리와 사업 모델 탄생"
+  },
+  {
+    icon: GraduationCap,
+    title: "AI 인재 저변 확대",
+    description: "다양한 세대가 AI를 활용할 수 있는 역량 확보"
+  },
+  {
+    icon: HeartHandshake,
+    title: "세대 융합형 창업 생태계",
+    description: "청년의 기술력과 중·장년의 경험이 만나는 협력 구조"
+  },
+  {
+    icon: Target,
+    title: "삶의 질 향상",
+    description: "자기주도적 커리어 설계를 통한 개인 만족도 증가"
+  }];
+
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -122,7 +122,7 @@ const StartupCareer = () => {
             <Badge className="bg-accent/20 text-accent border-accent/30 mb-6">
               한국AI 창업·창직연구소
             </Badge>
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight xl:text-5xl">
               AI로, 당신의 일을
               <br />
               직접 만드세요
@@ -138,16 +138,16 @@ const StartupCareer = () => {
               <Button
                 size="lg"
                 className="bg-accent text-accent-foreground hover:bg-accent/90"
-                onClick={() => scrollToSection("programs")}
-              >
+                onClick={() => scrollToSection("programs")}>
+                
                 <Rocket className="w-5 h-5 mr-2" />
                 창업·창직 프로그램 알아보기
               </Button>
               <Button
                 size="lg"
                 className="bg-white text-primary hover:bg-white/90 font-semibold"
-                asChild
-              >
+                asChild>
+                
                 <Link to="/contact?type=startup">무료 상담 신청</Link>
               </Button>
             </div>
@@ -273,11 +273,11 @@ const StartupCareer = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {programs.map((program, index) => (
-              <Card
-                key={index}
-                className="group hover:border-accent/30 hover:shadow-lg transition-all"
-              >
+            {programs.map((program, index) =>
+            <Card
+              key={index}
+              className="group hover:border-accent/30 hover:shadow-lg transition-all">
+              
                 <CardHeader>
                   <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
                     <program.icon className="w-6 h-6 text-accent" />
@@ -289,11 +289,11 @@ const StartupCareer = () => {
                     {program.description}
                   </p>
                   <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-accent hover:text-accent/80 p-0 h-auto"
-                    asChild
-                  >
+                  variant="ghost"
+                  size="sm"
+                  className="text-accent hover:text-accent/80 p-0 h-auto"
+                  asChild>
+                  
                     <Link to="/contact?type=startup">
                       자세히 보기
                       <ArrowRight className="w-4 h-4 ml-1" />
@@ -301,7 +301,7 @@ const StartupCareer = () => {
                   </Button>
                 </CardContent>
               </Card>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -319,11 +319,11 @@ const StartupCareer = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {targetAudiences.map((audience, index) => (
-              <div
-                key={index}
-                className="bg-card border border-border rounded-2xl p-6 text-center hover:border-accent/30 hover:shadow-lg transition-all"
-              >
+            {targetAudiences.map((audience, index) =>
+            <div
+              key={index}
+              className="bg-card border border-border rounded-2xl p-6 text-center hover:border-accent/30 hover:shadow-lg transition-all">
+              
                 <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-4">
                   <audience.icon className="w-7 h-7 text-accent" />
                 </div>
@@ -334,7 +334,7 @@ const StartupCareer = () => {
                   {audience.description}
                 </p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -352,11 +352,11 @@ const StartupCareer = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {expectedEffects.map((effect, index) => (
-              <div
-                key={index}
-                className="text-center p-6"
-              >
+            {expectedEffects.map((effect, index) =>
+            <div
+              key={index}
+              className="text-center p-6">
+              
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <effect.icon className="w-8 h-8 text-primary" />
                 </div>
@@ -367,7 +367,7 @@ const StartupCareer = () => {
                   {effect.description}
                 </p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -387,8 +387,8 @@ const StartupCareer = () => {
               <Button
                 size="lg"
                 className="bg-accent text-accent-foreground hover:bg-accent/90"
-                asChild
-              >
+                asChild>
+                
                 <Link to="/contact?type=startup">
                   <Rocket className="w-5 h-5 mr-2" />
                   창업·창직 상담 신청
@@ -397,16 +397,16 @@ const StartupCareer = () => {
               <Button
                 size="lg"
                 className="bg-white text-primary hover:bg-white/90 font-semibold"
-                asChild
-              >
+                asChild>
+                
                 <Link to="/contact?type=program">프로그램 문의하기</Link>
               </Button>
             </div>
           </div>
         </div>
       </section>
-    </Layout>
-  );
+    </Layout>);
+
 };
 
 export default StartupCareer;
