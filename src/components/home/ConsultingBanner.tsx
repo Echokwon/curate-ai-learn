@@ -46,7 +46,7 @@ export const ConsultingBanner = () => {
             <Button
               size="lg"
               variant="outline"
-              className="border-white/30 text-white hover:bg-white/10"
+              className="border-white/50 text-white bg-white/10 hover:bg-white/20"
               asChild
             >
               <Link to="/about">KAEC 소개</Link>
