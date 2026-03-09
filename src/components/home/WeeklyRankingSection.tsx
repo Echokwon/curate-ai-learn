@@ -16,11 +16,12 @@ const useWeeklyRanking = () =>
   useQuery({
     queryKey: ["weekly-ranking"],
     queryFn: async (): Promise<RankedItem[]> => {
-      const { data } = await supabase.rpc("get_weekly_popular_content", { p_limit: 10 });
-      if (!data || data.length === 0) return [];
+      const { data } = await supabase.rpc("get_weekly_popular_content" as any, { p_limit: 10 });
+      const rows = data as any[];
+      if (!rows || rows.length === 0) return [];
 
-      const videoIds = data.filter((d: any) => d.content_type === "video").map((d: any) => d.content_id);
-      const newsIds = data.filter((d: any) => d.content_type === "news").map((d: any) => d.content_id);
+      const videoIds = rows.filter((d) => d.content_type === "video").map((d) => d.content_id);
+      const newsIds = rows.filter((d) => d.content_type === "news").map((d) => d.content_id);
 
       const [videos, news] = await Promise.all([
         videoIds.length ? supabase.from("videos").select("id, title").in("id", videoIds) : { data: [] },
@@ -31,9 +32,9 @@ const useWeeklyRanking = () =>
       (videos.data || []).forEach((v: any) => titleMap.set(v.id, v.title));
       (news.data || []).forEach((n: any) => titleMap.set(n.id, n.title));
 
-      return data
-        .filter((d: any) => titleMap.has(d.content_id))
-        .map((d: any) => ({
+      return rows
+        .filter((d) => titleMap.has(d.content_id))
+        .map((d) => ({
           id: d.content_id,
           title: titleMap.get(d.content_id)!,
           type: d.content_type as "video" | "news",

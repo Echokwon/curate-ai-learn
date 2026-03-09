@@ -743,6 +743,14 @@ export type Database = {
         }
         Returns: string
       }
+      get_weekly_popular_content: {
+        Args: { p_limit?: number }
+        Returns: {
+          content_id: string
+          content_type: string
+          view_count: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
