@@ -31,6 +31,7 @@ import CeoColumnWrite from "./pages/CeoColumnWrite";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Auth from "./pages/Auth";
 import MyPage from "./pages/MyPage";
+import SavedVideos from "./pages/SavedVideos";
 import NotFound from "./pages/NotFound";
 import PromptLibrary from "./pages/PromptLibrary";
 import AiToolsGuide from "./pages/AiToolsGuide";
