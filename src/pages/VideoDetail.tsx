@@ -6,6 +6,7 @@ import { KaecCommentaryBox } from "@/components/video/KaecCommentaryBox";
 import { RelatedVideos } from "@/components/video/RelatedVideos";
 import { VideoDetailCTA } from "@/components/video/VideoDetailCTA";
 import { SponsoredSection } from "@/components/sponsored/SponsoredSection";
+import { VideoSaveButtons } from "@/components/video/VideoSaveButtons";
 import { useVideo, useRelatedVideos, getDifficultyColor } from "@/hooks/useVideos";
 import { useDwellTimeTracking, usePageTracking } from "@/hooks/useAnalytics";
 import { ArrowLeft, Pencil } from "lucide-react";
