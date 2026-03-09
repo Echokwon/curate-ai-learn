@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon, Bookmark } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon, Bookmark, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import kaecLogo from "@/assets/kaec-logo.png";
 import { useTheme } from "@/hooks/useTheme";
+import { SearchDialog } from "./SearchDialog";
 
 const baseNavItems = [
   { label: "Home", href: "/" },
@@ -35,6 +36,7 @@ const adminSubItems = [
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -117,6 +119,15 @@ export const Header = () => {
 
           {/* CTA Button & Auth (Desktop) */}
           <div className="hidden md:flex items-center gap-2">
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={() => setSearchOpen(true)}
+              className="h-9 w-9"
+              aria-label="검색"
+            >
+              <Search className="h-4 w-4" />
+            </Button>
             <Button
               size="icon"
               variant="ghost"
@@ -299,6 +310,7 @@ export const Header = () => {
           </div>
         )}
       </div>
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 };

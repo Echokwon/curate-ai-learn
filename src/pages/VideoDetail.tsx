@@ -6,6 +6,7 @@ import { KaecCommentaryBox } from "@/components/video/KaecCommentaryBox";
 import { RelatedVideos } from "@/components/video/RelatedVideos";
 import { VideoDetailCTA } from "@/components/video/VideoDetailCTA";
 import { SponsoredSection } from "@/components/sponsored/SponsoredSection";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 import { VideoSaveButtons } from "@/components/video/VideoSaveButtons";
 import { useVideo, useRelatedVideos, getDifficultyColor } from "@/hooks/useVideos";
 import { useDwellTimeTracking, usePageTracking } from "@/hooks/useAnalytics";
@@ -118,9 +119,9 @@ const VideoDetail = () => {
                     <span>•</span>
                     <span>{video.duration}</span>
                   </div>
-                  <VideoSaveButtons videoId={video.id} />
+                   <VideoSaveButtons videoId={video.id} />
+                   <ShareButtons title={video.title} />
                 </div>
-
                 <p className="text-muted-foreground text-lg">
                   {video.summary}
                 </p>

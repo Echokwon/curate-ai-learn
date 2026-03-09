@@ -7,6 +7,7 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 import { useBlogPost, useDeleteBlogPost } from "@/hooks/useBlog";
 import { useAuth } from "@/hooks/useAuth";
 import { Helmet } from "react-helmet-async";
+import { ShareButtons } from "@/components/shared/ShareButtons";
  import {
    AlertDialog,
    AlertDialogAction,
@@ -223,6 +224,7 @@ export default function BlogDetail() {
                   })}
                 </time>
               </div>
+              <ShareButtons title={post.title} />
             </div>
           </header>
 

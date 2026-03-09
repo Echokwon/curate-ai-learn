@@ -5,6 +5,9 @@ import { DifficultySection } from "@/components/home/DifficultySection";
 import { SponsoredHomeSection } from "@/components/home/SponsoredHomeSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { ConsultingBanner } from "@/components/home/ConsultingBanner";
+import { StatsCounter } from "@/components/home/StatsCounter";
+import { PartnerLogosSection } from "@/components/home/PartnerLogosSection";
+import { WeeklyRankingSection } from "@/components/home/WeeklyRankingSection";
 import { usePageTracking } from "@/hooks/useAnalytics";
 
 const Index = () => {
@@ -14,8 +17,11 @@ const Index = () => {
     <Layout>
       <HeroSection />
       <RecommendationTabs />
+      <WeeklyRankingSection />
       <DifficultySection />
+      <StatsCounter />
       <SponsoredHomeSection />
+      <PartnerLogosSection />
       <NewsletterSection />
       <ConsultingBanner />
     </Layout>

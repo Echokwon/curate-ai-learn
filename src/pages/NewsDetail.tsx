@@ -12,6 +12,7 @@ import {
   Edit
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -113,6 +114,7 @@ export default function NewsDetail() {
                   <span>{news.read_time_minutes}분 읽기</span>
                 </div>
                 <span>출처: {news.source_name}</span>
+                <ShareButtons title={news.title} />
               </div>
             </header>
 
