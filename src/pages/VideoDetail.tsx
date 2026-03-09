@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
+import { useAuth } from "@/hooks/useAuth";
 import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { KaecCommentaryBox } from "@/components/video/KaecCommentaryBox";
 import { RelatedVideos } from "@/components/video/RelatedVideos";
@@ -16,6 +17,7 @@ const VideoDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: video, isLoading: videoLoading } = useVideo(id || "");
   const { data: relatedVideos = [] } = useRelatedVideos(id || "", video?.relatedVideoIds || []);
+  const { isAdmin } = useAuth();
   
   // Track page view and dwell time
   usePageTracking();
@@ -70,12 +72,14 @@ const VideoDetail = () => {
               <ArrowLeft className="mr-2 h-4 w-4" />
               <span>뒤로 가기</span>
             </Link>
-            <Link to={`/video/${id}/edit`}>
-              <Button variant="outline" size="sm">
-                <Pencil className="h-4 w-4 mr-2" />
-                편집
-              </Button>
-            </Link>
+            {isAdmin && (
+              <Link to={`/video/${id}/edit`}>
+                <Button variant="outline" size="sm">
+                  <Pencil className="h-4 w-4 mr-2" />
+                  편집
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
 

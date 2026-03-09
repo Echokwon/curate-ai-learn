@@ -592,6 +592,33 @@ export type Database = {
         }
         Relationships: []
       }
+      user_video_saves: {
+        Row: {
+          created_at: string
+          id: string
+          save_type: string
+          updated_at: string
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          save_type: string
+          updated_at?: string
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          save_type?: string
+          updated_at?: string
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: []
+      }
       videos: {
         Row: {
           ai_reason: string | null
