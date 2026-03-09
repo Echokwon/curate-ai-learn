@@ -56,16 +56,6 @@ export const ShareButtons = ({ title, url }: ShareButtonsProps) => {
             페이스북
           </a>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className="cursor-pointer">
-          <a
-            href={`https://story.kakao.com/share?url=${encodedUrl}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle className="mr-2 h-4 w-4" />
-            카카오스토리
-          </a>
-        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
