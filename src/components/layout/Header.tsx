@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import kaecLogo from "@/assets/kaec-logo.png";
 import { useTheme } from "@/hooks/useTheme";
+import { SearchDialog } from "./SearchDialog";
 
 const baseNavItems = [
   { label: "Home", href: "/" },
