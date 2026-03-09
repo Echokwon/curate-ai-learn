@@ -268,7 +268,7 @@ export const Header = () => {
                     </Link>
                   </Button>
                   <Button variant="outline" asChild>
-                    <Link to="/mypage#saved-videos" onClick={() => {
+                    <Link to="/saved-videos" onClick={() => {
                       setMobileMenuOpen(false);
                       window.scrollTo(0, 0);
                     }}>
