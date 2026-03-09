@@ -161,6 +161,12 @@ export const Header = () => {
                       마이페이지
                     </Link>
                   </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="cursor-pointer">
+                    <Link to="/mypage#saved-videos" onClick={() => window.scrollTo(0, 0)}>
+                      <Bookmark className="mr-2 h-4 w-4" />
+                      저장한 영상
+                    </Link>
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
                     로그아웃
