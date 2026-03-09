@@ -1,3 +1,4 @@
+import React from "react";
 import { Heart, Clock, Video } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -6,11 +7,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSavedVideos } from "@/hooks/useSavedVideos";
 
 export const SavedVideosSection = () => {
+  const sectionRef = React.useRef<HTMLDivElement>(null);
+  
+  React.useEffect(() => {
+    if (window.location.hash === '#saved-videos' && sectionRef.current) {
+      setTimeout(() => sectionRef.current?.scrollIntoView({ behavior: 'smooth' }), 300);
+    }
+  }, []);
   const { data: favorites = [], isLoading: favLoading } = useSavedVideos("favorite");
   const { data: watchLater = [], isLoading: wlLoading } = useSavedVideos("watch_later");
 
   return (
-    <Card>
+    <Card ref={sectionRef} id="saved-videos">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Video className="h-5 w-5" />

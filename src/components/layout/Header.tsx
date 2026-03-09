@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon, Bookmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -161,6 +161,12 @@ export const Header = () => {
                       마이페이지
                     </Link>
                   </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="cursor-pointer">
+                    <Link to="/mypage#saved-videos" onClick={() => window.scrollTo(0, 0)}>
+                      <Bookmark className="mr-2 h-4 w-4" />
+                      저장한 영상
+                    </Link>
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
                     로그아웃
@@ -259,6 +265,15 @@ export const Header = () => {
                     }}>
                       <User className="w-4 h-4 mr-2" />
                       마이페이지
+                    </Link>
+                  </Button>
+                  <Button variant="outline" asChild>
+                    <Link to="/mypage#saved-videos" onClick={() => {
+                      setMobileMenuOpen(false);
+                      window.scrollTo(0, 0);
+                    }}>
+                      <Bookmark className="w-4 h-4 mr-2" />
+                      저장한 영상
                     </Link>
                   </Button>
                   <Button variant="destructive" onClick={() => {
