@@ -19,6 +19,7 @@ import { User, Mail, Calendar, Settings, Loader2, Check } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { UserManagement } from '@/components/admin/UserManagement';
+import { SavedVideosSection } from '@/components/mypage/SavedVideosSection';
 
 const difficulties = ['입문', '기초', '실전', '심화'] as const;
 const categories = [
@@ -248,6 +249,8 @@ const MyPage = () => {
                 </Button>
               </CardContent>
             </Card>
+            {/* Saved Videos */}
+            <SavedVideosSection />
             {/* Admin: User Management */}
             {isAdmin && <UserManagement />}
           </div>

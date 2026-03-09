@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { dummyNews, type NewsItem, type NewsTopic, type NewsTab, type DifficultyLevel, type NewsSourceType } from "@/data/dummyNews";
+import { dummyNews, type NewsItem, type NewsTopic, type NewsDbTab, type NewsTab, type DifficultyLevel, type NewsSourceType } from "@/data/dummyNews";
 
 type DatabaseDifficulty = '입문' | '기초' | '실전' | '심화';
 
@@ -19,7 +19,7 @@ const reverseDifficultyMap: Record<DifficultyLevel, DatabaseDifficulty> = {
 };
 
 interface UseNewsOptions {
-  tab?: NewsTab;
+  tab?: NewsDbTab;
   topic?: NewsTopic;
   difficulty?: DifficultyLevel;
   search?: string;
