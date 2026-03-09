@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { type NewsTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
+import { type NewsDbTab, type NewsTopic, type DifficultyLevel } from "@/data/dummyNews";
 
 // Database enum uses Korean values directly: "입문" | "기초" | "실전" | "심화"
 type DatabaseDifficulty = DifficultyLevel;
