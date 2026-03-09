@@ -54,6 +54,7 @@ import { NewsManager } from "@/components/cms/NewsManager";
 import { RecordsManager } from "@/components/cms/RecordsManager";
 import { SponsorManager } from "@/components/cms/SponsorManager";
 import { BlogManager } from "@/components/cms/BlogManager";
+import { NewsletterManager } from "@/components/cms/NewsletterManager";
 import { useAllNews } from "@/hooks/useNewsAdmin";
 import { useAllBlogPosts } from "@/hooks/useBlog";
 
