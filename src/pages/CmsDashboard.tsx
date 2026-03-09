@@ -713,6 +713,10 @@ const CmsDashboard = () => {
               <BlogManager />
             </TabsContent>
 
+            <TabsContent value="newsletter">
+              <NewsletterManager />
+            </TabsContent>
+
             <TabsContent value="users">
               <UserManagement />
             </TabsContent>
