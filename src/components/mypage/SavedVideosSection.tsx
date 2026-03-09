@@ -18,7 +18,7 @@ export const SavedVideosSection = () => {
   const { data: watchLater = [], isLoading: wlLoading } = useSavedVideos("watch_later");
 
   return (
-    <Card>
+    <Card ref={sectionRef} id="saved-videos">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Video className="h-5 w-5" />
