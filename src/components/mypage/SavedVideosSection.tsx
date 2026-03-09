@@ -6,6 +6,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSavedVideos } from "@/hooks/useSavedVideos";
 
 export const SavedVideosSection = () => {
+  const sectionRef = React.useRef<HTMLDivElement>(null);
+  
+  React.useEffect(() => {
+    if (window.location.hash === '#saved-videos' && sectionRef.current) {
+      setTimeout(() => sectionRef.current?.scrollIntoView({ behavior: 'smooth' }), 300);
+    }
+  }, []);
   const { data: favorites = [], isLoading: favLoading } = useSavedVideos("favorite");
   const { data: watchLater = [], isLoading: wlLoading } = useSavedVideos("watch_later");
 
