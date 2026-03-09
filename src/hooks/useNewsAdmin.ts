@@ -41,7 +41,7 @@ export interface NewsDbItem {
   kaec_comment_importance: string;
   kaec_comment_impact: string;
   kaec_comment_action: string;
-  display_tab: NewsTab;
+  display_tab: NewsDbTab;
   source_type: NewsSourceType;
   created_at: string;
   updated_at: string;
