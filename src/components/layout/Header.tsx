@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon, Bookmark } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon, Bookmark, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
