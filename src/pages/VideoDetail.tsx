@@ -17,6 +17,7 @@ const VideoDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: video, isLoading: videoLoading } = useVideo(id || "");
   const { data: relatedVideos = [] } = useRelatedVideos(id || "", video?.relatedVideoIds || []);
+  const { isAdmin } = useAuth();
   
   // Track page view and dwell time
   usePageTracking();
