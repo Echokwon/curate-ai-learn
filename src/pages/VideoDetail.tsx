@@ -119,8 +119,8 @@ const VideoDetail = () => {
                     <span>•</span>
                     <span>{video.duration}</span>
                   </div>
-                  <VideoSaveButtons videoId={video.id} />
-                </div>
+                   <VideoSaveButtons videoId={video.id} />
+                   <ShareButtons title={video.title} />
 
                 <p className="text-muted-foreground text-lg">
                   {video.summary}

@@ -310,6 +310,7 @@ export const Header = () => {
           </div>
         )}
       </div>
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 };

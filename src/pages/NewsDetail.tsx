@@ -114,7 +114,7 @@ export default function NewsDetail() {
                   <span>{news.read_time_minutes}분 읽기</span>
                 </div>
                 <span>출처: {news.source_name}</span>
-              </div>
+                <ShareButtons title={news.title} />
             </header>
 
             {/* Thumbnail - hide for CEO columns */}

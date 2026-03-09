@@ -224,8 +224,8 @@ export default function BlogDetail() {
                   })}
                 </time>
               </div>
+              <ShareButtons title={post.title} />
             </div>
-          </header>
 
           {/* Summary */}
           <div className="bg-muted/50 rounded-lg p-4 mb-8 border-l-4 border-primary">
