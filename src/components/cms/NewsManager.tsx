@@ -43,7 +43,7 @@ import {
   type NewsFormData,
   type NewsDbItem,
 } from "@/hooks/useNewsAdmin";
-import { topicLabels, type NewsTab } from "@/data/dummyNews";
+import { topicLabels, type NewsDbTab } from "@/data/dummyNews";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
