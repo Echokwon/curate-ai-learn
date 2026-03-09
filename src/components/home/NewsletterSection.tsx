@@ -3,6 +3,7 @@ import { Mail, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 export const NewsletterSection = () => {
   const [email, setEmail] = useState("");
@@ -13,13 +14,24 @@ export const NewsletterSection = () => {
     if (!email) return;
 
     setIsSubmitting(true);
-    // TODO: Implement actual newsletter subscription with DB
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    toast.success("구독 신청이 완료되었습니다!", {
-      description: "매주 KAEC의 AI 추천 콘텐츠를 받아보세요.",
-    });
-    setEmail("");
-    setIsSubmitting(false);
+    try {
+      const { error } = await supabase
+        .from("newsletter_subscribers")
+        .upsert({ email }, { onConflict: "email" });
+
+      if (error) throw error;
+
+      toast.success("구독 신청이 완료되었습니다!", {
+        description: "매주 KAEC의 AI 추천 콘텐츠를 받아보세요.",
+      });
+      setEmail("");
+    } catch (error: any) {
+      toast.error("구독 신청에 실패했습니다.", {
+        description: "잠시 후 다시 시도해주세요.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

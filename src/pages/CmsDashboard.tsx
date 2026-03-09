@@ -43,7 +43,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users, Mail } from "lucide-react";
 import { UserManagement } from "@/components/admin/UserManagement";
 import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
 import { getDifficultyColor, Video } from "@/hooks/useVideos";
@@ -54,6 +54,7 @@ import { NewsManager } from "@/components/cms/NewsManager";
 import { RecordsManager } from "@/components/cms/RecordsManager";
 import { SponsorManager } from "@/components/cms/SponsorManager";
 import { BlogManager } from "@/components/cms/BlogManager";
+import { NewsletterManager } from "@/components/cms/NewsletterManager";
 import { useAllNews } from "@/hooks/useNewsAdmin";
 import { useAllBlogPosts } from "@/hooks/useBlog";
 
@@ -72,7 +73,7 @@ const difficultyOrder = ["입문", "기초", "실전", "심화"];
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users">("videos");
+  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users" | "newsletter">("videos");
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
@@ -314,31 +315,35 @@ const CmsDashboard = () => {
 
         <div className="container-kaec py-8">
           {/* Main Tabs */}
-          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records" | "sponsors" | "blog" | "users")} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6 max-w-4xl">
+          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as typeof mainTab)} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-7 max-w-5xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
-                영상 관리
+                영상
               </TabsTrigger>
               <TabsTrigger value="news" className="gap-2">
                 <Newspaper className="h-4 w-4" />
-                뉴스 관리
+                뉴스
               </TabsTrigger>
               <TabsTrigger value="blog" className="gap-2">
                 <BookOpen className="h-4 w-4" />
-                가이드 관리
+                가이드
               </TabsTrigger>
               <TabsTrigger value="records" className="gap-2">
                 <Award className="h-4 w-4" />
-                실적 관리
+                실적
               </TabsTrigger>
               <TabsTrigger value="sponsors" className="gap-2">
                 <Megaphone className="h-4 w-4" />
-                스폰서 관리
+                스폰서
+              </TabsTrigger>
+              <TabsTrigger value="newsletter" className="gap-2">
+                <Mail className="h-4 w-4" />
+                뉴스레터
               </TabsTrigger>
               <TabsTrigger value="users" className="gap-2">
                 <Users className="h-4 w-4" />
-                유저 관리
+                유저
               </TabsTrigger>
             </TabsList>
 
@@ -706,6 +711,10 @@ const CmsDashboard = () => {
 
             <TabsContent value="blog">
               <BlogManager />
+            </TabsContent>
+
+            <TabsContent value="newsletter">
+              <NewsletterManager />
             </TabsContent>
 
             <TabsContent value="users">
