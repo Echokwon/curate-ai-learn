@@ -81,7 +81,7 @@ export const Footer = () => {
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors" href="mailto:kaeckwon@gmail.com">
                 
                 <Mail className="h-4 w-4" />
-                contact@kaec.ai
+                kaeckwon@gmail.com
               </a>
               <a
                 href="#"
