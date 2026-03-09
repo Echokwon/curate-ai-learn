@@ -19,7 +19,7 @@ const reverseDifficultyMap: Record<DifficultyLevel, DatabaseDifficulty> = {
 };
 
 interface UseNewsOptions {
-  tab?: NewsTab;
+  tab?: NewsDbTab;
   topic?: NewsTopic;
   difficulty?: DifficultyLevel;
   search?: string;
