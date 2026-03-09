@@ -77,13 +77,17 @@ export const Footer = () => {
           <div>
             <h3 className="font-semibold text-foreground mb-4">문의</h3>
             <div className="space-y-3">
-              <a
-
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors" href="mailto:kaeckwon@gmail.com">
-                
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText("kaeckwon@gmail.com");
+                  toast.success("이메일이 복사되었습니다");
+                }}
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
                 <Mail className="h-4 w-4" />
                 kaeckwon@gmail.com
-              </a>
+              </button>
               <a
                 href="#"
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
