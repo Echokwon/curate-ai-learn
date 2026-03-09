@@ -267,6 +267,15 @@ export const Header = () => {
                       마이페이지
                     </Link>
                   </Button>
+                  <Button variant="outline" asChild>
+                    <Link to="/mypage#saved-videos" onClick={() => {
+                      setMobileMenuOpen(false);
+                      window.scrollTo(0, 0);
+                    }}>
+                      <Bookmark className="w-4 h-4 mr-2" />
+                      저장한 영상
+                    </Link>
+                  </Button>
                   <Button variant="destructive" onClick={() => {
                     handleSignOut();
                     setMobileMenuOpen(false);
