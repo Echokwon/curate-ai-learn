@@ -1,17 +1,25 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Newspaper, ChevronLeft, ChevronRight, PenLine, Plus } from "lucide-react";
+import { Newspaper, ChevronLeft, ChevronRight, PenLine, Plus, Archive } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { NewsCard } from "@/components/news/NewsCard";
 import { NewsFilters } from "@/components/news/NewsFilters";
 import { useKaecPickNews, useAiPickNews } from "@/hooks/useNews";
 import { usePageTracking } from "@/hooks/useAnalytics";
 import { useAuth } from "@/hooks/useAuth";
-import { type NewsTab, type NewsTopic } from "@/data/dummyNews";
+import { type NewsTab, type NewsTopic, topicLabels } from "@/data/dummyNews";
+import { format, parseISO } from "date-fns";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -22,20 +30,41 @@ export default function News() {
   const [contentTab, setContentTab] = useState<NewsTab>('today');
   const [search, setSearch] = useState('');
   const [topic, setTopic] = useState<NewsTopic | 'all'>('all');
-  
+  const [archiveMonth, setArchiveMonth] = useState<string>('all');
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data: kaecNews = [], isLoading: kaecLoading } = useKaecPickNews();
   const { data: aiNews = [], isLoading: aiLoading } = useAiPickNews();
 
-  // Merge both news sources
   const allNews = useMemo(() => [...kaecNews, ...aiNews], [kaecNews, aiNews]);
   const isLoading = kaecLoading || aiLoading;
+
+  // Get available months for archive
+  const availableMonths = useMemo(() => {
+    const months = new Set<string>();
+    allNews.forEach((news) => {
+      if (news.published_at) {
+        months.add(news.published_at.slice(0, 7)); // YYYY-MM
+      }
+    });
+    return Array.from(months).sort().reverse();
+  }, [allNews]);
 
   const filteredNews = useMemo(() => {
     if (!allNews) return [];
     
     return allNews.filter(news => {
+      // Archive tab: show all news regardless of display_tab, filter by month
+      if (contentTab === 'archive') {
+        const matchesTopic = topic === 'all' || news.topic === topic;
+        const matchesSearch = !search || 
+          news.title.toLowerCase().includes(search.toLowerCase()) ||
+          news.summary.toLowerCase().includes(search.toLowerCase());
+        const matchesMonth = archiveMonth === 'all' || 
+          (news.published_at && news.published_at.startsWith(archiveMonth));
+        return matchesTopic && matchesSearch && matchesMonth;
+      }
+
       const matchesTab = news.display_tab === contentTab;
       const matchesTopic = topic === 'all' || news.topic === topic;
       const matchesSearch = !search || 
@@ -44,7 +73,7 @@ export default function News() {
       
       return matchesTab && matchesTopic && matchesSearch;
     });
-  }, [allNews, contentTab, topic, search]);
+  }, [allNews, contentTab, topic, search, archiveMonth]);
 
   const totalPages = Math.ceil(filteredNews.length / ITEMS_PER_PAGE);
   
@@ -70,37 +99,29 @@ export default function News() {
 
   const renderPageNumbers = () => {
     const pages: (number | 'ellipsis')[] = [];
-    
     if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
     } else {
       pages.push(1);
-      
-      if (currentPage > 3) {
-        pages.push('ellipsis');
-      }
-      
+      if (currentPage > 3) pages.push('ellipsis');
       const start = Math.max(2, currentPage - 1);
       const end = Math.min(totalPages - 1, currentPage + 1);
-      
       for (let i = start; i <= end; i++) {
-        if (!pages.includes(i)) {
-          pages.push(i);
-        }
+        if (!pages.includes(i)) pages.push(i);
       }
-      
-      if (currentPage < totalPages - 2) {
-        pages.push('ellipsis');
-      }
-      
-      if (!pages.includes(totalPages)) {
-        pages.push(totalPages);
-      }
+      if (currentPage < totalPages - 2) pages.push('ellipsis');
+      if (!pages.includes(totalPages)) pages.push(totalPages);
     }
-    
     return pages;
+  };
+
+  const formatMonth = (ym: string) => {
+    try {
+      const d = parseISO(`${ym}-01`);
+      return format(d, "yyyy년 M월");
+    } catch {
+      return ym;
+    }
   };
 
   return (
@@ -132,15 +153,19 @@ export default function News() {
 
             {/* Content Category Tabs */}
             <Tabs value={contentTab} onValueChange={(v) => handleContentTabChange(v as NewsTab)} className="space-y-6">
-              <TabsList className="grid w-full grid-cols-4 max-w-lg">
+              <TabsList className="grid w-full grid-cols-5 max-w-2xl">
                 <TabsTrigger value="today">오늘의 핵심</TabsTrigger>
                 <TabsTrigger value="weekly">주간 정리</TabsTrigger>
                 <TabsTrigger value="tools">툴/업데이트</TabsTrigger>
                 <TabsTrigger value="ceo_column">CEO 칼럼</TabsTrigger>
+                <TabsTrigger value="archive" className="flex items-center gap-1">
+                  <Archive className="h-3.5 w-3.5" />
+                  아카이브
+                </TabsTrigger>
               </TabsList>
 
               {/* 관리자 액션 버튼 */}
-              {isAdmin && (
+              {isAdmin && contentTab !== 'archive' && (
                 <div className="flex justify-end">
                   {contentTab === "ceo_column" ? (
                     <Button asChild>
@@ -160,13 +185,47 @@ export default function News() {
                 </div>
               )}
 
-              {/* Filters */}
-              <NewsFilters
-                search={search}
-                onSearchChange={handleFilterChange(setSearch)}
-                topic={topic}
-                onTopicChange={handleFilterChange(setTopic)}
-              />
+              {/* Archive month selector */}
+              {contentTab === 'archive' && (
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Select value={archiveMonth} onValueChange={handleFilterChange(setArchiveMonth)}>
+                    <SelectTrigger className="w-full sm:w-48">
+                      <SelectValue placeholder="월 선택" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">전체 기간</SelectItem>
+                      {availableMonths.map((m) => (
+                        <SelectItem key={m} value={m}>
+                          {formatMonth(m)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Select value={topic} onValueChange={(v) => handleFilterChange(setTopic)(v as NewsTopic | 'all')}>
+                    <SelectTrigger className="w-full sm:w-36">
+                      <SelectValue placeholder="주제" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">전체 주제</SelectItem>
+                      {Object.entries(topicLabels).map(([key, label]) => (
+                        <SelectItem key={key} value={key}>
+                          {label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              {/* Filters (non-archive) */}
+              {contentTab !== 'archive' && (
+                <NewsFilters
+                  search={search}
+                  onSearchChange={handleFilterChange(setSearch)}
+                  topic={topic}
+                  onTopicChange={handleFilterChange(setTopic)}
+                />
+              )}
 
               {/* Results Count */}
               {!isLoading && filteredNews.length > 0 && (
