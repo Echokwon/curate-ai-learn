@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, MessageCircle } from "lucide-react";
+import { toast } from "sonner";
 import kaecLogo from "@/assets/kaec-logo.png";
 
 export const Footer = () => {
