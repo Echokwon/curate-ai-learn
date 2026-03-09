@@ -129,7 +129,16 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                    <p className="text-muted-foreground">contact@kaec.kr</p>
+                    <button
+                      type="button"
+                      className="text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+                      onClick={() => {
+                        navigator.clipboard.writeText("kaeckwon@gmail.com");
+                        toast.success("이메일이 복사되었습니다");
+                      }}
+                    >
+                      kaeckwon@gmail.com
+                    </button>
                   </div>
                 </div>
 
