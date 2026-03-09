@@ -249,8 +249,6 @@ const MyPage = () => {
                 </Button>
               </CardContent>
             </Card>
-            {/* Saved Videos */}
-            <SavedVideosSection />
             {/* Admin: User Management */}
             {isAdmin && <UserManagement />}
           </div>
