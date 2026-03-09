@@ -122,6 +122,15 @@ export const Header = () => {
             <Button
               size="icon"
               variant="ghost"
+              onClick={() => setSearchOpen(true)}
+              className="h-9 w-9"
+              aria-label="검색"
+            >
+              <Search className="h-4 w-4" />
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
               onClick={toggleTheme}
               className="h-9 w-9"
               aria-label="테마 전환"
