@@ -315,7 +315,7 @@ const CmsDashboard = () => {
 
         <div className="container-kaec py-8">
           {/* Main Tabs */}
-          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as "videos" | "news" | "records" | "sponsors" | "blog" | "users")} className="space-y-6">
+          <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as typeof mainTab)} className="space-y-6">
             <TabsList className="grid w-full grid-cols-6 max-w-4xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
