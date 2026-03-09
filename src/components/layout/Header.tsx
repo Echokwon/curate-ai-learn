@@ -36,6 +36,7 @@ const adminSubItems = [
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
