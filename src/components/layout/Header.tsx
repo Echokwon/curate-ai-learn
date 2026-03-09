@@ -162,7 +162,7 @@ export const Header = () => {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="cursor-pointer">
-                    <Link to="/mypage#saved-videos" onClick={() => window.scrollTo(0, 0)}>
+                    <Link to="/saved-videos" onClick={() => window.scrollTo(0, 0)}>
                       <Bookmark className="mr-2 h-4 w-4" />
                       저장한 영상
                     </Link>
@@ -268,7 +268,7 @@ export const Header = () => {
                     </Link>
                   </Button>
                   <Button variant="outline" asChild>
-                    <Link to="/mypage#saved-videos" onClick={() => {
+                    <Link to="/saved-videos" onClick={() => {
                       setMobileMenuOpen(false);
                       window.scrollTo(0, 0);
                     }}>

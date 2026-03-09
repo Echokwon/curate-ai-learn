@@ -31,6 +31,7 @@ import CeoColumnWrite from "./pages/CeoColumnWrite";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Auth from "./pages/Auth";
 import MyPage from "./pages/MyPage";
+import SavedVideos from "./pages/SavedVideos";
 import NotFound from "./pages/NotFound";
 import PromptLibrary from "./pages/PromptLibrary";
 import AiToolsGuide from "./pages/AiToolsGuide";
@@ -79,6 +80,7 @@ const App = () => (
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/mypage" element={<MyPage />} />
+            <Route path="/saved-videos" element={<SavedVideos />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
