@@ -10,11 +10,11 @@ export const Footer = () => {
           {/* Brand */}
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <img 
-                src={kaecLogo} 
-                alt="KAEC 한국AI에듀센터" 
-                className="h-12 w-auto object-contain"
-              />
+              <img
+                src={kaecLogo}
+                alt="KAEC 한국AI에듀센터"
+                className="h-12 w-auto object-contain" />
+              
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               AI 공부, 여기서부터 시작하세요.
@@ -77,16 +77,16 @@ export const Footer = () => {
             <h3 className="font-semibold text-foreground mb-4">문의</h3>
             <div className="space-y-3">
               <a
-                href="mailto:contact@kaec.ai"
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
+
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors" href="mailto:kaeckwon@gmail.com">
+                
                 <Mail className="h-4 w-4" />
                 contact@kaec.ai
               </a>
               <a
                 href="#"
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                
                 <MessageCircle className="h-4 w-4" />
                 카카오톡 문의
               </a>
@@ -121,6 +121,6 @@ export const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 };
