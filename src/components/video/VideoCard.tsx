@@ -3,6 +3,7 @@ import { Clock, Play } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Video, getDifficultyColor } from "@/hooks/useVideos";
+import { VideoSaveButtons } from "@/components/video/VideoSaveButtons";
 import { cn } from "@/lib/utils";
 
 interface VideoCardProps {
@@ -32,6 +33,10 @@ export const VideoCard = ({ video, className }: VideoCardProps) => {
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background/90 text-foreground opacity-0 transition-opacity group-hover:opacity-100">
               <Play className="h-5 w-5 ml-0.5" fill="currentColor" />
             </div>
+          </div>
+          {/* Save buttons on hover */}
+          <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <VideoSaveButtons videoId={video.id} variant="icon" />
           </div>
           {/* Duration */}
           <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded bg-foreground/80 px-1.5 py-0.5 text-xs text-background">

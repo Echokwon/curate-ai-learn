@@ -112,10 +112,13 @@ const VideoDetail = () => {
                   {video.title}
                 </h1>
                 
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  <span className="font-medium">{video.channelName}</span>
-                  <span>•</span>
-                  <span>{video.duration}</span>
+                <div className="flex items-center justify-between flex-wrap gap-3">
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <span className="font-medium">{video.channelName}</span>
+                    <span>•</span>
+                    <span>{video.duration}</span>
+                  </div>
+                  <VideoSaveButtons videoId={video.id} />
                 </div>
 
                 <p className="text-muted-foreground text-lg">
