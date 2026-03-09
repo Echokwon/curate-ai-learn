@@ -299,7 +299,6 @@
     outline: 2px solid hsl(var(--primary));
     outline-offset: 2px;
   }
-}
 
 @keyframes marquee {
   0% { transform: translateX(0); }
