@@ -115,6 +115,7 @@ export default function NewsDetail() {
                 </div>
                 <span>출처: {news.source_name}</span>
                 <ShareButtons title={news.title} />
+              </div>
             </header>
 
             {/* Thumbnail - hide for CEO columns */}
