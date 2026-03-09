@@ -47,14 +47,14 @@ import { topicLabels, type NewsDbTab } from "@/data/dummyNews";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
-const tabs: { value: NewsTab; label: string }[] = [
+const tabs: { value: NewsDbTab; label: string }[] = [
   { value: "today", label: "오늘의 핵심" },
   { value: "weekly", label: "주간 정리" },
   { value: "tools", label: "툴/업데이트" },
   { value: "ceo_column", label: "CEO 칼럼" },
 ];
 
-const tabColors: Record<NewsTab, string> = {
+const tabColors: Record<NewsDbTab, string> = {
   today: "bg-primary/10 text-primary",
   weekly: "bg-amber-500/10 text-amber-600",
   tools: "bg-emerald-500/10 text-emerald-600",

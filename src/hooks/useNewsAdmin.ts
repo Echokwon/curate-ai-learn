@@ -22,7 +22,7 @@ export interface NewsFormData {
   kaec_comment_importance: string;
   kaec_comment_impact: string;
   kaec_comment_action: string;
-  display_tab: NewsTab;
+  display_tab: NewsDbTab;
   source_type: NewsSourceType;
 }
 
