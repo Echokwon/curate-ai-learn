@@ -10,12 +10,14 @@ interface VideoItem {
 
 const channelVideos: Record<string, VideoItem[]> = {
   "ai-briefing": [
-    { id: "jV-7c1gKxXk", title: "AI 시대, 어떻게 살아남을 것인가", channel: "EO (이오)" },
-    { id: "aircAruvnKk", title: "AI 스타트업 창업자 인터뷰", channel: "EO (이오)" },
-    { id: "2IK3DFHRFfw", title: "AI가 바꾸는 비즈니스의 미래", channel: "EO (이오)" },
-    { id: "hdhZg5LCOBI", title: "AI·테크 뉴스 브리핑", channel: "삼프로TV" },
-    { id: "L_Guz73e6fw", title: "생성형 AI 산업 분석", channel: "삼프로TV" },
-    { id: "X7MiLhnOXzQ", title: "AI 투자 트렌드와 전망", channel: "삼프로TV" },
+    { id: "ysA5Wd_o4_Q", title: "클로드코드로 고퀄리티 상세페이지 자동으로 만드는 방법", channel: "조코딩 JoCoding" },
+    { id: "3rJDecdueuk", title: "AI 뉴스 브리핑 – 최신 인공지능 트렌드 총정리", channel: "조코딩 JoCoding" },
+    { id: "cu8UdUrS1TI", title: "AI 시대 생존 전략과 활용법", channel: "조코딩 JoCoding" },
+    { id: "nJPsvCHM0dQ", title: "커서로 생산성 2배 뽑는 꿀팁", channel: "노마드 코더" },
+    { id: "bTMs71I2vO8", title: "AI 바이브코딩 3대장 비교: 클로드 vs 커서 vs Gemini", channel: "노마드 코더" },
+    { id: "Rcg0L88rHq0", title: "생성형 AI가 창작을 하는 원리 – AI의 현재와 미래", channel: "안될과학" },
+    { id: "PhnSuHsqF54", title: "생성형 AI 혁명과 비밀! 왜 하필 지금인가", channel: "안될과학" },
+    { id: "f_yxK_Eopo0", title: "AI 트렌드 코리아 2026 – 회고부터 예고까지", channel: "윤자동" },
   ],
   focus: [
     { id: "jfKfPfyJRdk", title: "lofi hip hop radio – beats to relax/study to", channel: "Lofi Girl" },
