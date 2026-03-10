@@ -27,7 +27,7 @@ const toolPairs: ToolPair[] = [
   {
     category: "AI 음성 생성",
     emoji: "🎙️",
-    free: { name: "미니맥스", url: "https://www.minimaxi.com" },
+    free: { name: "미니맥스", url: "https://www.minimax.io/" },
     paid: { name: "ElevenLabs", url: "https://elevenlabs.io" },
   },
   {
