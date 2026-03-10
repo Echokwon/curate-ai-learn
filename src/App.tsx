@@ -45,6 +45,7 @@ const queryClient = new QueryClient();
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
+      <RadioPlayerProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
