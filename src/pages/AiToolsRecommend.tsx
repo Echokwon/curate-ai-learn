@@ -15,7 +15,7 @@ const toolPairs: ToolPair[] = [
   {
     category: "이미지 생성",
     emoji: "🎨",
-    free: { name: "나노바나나", url: "https://nanobanana.com" },
+    free: { name: "나노바나나", url: "https://gemini.google/kr/overview/image-generation/?hl=ko-KR" },
     paid: { name: "미드저니", url: "https://www.midjourney.com" },
   },
   {
