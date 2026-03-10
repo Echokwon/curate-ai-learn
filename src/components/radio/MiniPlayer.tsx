@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Play, Pause, X, Volume2, VolumeX } from "lucide-react";
-import { useRadioPlayer } from "@/contexts/RadioPlayerContext";
+import { useRadioPlayerSafe } from "@/contexts/RadioPlayerContext";
 import { Slider } from "@/components/ui/slider";
 
 export const MiniPlayer = () => {

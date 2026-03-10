@@ -31,6 +31,10 @@ export const useRadioPlayer = () => {
   return ctx;
 };
 
+export const useRadioPlayerSafe = () => {
+  return useContext(RadioPlayerContext);
+};
+
 export const RadioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const [current, setCurrent] = useState<PlayingItem | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
