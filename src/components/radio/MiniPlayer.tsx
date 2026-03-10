@@ -1,13 +1,26 @@
-import { Play, Pause, X } from "lucide-react";
+import { useState } from "react";
+import { Play, Pause, X, Volume2, VolumeX } from "lucide-react";
 import { useRadioPlayer } from "@/contexts/RadioPlayerContext";
+import { Slider } from "@/components/ui/slider";
 
 export const MiniPlayer = () => {
-  const { current, isPlaying, pause, resume, stop } = useRadioPlayer();
+  const { current, isPlaying, volume, pause, resume, stop, setVolume } = useRadioPlayer();
+  const [showVolume, setShowVolume] = useState(false);
+  const [prevVolume, setPrevVolume] = useState(0.7);
 
   if (!current) return null;
 
+  const toggleMute = () => {
+    if (volume > 0) {
+      setPrevVolume(volume);
+      setVolume(0);
+    } else {
+      setVolume(prevVolume);
+    }
+  };
+
   return (
-    <div className="fixed bottom-16 md:bottom-0 left-0 right-0 z-50 bg-[#1a1b26] border-t border-white/10 backdrop-blur-xl">
+    <div className="fixed bottom-16 md:bottom-0 left-0 right-0 z-50 bg-[#1a1b26]/95 border-t border-white/10 backdrop-blur-xl">
       <div className="container-kaec flex items-center gap-3 py-2 px-4">
         {/* Thumbnail */}
         {current.thumbnail ? (
@@ -22,6 +35,35 @@ export const MiniPlayer = () => {
           <p className="text-xs text-gray-400">
             {current.type === "youtube" ? "YouTube" : "팟캐스트"}
           </p>
+        </div>
+
+        {/* Volume control */}
+        <div className="hidden sm:flex items-center gap-2 relative">
+          <button
+            onClick={toggleMute}
+            onMouseEnter={() => setShowVolume(true)}
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+          >
+            {volume === 0 ? (
+              <VolumeX className="h-4 w-4 text-gray-300" />
+            ) : (
+              <Volume2 className="h-4 w-4 text-gray-300" />
+            )}
+          </button>
+          {showVolume && (
+            <div
+              className="flex items-center gap-2"
+              onMouseLeave={() => setShowVolume(false)}
+            >
+              <Slider
+                value={[volume * 100]}
+                onValueChange={([v]) => setVolume(v / 100)}
+                max={100}
+                step={1}
+                className="w-20"
+              />
+            </div>
+          )}
         </div>
 
         {/* Controls */}
@@ -48,7 +90,7 @@ export const MiniPlayer = () => {
         {current.type === "youtube" && isPlaying && (
           <iframe
             src={`https://www.youtube.com/embed/${current.youtubeId}?autoplay=1&enablejsapi=1`}
-            allow="autoplay"
+            allow="autoplay; encrypted-media"
             className="absolute w-0 h-0 opacity-0 pointer-events-none"
             title="YouTube player"
           />

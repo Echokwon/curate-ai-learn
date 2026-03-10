@@ -14,10 +14,12 @@ export interface PlayingItem {
 interface RadioPlayerState {
   current: PlayingItem | null;
   isPlaying: boolean;
+  volume: number;
   play: (item: PlayingItem) => void;
   pause: () => void;
   resume: () => void;
   stop: () => void;
+  setVolume: (v: number) => void;
   audioRef: React.RefObject<HTMLAudioElement | null>;
 }
 
@@ -32,16 +34,25 @@ export const useRadioPlayer = () => {
 export const RadioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const [current, setCurrent] = useState<PlayingItem | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolumeState] = useState(0.7);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const setVolume = useCallback((v: number) => {
+    setVolumeState(v);
+    if (audioRef.current) {
+      audioRef.current.volume = v;
+    }
+  }, []);
 
   const play = useCallback((item: PlayingItem) => {
     if (item.type === "podcast" && audioRef.current) {
       audioRef.current.src = item.audioUrl || "";
+      audioRef.current.volume = volume;
       audioRef.current.play();
     }
     setCurrent(item);
     setIsPlaying(true);
-  }, []);
+  }, [volume]);
 
   const pause = useCallback(() => {
     if (current?.type === "podcast" && audioRef.current) {
@@ -67,7 +78,7 @@ export const RadioPlayerProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <RadioPlayerContext.Provider value={{ current, isPlaying, play, pause, resume, stop, audioRef }}>
+    <RadioPlayerContext.Provider value={{ current, isPlaying, volume, play, pause, resume, stop, setVolume, audioRef }}>
       {children}
       <audio ref={audioRef} className="hidden" />
     </RadioPlayerContext.Provider>
