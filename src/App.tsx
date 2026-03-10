@@ -83,6 +83,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/mypage" element={<MyPage />} />
             <Route path="/saved-videos" element={<SavedVideos />} />
+            <Route path="/radio" element={<Radio />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
