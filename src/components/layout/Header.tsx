@@ -24,6 +24,7 @@ const baseNavItems = [
   { label: "AI 가이드", href: "/blog" },
   { label: "AI 관련 사이트", href: "/ai-tools-guide" },
   { label: "AI 체험관", href: "/ai-playground" },
+  { label: "KAEC 라디오", href: "/radio" },
   { label: "교육·컨설팅", href: "/consulting" },
   { label: "창업·창직", href: "/startup-career" },
   { label: "About", href: "/about" },

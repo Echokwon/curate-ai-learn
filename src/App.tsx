@@ -37,12 +37,15 @@ import PromptLibrary from "./pages/PromptLibrary";
 import AiToolsGuide from "./pages/AiToolsGuide";
 import { RequireAdmin } from "./components/auth/RequireAdmin";
 import { Suspense } from "react";
+import { RadioPlayerProvider } from "./contexts/RadioPlayerContext";
+import Radio from "./pages/Radio";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
+      <RadioPlayerProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -81,11 +84,13 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/mypage" element={<MyPage />} />
             <Route path="/saved-videos" element={<SavedVideos />} />
+            <Route path="/radio" element={<Radio />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>
+      </RadioPlayerProvider>
     </QueryClientProvider>
   </HelmetProvider>
 );
