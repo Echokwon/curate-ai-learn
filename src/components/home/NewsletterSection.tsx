@@ -35,7 +35,7 @@ export const NewsletterSection = () => {
   };
 
   return (
-    <section className="py-12 md:py-16 bg-background">
+    <section id="newsletter" className="py-12 md:py-16 bg-background">
       <div className="container-kaec">
         <div className="max-w-2xl mx-auto text-center">
           {/* Icon */}
