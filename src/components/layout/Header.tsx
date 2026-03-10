@@ -86,14 +86,14 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
+          <nav className="hidden md:flex items-center gap-0.5">
+            {topNavItems.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
                 onClick={() => window.scrollTo(0, 0)}
                 className={cn(
-                  "px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  "px-2.5 py-2 text-sm font-medium rounded-md transition-colors",
                   location.pathname === item.href
                     ? "text-primary bg-primary/5"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -102,6 +102,69 @@ export const Header = () => {
                 {item.label}
               </Link>
             ))}
+            {/* AI 허브 드롭다운 */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className={cn(
+                    "px-2.5 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1",
+                    aiHubItems.some(i => location.pathname === i.href)
+                      ? "text-primary bg-primary/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  )}
+                >
+                  AI 허브
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-44">
+                {aiHubItems.map((item) => (
+                  <DropdownMenuItem key={item.href} asChild className="cursor-pointer">
+                    <Link to={item.href} onClick={() => window.scrollTo(0, 0)}>
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {/* KAEC 라디오 */}
+            <Link
+              to="/radio"
+              onClick={() => window.scrollTo(0, 0)}
+              className={cn(
+                "px-2.5 py-2 text-sm font-medium rounded-md transition-colors",
+                location.pathname === "/radio"
+                  ? "text-primary bg-primary/5"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+              )}
+            >
+              KAEC 라디오
+            </Link>
+            {/* About 드롭다운 */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className={cn(
+                    "px-2.5 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1",
+                    aboutItems.some(i => location.pathname === i.href)
+                      ? "text-primary bg-primary/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  )}
+                >
+                  About
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-44">
+                {aboutItems.map((item) => (
+                  <DropdownMenuItem key={item.href} asChild className="cursor-pointer">
+                    <Link to={item.href} onClick={() => window.scrollTo(0, 0)}>
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
             {isAdmin && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
