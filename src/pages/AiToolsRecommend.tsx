@@ -15,7 +15,7 @@ const toolPairs: ToolPair[] = [
   {
     category: "이미지 생성",
     emoji: "🎨",
-    free: { name: "나노바나나", url: "https://nanobanana.com" },
+    free: { name: "나노바나나", url: "https://gemini.google/kr/overview/image-generation/?hl=ko-KR" },
     paid: { name: "미드저니", url: "https://www.midjourney.com" },
   },
   {
@@ -27,7 +27,7 @@ const toolPairs: ToolPair[] = [
   {
     category: "AI 음성 생성",
     emoji: "🎙️",
-    free: { name: "미니맥스", url: "https://www.minimaxi.com" },
+    free: { name: "미니맥스", url: "https://www.minimax.io/" },
     paid: { name: "ElevenLabs", url: "https://elevenlabs.io" },
   },
   {
@@ -58,7 +58,7 @@ const toolPairs: ToolPair[] = [
     category: "음악 생성",
     emoji: "🎵",
     free: { name: "Udio", url: "https://udio.com" },
-    paid: { name: "Suno AI", url: "https://suno.ai" },
+    paid: { name: "Suno AI", url: "https://suno.com/home" },
   },
   {
     category: "AI 코딩",
