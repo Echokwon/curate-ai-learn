@@ -15,10 +15,10 @@ interface Episode {
 
 const rssFeeds: Record<string, { url: string; name: string }[]> = {
   "edu-talk": [
-    { url: "https://anchor.fm/s/e2cee8d8/podcast/rss", name: "교육 팟캐스트" },
+    { url: "https://feeds.transistor.fm/studyhack", name: "StudyHack 공부법" },
   ],
   "ai-life": [
-    { url: "https://anchor.fm/s/e2cee8d8/podcast/rss", name: "AI 라이프 팟캐스트" },
+    { url: "https://podcasts.files.bbci.co.uk/p02nrss1.rss", name: "BBC Tech Tent" },
   ],
 };
 
@@ -91,7 +91,7 @@ export const PodcastChannel = ({ channelId }: Props) => {
             className={`flex gap-4 p-4 rounded-xl border transition-all ${
               isActive
                 ? "border-violet-500 bg-violet-500/10"
-                : "border-white/10 bg-white/5 hover:bg-white/8"
+                : "border-white/10 bg-white/5 hover:bg-white/[0.08]"
             }`}
           >
             {ep.thumbnail ? (

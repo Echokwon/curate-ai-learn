@@ -5,32 +5,33 @@ import type { ChannelId } from "./RadioChannelTabs";
 interface VideoItem {
   id: string;
   title: string;
+  channel?: string;
 }
 
 const channelVideos: Record<string, VideoItem[]> = {
   "ai-briefing": [
-    { id: "jV-7c1gKxXk", title: "AI 뉴스 브리핑 - 최신 인공지능 트렌드" },
-    { id: "aircAruvnKk", title: "GPT-5 출시와 AI 업계 변화" },
-    { id: "2IK3DFHRFfw", title: "2025년 AI 기술 전망" },
-    { id: "hdhZg5LCOBI", title: "AI가 바꾸는 일자리의 미래" },
-    { id: "L_Guz73e6fw", title: "생성형 AI 비즈니스 활용법" },
-    { id: "X7MiLhnOXzQ", title: "AI 스타트업 투자 트렌드" },
+    { id: "jV-7c1gKxXk", title: "AI 시대, 어떻게 살아남을 것인가", channel: "EO (이오)" },
+    { id: "aircAruvnKk", title: "AI 스타트업 창업자 인터뷰", channel: "EO (이오)" },
+    { id: "2IK3DFHRFfw", title: "AI가 바꾸는 비즈니스의 미래", channel: "EO (이오)" },
+    { id: "hdhZg5LCOBI", title: "AI·테크 뉴스 브리핑", channel: "삼프로TV" },
+    { id: "L_Guz73e6fw", title: "생성형 AI 산업 분석", channel: "삼프로TV" },
+    { id: "X7MiLhnOXzQ", title: "AI 투자 트렌드와 전망", channel: "삼프로TV" },
   ],
   focus: [
-    { id: "jfKfPfyJRdk", title: "lofi hip hop radio - beats to relax/study to" },
-    { id: "4xDzrJKXOOY", title: "Synthwave Radio - Beats to Chill/Game to" },
-    { id: "rUxyKA_-grg", title: "Jazz Café Music for Focus" },
-    { id: "7NOSDKb0HlU", title: "Deep Focus Music for Studying" },
-    { id: "lTRiuFIWV54", title: "Classical Music for Brain Power" },
-    { id: "n61ULFL0NjI", title: "Ambient Study Music" },
+    { id: "jfKfPfyJRdk", title: "lofi hip hop radio – beats to relax/study to", channel: "Lofi Girl" },
+    { id: "7NOSDKb0HlU", title: "Chillhop Radio – jazzy & lofi hip hop beats", channel: "Chillhop Music" },
+    { id: "4xDzrJKXOOY", title: "Synthwave Radio – Beats to Chill/Game to", channel: "Lofi Girl" },
+    { id: "rUxyKA_-grg", title: "Jazz Café Music for Deep Focus", channel: "Cafe Music BGM" },
+    { id: "lTRiuFIWV54", title: "Classical Music for Brain Power", channel: "HALIDONMUSIC" },
+    { id: "n61ULFL0NjI", title: "Ambient Study Music – Deep Concentration", channel: "Greenred Productions" },
   ],
   healing: [
-    { id: "lFcSrYw-ARY", title: "Relaxing Sleep Music & Rain Sounds" },
-    { id: "hlWiI4xGXuY", title: "Beautiful Piano Music for Relaxation" },
-    { id: "1ZYbU82GVz4", title: "Ocean Waves & Calm Music" },
-    { id: "FeGEamD1Gdc", title: "Forest Sounds & Bird Song" },
-    { id: "eKFTSSKCzWA", title: "Soft Jazz for Evening Relaxation" },
-    { id: "77ZozI0rw7w", title: "Meditation Music for Inner Peace" },
+    { id: "1ZYbU82GVz4", title: "빗소리 8시간 – 수면과 휴식을 위한 자연소리", channel: "Relaxing White Noise" },
+    { id: "lFcSrYw-ARY", title: "Relaxing Sleep Music & Rain Sounds", channel: "Soothing Relaxation" },
+    { id: "hlWiI4xGXuY", title: "Beautiful Piano Music for Relaxation", channel: "Soothing Relaxation" },
+    { id: "FeGEamD1Gdc", title: "Forest Sounds & Bird Song – Nature Ambience", channel: "Nature Soundscapes" },
+    { id: "eKFTSSKCzWA", title: "Soft Jazz for Evening Relaxation", channel: "Cafe Music BGM" },
+    { id: "77ZozI0rw7w", title: "Meditation Music for Inner Peace", channel: "Yellow Brick Cinema" },
   ],
 };
 
@@ -86,6 +87,9 @@ export const YoutubeChannel = ({ channelId }: Props) => {
             </div>
             <div className="p-3 bg-white/5">
               <p className="text-sm font-medium text-gray-100 line-clamp-2">{video.title}</p>
+              {video.channel && (
+                <p className="text-xs text-gray-400 mt-1">{video.channel}</p>
+              )}
             </div>
           </button>
         );
