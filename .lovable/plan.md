@@ -1,36 +1,29 @@
 
 
-# CMS 대시보드에 "유저 관리" 탭 추가
+## 네비게이션 메뉴 글씨 넘침 해결
 
-## 개요
-기존 CMS 대시보드의 탭(영상/뉴스/가이드/실적/스폰서)에 "유저 관리" 탭을 추가하여 가입된 모든 유저 목록과 역할 관리 기능을 통합합니다. 이미 `UserManagement` 컴포넌트가 존재하므로 이를 활용합니다.
+### 문제
+데스크톱 헤더에 네비게이션 항목이 11개(`baseNavItems`)로 많아서 화면 폭이 좁은 데스크톱에서 글씨가 넘침.
 
-## 수정 파일
+### 해결 방안: 그룹화 드롭다운
 
-### `src/pages/CmsDashboard.tsx`
-1. **mainTab 타입에 `"users"` 추가**: `"videos" | "news" | "records" | "sponsors" | "blog" | "users"`
-2. **TabsList를 6열로 변경**: `grid-cols-5` → `grid-cols-6`
-3. **새 TabsTrigger 추가**: `<Users />` 아이콘 + "유저 관리"
-4. **새 TabsContent 추가**: `<UserManagement />` 컴포넌트 렌더링
-5. **import 추가**: `Users` (lucide-react), `UserManagement` 컴포넌트
-6. **통계 카드에 유저 수 카드 추가**: profiles 테이블에서 총 유저 수를 조회하여 표시
+일부 관련 메뉴를 드롭다운으로 묶어 항목 수를 줄임.
 
-### `src/components/admin/UserManagement.tsx`
-- 현재 컴포넌트는 이미 유저 목록 + 관리자 토글 기능을 갖추고 있어 그대로 활용
-- 가입일(`created_at`) 표시를 추가하여 더 유용한 정보 제공
-- 검색 기능 추가 (이름으로 유저 필터링)
-- profiles 쿼리에 `created_at` 필드 추가
+**변경 전 (11개 항목)**:
+Home | 학습 로드맵 | 카테고리 | AI News | AI 가이드 | AI 관련 사이트 | AI 체험관 | KAEC 라디오 | 교육·컨설팅 | 창업·창직 | About
 
-## 구현 상세
+**변경 후 (7개 항목 + 드롭다운)**:
+Home | 학습 로드맵 | 카테고리 | AI News | AI 허브 ▾ | KAEC 라디오 | About
 
-### CmsDashboard 변경사항
-- `Users` 아이콘을 lucide-react에서 import
-- `UserManagement`를 `@/components/admin/UserManagement`에서 import
-- TabsList 6열 그리드, 마지막에 "유저 관리" 탭
-- TabsContent에서 `<UserManagement />` 렌더
+- **AI 허브 ▾** 드롭다운: AI 가이드, AI 관련 사이트, AI 체험관, 프롬프트 라이브러리
+- **About** 드롭다운 또는 단일 항목에 교육·컨설팅, 창업·창직을 포함
 
-### UserManagement 개선사항
-- 검색 Input 추가 (display_name 기준 필터)
-- 각 유저 카드에 가입일 표시 (`created_at` from profiles)
-- 전체 유저 수 / 관리자 수 상단 요약 표시
+### 기술 상세
+
+**수정 파일**: `src/components/layout/Header.tsx`
+
+1. `baseNavItems`를 일반 항목과 그룹 항목으로 분리
+2. 그룹 항목은 기존 관리자 드롭다운과 동일한 `DropdownMenu` 패턴 사용
+3. 모바일 메뉴는 그대로 전체 펼침 유지 (공간 여유 있음)
+4. 네비게이션 링크 패딩을 `px-3` → `px-2.5`로 약간 줄임
 
