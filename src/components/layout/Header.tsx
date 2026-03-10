@@ -55,7 +55,7 @@ export const Header = () => {
   const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
-  const navItems = baseNavItems;
+  // allNavItems used for mobile menu
 
   const handleSignOut = async () => {
     await signOut();
