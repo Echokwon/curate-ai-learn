@@ -35,6 +35,7 @@ import SavedVideos from "./pages/SavedVideos";
 import NotFound from "./pages/NotFound";
 import PromptLibrary from "./pages/PromptLibrary";
 import AiToolsGuide from "./pages/AiToolsGuide";
+import AiToolsRecommend from "./pages/AiToolsRecommend";
 import { RequireAdmin } from "./components/auth/RequireAdmin";
 import { Suspense } from "react";
 import { RadioPlayerProvider } from "./contexts/RadioPlayerContext";
@@ -80,6 +81,7 @@ const App = () => (
             <Route path="/inquiry/:id" element={<InquiryDetail />} />
             <Route path="/prompt-library" element={<PromptLibrary />} />
             <Route path="/ai-tools-guide" element={<AiToolsGuide />} />
+            <Route path="/ai-tools-recommend" element={<AiToolsRecommend />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/mypage" element={<MyPage />} />

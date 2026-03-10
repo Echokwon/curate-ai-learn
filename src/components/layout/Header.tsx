@@ -26,6 +26,7 @@ const topNavItems = [
 const aiHubItems = [
   { label: "AI 가이드", href: "/blog" },
   { label: "AI 관련 사이트", href: "/ai-tools-guide" },
+  { label: "AI 도구 추천", href: "/ai-tools-recommend" },
   { label: "AI 체험관", href: "/ai-playground" },
   { label: "프롬프트 라이브러리", href: "/prompt-library" },
 ];
