@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Play, Pause, X, Volume2, VolumeX } from "lucide-react";
-import { useRadioPlayer } from "@/contexts/RadioPlayerContext";
+import { useRadioPlayerSafe } from "@/contexts/RadioPlayerContext";
 import { Slider } from "@/components/ui/slider";
 
 export const MiniPlayer = () => {
-  const { current, isPlaying, volume, pause, resume, stop, setVolume } = useRadioPlayer();
+  const ctx = useRadioPlayerSafe();
   const [showVolume, setShowVolume] = useState(false);
   const [prevVolume, setPrevVolume] = useState(0.7);
 
-  if (!current) return null;
+  if (!ctx || !ctx.current) return null;
+
+  const { current, isPlaying, volume, pause, resume, stop, setVolume } = ctx;
 
   const toggleMute = () => {
     if (volume > 0) {
