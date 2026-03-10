@@ -16,18 +16,31 @@ import kaecLogo from "@/assets/kaec-logo.png";
 import { useTheme } from "@/hooks/useTheme";
 import { SearchDialog } from "./SearchDialog";
 
-const baseNavItems = [
+const topNavItems = [
   { label: "Home", href: "/" },
   { label: "학습 로드맵", href: "/roadmap" },
   { label: "카테고리", href: "/categories" },
   { label: "AI News", href: "/news" },
+];
+
+const aiHubItems = [
   { label: "AI 가이드", href: "/blog" },
   { label: "AI 관련 사이트", href: "/ai-tools-guide" },
   { label: "AI 체험관", href: "/ai-playground" },
-  { label: "KAEC 라디오", href: "/radio" },
+  { label: "프롬프트 라이브러리", href: "/prompt-library" },
+];
+
+const aboutItems = [
   { label: "교육·컨설팅", href: "/consulting" },
   { label: "창업·창직", href: "/startup-career" },
-  { label: "About", href: "/about" },
+  { label: "소개", href: "/about" },
+];
+
+const allNavItems = [
+  ...topNavItems,
+  ...aiHubItems,
+  { label: "KAEC 라디오", href: "/radio" },
+  ...aboutItems,
 ];
 
 const adminSubItems = [
