@@ -1,28 +1,27 @@
-import { Play } from "lucide-react";
-import { useRadioPlayer } from "@/contexts/RadioPlayerContext";
+import { useState } from "react";
+import { Radio, Wifi } from "lucide-react";
 import type { ChannelId } from "./RadioChannelTabs";
 
-interface VideoItem {
+interface StreamItem {
   id: string;
   title: string;
-  channel?: string;
+  channel: string;
+  isLive?: boolean;
 }
 
-const channelVideos: Record<string, VideoItem[]> = {
+const channelStreams: Record<string, StreamItem[]> = {
   "ai-briefing": [
-    { id: "ysA5Wd_o4_Q", title: "클로드코드로 고퀄리티 상세페이지 자동으로 만드는 방법", channel: "조코딩 JoCoding" },
-    { id: "3rJDecdueuk", title: "AI 뉴스 브리핑 – 최신 인공지능 트렌드 총정리", channel: "조코딩 JoCoding" },
-    { id: "cu8UdUrS1TI", title: "AI 시대 생존 전략과 활용법", channel: "조코딩 JoCoding" },
-    { id: "nJPsvCHM0dQ", title: "커서로 생산성 2배 뽑는 꿀팁", channel: "노마드 코더" },
-    { id: "bTMs71I2vO8", title: "AI 바이브코딩 3대장 비교: 클로드 vs 커서 vs Gemini", channel: "노마드 코더" },
-    { id: "Rcg0L88rHq0", title: "생성형 AI가 창작을 하는 원리 – AI의 현재와 미래", channel: "안될과학" },
-    { id: "PhnSuHsqF54", title: "생성형 AI 혁명과 비밀! 왜 하필 지금인가", channel: "안될과학" },
+    { id: "6QZ_qc75ihU", title: "24시간 뉴스 LIVE – 연합뉴스TV", channel: "연합뉴스TV", isLive: true },
+    { id: "Cjz-1FGmEhE", title: "24시간 뉴스 LIVE – YTN", channel: "YTN", isLive: true },
+    { id: "tcnWZQb-Q-o", title: "AI 빅딜! GPU 대전 – 삼프로TV", channel: "삼프로TV" },
     { id: "f_yxK_Eopo0", title: "AI 트렌드 코리아 2026 – 회고부터 예고까지", channel: "윤자동" },
+    { id: "bTMs71I2vO8", title: "AI 바이브코딩 3대장 비교", channel: "노마드 코더" },
+    { id: "Rcg0L88rHq0", title: "생성형 AI가 창작을 하는 원리", channel: "안될과학" },
   ],
   focus: [
-    { id: "jfKfPfyJRdk", title: "lofi hip hop radio – beats to relax/study to", channel: "Lofi Girl" },
-    { id: "7NOSDKb0HlU", title: "Chillhop Radio – jazzy & lofi hip hop beats", channel: "Chillhop Music" },
-    { id: "4xDzrJKXOOY", title: "Synthwave Radio – Beats to Chill/Game to", channel: "Lofi Girl" },
+    { id: "jfKfPfyJRdk", title: "lofi hip hop radio – beats to relax/study to", channel: "Lofi Girl", isLive: true },
+    { id: "7NOSDKb0HlU", title: "Chillhop Radio – jazzy & lofi hip hop beats", channel: "Chillhop Music", isLive: true },
+    { id: "4xDzrJKXOOY", title: "Synthwave Radio – Beats to Chill/Game to", channel: "Lofi Girl", isLive: true },
     { id: "rUxyKA_-grg", title: "Jazz Café Music for Deep Focus", channel: "Cafe Music BGM" },
     { id: "lTRiuFIWV54", title: "Classical Music for Brain Power", channel: "HALIDONMUSIC" },
     { id: "n61ULFL0NjI", title: "Ambient Study Music – Deep Concentration", channel: "Greenred Productions" },
@@ -42,60 +41,85 @@ interface Props {
 }
 
 export const YoutubeChannel = ({ channelId }: Props) => {
-  const { play, current } = useRadioPlayer();
-  const videos = channelVideos[channelId] || [];
+  const streams = channelStreams[channelId] || [];
+  const [activeStream, setActiveStream] = useState<StreamItem>(streams[0]);
 
-  const handlePlay = (video: VideoItem) => {
-    play({
-      id: video.id,
-      title: video.title,
-      type: "youtube",
-      youtubeId: video.id,
-      thumbnail: `https://img.youtube.com/vi/${video.id}/mqdefault.jpg`,
-    });
-  };
+  // Reset active stream when channel changes
+  if (!streams.find((s) => s.id === activeStream.id)) {
+    setActiveStream(streams[0]);
+  }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {videos.map((video) => {
-        const isActive = current?.id === video.id;
-        return (
-          <button
-            key={video.id}
-            onClick={() => handlePlay(video)}
-            className={`group relative rounded-xl overflow-hidden border transition-all text-left ${
-              isActive
-                ? "border-violet-500 shadow-lg shadow-violet-500/20"
-                : "border-white/10 hover:border-white/25"
-            }`}
-          >
-            <div className="relative aspect-video">
+    <div className="space-y-4">
+      {/* Main player */}
+      <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black">
+        <div className="aspect-video">
+          <iframe
+            key={activeStream.id}
+            src={`https://www.youtube.com/embed/${activeStream.id}?autoplay=1&rel=0`}
+            allow="autoplay; encrypted-media; fullscreen"
+            allowFullScreen
+            className="w-full h-full"
+            title={activeStream.title}
+          />
+        </div>
+        <div className="absolute top-3 left-3 flex items-center gap-2">
+          {activeStream.isLive && (
+            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-xs font-semibold">
+              <Wifi className="h-3 w-3" />
+              LIVE
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Now playing info */}
+      <div className="flex items-center gap-3 px-1">
+        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center flex-shrink-0">
+          <Radio className="h-4 w-4 text-white" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-white truncate">{activeStream.title}</p>
+          <p className="text-xs text-gray-400">{activeStream.channel}</p>
+        </div>
+      </div>
+
+      {/* Stream selector */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+        {streams.map((stream) => {
+          const isActive = activeStream.id === stream.id;
+          return (
+            <button
+              key={stream.id}
+              onClick={() => setActiveStream(stream)}
+              className={`flex items-center gap-3 p-3 rounded-xl border transition-all text-left ${
+                isActive
+                  ? "border-violet-500 bg-violet-500/10 shadow-lg shadow-violet-500/10"
+                  : "border-white/10 bg-white/5 hover:bg-white/[0.08] hover:border-white/20"
+              }`}
+            >
               <img
-                src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`}
-                alt={video.title}
-                className="w-full h-full object-cover"
+                src={`https://img.youtube.com/vi/${stream.id}/default.jpg`}
+                alt=""
+                className="w-14 h-10 rounded-lg object-cover flex-shrink-0"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="w-12 h-12 rounded-full bg-violet-600 flex items-center justify-center">
-                  <Play className="h-5 w-5 text-white fill-white" />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-medium text-gray-100 line-clamp-1">{stream.title}</p>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <span className="text-[10px] text-gray-400">{stream.channel}</span>
+                  {stream.isLive && (
+                    <span className="flex items-center gap-0.5 text-[10px] text-red-400 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                      LIVE
+                    </span>
+                  )}
                 </div>
               </div>
-              {isActive && (
-                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-violet-600 text-white text-xs font-medium">
-                  재생 중
-                </div>
-              )}
-            </div>
-            <div className="p-3 bg-white/5">
-              <p className="text-sm font-medium text-gray-100 line-clamp-2">{video.title}</p>
-              {video.channel && (
-                <p className="text-xs text-gray-400 mt-1">{video.channel}</p>
-              )}
-            </div>
-          </button>
-        );
-      })}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 };
