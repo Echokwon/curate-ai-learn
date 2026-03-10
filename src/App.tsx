@@ -90,6 +90,7 @@ const App = () => (
           </Routes>
         </BrowserRouter>
       </TooltipProvider>
+      </RadioPlayerProvider>
     </QueryClientProvider>
   </HelmetProvider>
 );
