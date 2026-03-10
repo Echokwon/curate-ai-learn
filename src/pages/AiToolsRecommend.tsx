@@ -58,7 +58,7 @@ const toolPairs: ToolPair[] = [
     category: "음악 생성",
     emoji: "🎵",
     free: { name: "Udio", url: "https://udio.com" },
-    paid: { name: "Suno AI", url: "https://suno.ai" },
+    paid: { name: "Suno AI", url: "https://suno.com/home" },
   },
   {
     category: "AI 코딩",
