@@ -285,7 +285,7 @@ export const Header = () => {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border py-4 animate-fade-in">
             <nav className="flex flex-col gap-1">
-              {navItems.map((item) => (
+              {allNavItems.map((item) => (
                 <Link
                   key={item.href}
                   to={item.href}
