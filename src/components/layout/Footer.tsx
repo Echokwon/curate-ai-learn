@@ -56,7 +56,7 @@ export const Footer = () => {
             <h3 className="font-semibold text-foreground mb-4">지원</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/consulting" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   교육·컨설팅 문의
                 </Link>
               </li>
@@ -66,7 +66,7 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/newsletter" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/#newsletter" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   뉴스레터 구독
                 </Link>
               </li>
