@@ -83,8 +83,8 @@ export const Footer = () => {
                   navigator.clipboard.writeText("kaeckwon@gmail.com");
                   toast.success("이메일이 복사되었습니다");
                 }}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-              >
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                
                 <Mail className="h-4 w-4" />
                 kaeckwon@gmail.com
               </button>
@@ -113,7 +113,7 @@ export const Footer = () => {
         <div className="mt-6 pt-6 border-t border-border">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="text-xs text-muted-foreground">
-              © 2024 KAEC. All rights reserved.
+              © 2026 KAEC. All rights reserved.
             </p>
             <div className="flex gap-4">
               <Link to="/privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
