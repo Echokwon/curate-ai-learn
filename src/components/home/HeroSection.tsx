@@ -51,19 +51,29 @@ export const HeroSection = () => {
             )}
           </div>
 
-          {/* AI Assessment Button */}
+          {/* AI Assessment & Explainer Buttons */}
           <div className="mt-6 text-center">
-            <a
-              href="/ai-assessment.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent font-semibold text-sm hover:bg-accent/90 transition-all hover:scale-105 shadow-lg border-white text-primary-foreground">
-              
-              <span>🧠</span>
-              AI 활용 능력 테스트
-              <span className="text-xs opacity-70">→</span>
-            </a>
-            <p className="text-white/40 text-xs mt-2">나의 AI 활용 수준을 모르겠다면?<br />나의 AI 활용 수준을 진단해보세요</p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a
+                href="/ai-assessment.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent font-semibold text-sm hover:bg-accent/90 transition-all hover:scale-105 shadow-lg text-primary-foreground">
+                <span>🧠</span>
+                AI 활용 능력 테스트
+                <span className="text-xs opacity-70">→</span>
+              </a>
+              <a
+                href="/ai-explainer.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/30 bg-white/10 font-semibold text-sm text-white hover:bg-white/20 transition-all hover:scale-105 shadow-lg backdrop-blur-sm">
+                <span>📖</span>
+                AI란 무엇인가?
+                <span className="text-xs opacity-70">→</span>
+              </a>
+            </div>
+            <p className="text-white/40 text-xs mt-2">AI가 처음이라면? AI의 기본 개념부터 알아보세요</p>
           </div>
         </div>
       </div>
