@@ -20,27 +20,21 @@ export const HeroSection = () => {
 
       <div className="container-kaec relative">
         <div className="text-center mb-12">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-accent/20 px-4 py-1.5 text-sm text-accent mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-            </span>
-            AI 학습의 새로운 시작
-          </div>
+          {/* Platform Slogan */}
+          <p className="text-sm md:text-base tracking-widest uppercase text-accent font-semibold mb-4">
+            AI 교육 · 체험 · 도구 가이드 · 실무 활용 · 컨설팅
+          </p>
 
           {/* Heading */}
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
-            AI 공부,
-            <br className="md:hidden" />
-            <span className="text-amber-300"> 뭐부터 해야지?</span>
+            AI를 배우고, 체험하고,
+            <br />
+            <span className="text-amber-300">실무에 활용하는 공간</span>
           </h1>
 
           {/* Subheading */}
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10">
-            수많은 AI 영상 중 어디서 시작해야 할지 모르겠다면,
-            <br className="hidden md:block" />
-            <span className="font-semibold text-white">KAEC가 엄선한 로드맵</span>으로 시작하세요.
+            초보자부터 실무자까지, 내 수준에 맞는 AI 학습을 시작하세요.
           </p>
         </div>
 
