@@ -1,32 +1,36 @@
 
 
-## 모바일 메뉴 AI 허브 / About 접기/펼치기 (Collapsible)
+# CMS 대시보드에 "유저 관리" 탭 추가
 
-### 변경 내용
+## 개요
+기존 CMS 대시보드의 탭(영상/뉴스/가이드/실적/스폰서)에 "유저 관리" 탭을 추가하여 가입된 모든 유저 목록과 역할 관리 기능을 통합합니다. 이미 `UserManagement` 컴포넌트가 존재하므로 이를 활용합니다.
 
-**`src/components/layout/Header.tsx`**
+## 수정 파일
 
-"AI 허브"와 "About" 섹션 헤더를 클릭하면 하위 항목들이 토글되도록 `Collapsible` 컴포넌트 적용:
+### `src/pages/CmsDashboard.tsx`
+1. **mainTab 타입에 `"users"` 추가**: `"videos" | "news" | "records" | "sponsors" | "blog" | "users"`
+2. **TabsList를 6열로 변경**: `grid-cols-5` → `grid-cols-6`
+3. **새 TabsTrigger 추가**: `<Users />` 아이콘 + "유저 관리"
+4. **새 TabsContent 추가**: `<UserManagement />` 컴포넌트 렌더링
+5. **import 추가**: `Users` (lucide-react), `UserManagement` 컴포넌트
+6. **통계 카드에 유저 수 카드 추가**: profiles 테이블에서 총 유저 수를 조회하여 표시
 
-1. `@radix-ui/react-collapsible`의 `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` import
-2. `ChevronDown` 아이콘을 헤더 옆에 추가하여 열림/닫힘 상태 표시 (회전 애니메이션)
-3. "AI 허브" 섹션: `Collapsible`로 감싸고, 헤더를 `CollapsibleTrigger`, 하위 링크들을 `CollapsibleContent`로 구성
-4. "About" 섹션: 동일하게 적용
-5. 기본 상태는 닫힘 (`defaultOpen={false}`)
+### `src/components/admin/UserManagement.tsx`
+- 현재 컴포넌트는 이미 유저 목록 + 관리자 토글 기능을 갖추고 있어 그대로 활용
+- 가입일(`created_at`) 표시를 추가하여 더 유용한 정보 제공
+- 검색 기능 추가 (이름으로 유저 필터링)
+- profiles 쿼리에 `created_at` 필드 추가
 
-```text
-[ Home ]
-[ 학습 로드맵 ]
-[ 카테고리 ]
-[ AI News ]
-[ AI 허브 ▼ ]          ← 클릭하면 토글
-    AI 가이드
-    AI 관련 사이트
-    ...
-[ KAEC 라디오 ]
-[ About ▼ ]            ← 클릭하면 토글
-    교육·컨설팅
-    창업·창직
-    소개
-```
+## 구현 상세
+
+### CmsDashboard 변경사항
+- `Users` 아이콘을 lucide-react에서 import
+- `UserManagement`를 `@/components/admin/UserManagement`에서 import
+- TabsList 6열 그리드, 마지막에 "유저 관리" 탭
+- TabsContent에서 `<UserManagement />` 렌더
+
+### UserManagement 개선사항
+- 검색 Input 추가 (display_name 기준 필터)
+- 각 유저 카드에 가입일 표시 (`created_at` from profiles)
+- 전체 유저 수 / 관리자 수 상단 요약 표시
 

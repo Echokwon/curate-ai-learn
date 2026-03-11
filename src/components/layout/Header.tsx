@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, User, LogOut, ChevronDown, Settings, Sparkles, Sun, Moon, Bookmark, Search } from "lucide-react";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -301,25 +302,30 @@ export const Header = () => {
                   {item.label}
                 </Link>
               ))}
-              {/* AI 허브 그룹 */}
-              <div className="px-4 pt-3 pb-1">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">AI 허브</p>
-              </div>
-              {aiHubItems.map((item) => (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
-                  className={cn(
-                    "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors",
-                    location.pathname === item.href
-                      ? "text-primary bg-primary/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {/* AI 허브 그룹 - Collapsible */}
+              <Collapsible>
+                <CollapsibleTrigger className="flex items-center justify-between w-full px-4 py-3 text-base font-medium rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary group">
+                  AI 허브
+                  <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  {aiHubItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                      className={cn(
+                        "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors block",
+                        location.pathname === item.href
+                          ? "text-primary bg-primary/5"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </CollapsibleContent>
+              </Collapsible>
               {/* KAEC 라디오 */}
               <Link
                 to="/radio"
@@ -333,25 +339,30 @@ export const Header = () => {
               >
                 KAEC 라디오
               </Link>
-              {/* About 그룹 */}
-              <div className="px-4 pt-3 pb-1">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">About</p>
-              </div>
-              {aboutItems.map((item) => (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
-                  className={cn(
-                    "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors",
-                    location.pathname === item.href
-                      ? "text-primary bg-primary/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {/* About 그룹 - Collapsible */}
+              <Collapsible>
+                <CollapsibleTrigger className="flex items-center justify-between w-full px-4 py-3 text-base font-medium rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary group">
+                  About
+                  <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  {aboutItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                      className={cn(
+                        "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors block",
+                        location.pathname === item.href
+                          ? "text-primary bg-primary/5"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </CollapsibleContent>
+              </Collapsible>
               {isAdmin && (
                 <>
                   <div className="px-4 pt-3 pb-1">
