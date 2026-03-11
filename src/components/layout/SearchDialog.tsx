@@ -83,7 +83,7 @@ export const SearchDialog = ({
   })).filter((g) => g.items.length > 0);
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog open={open} onOpenChange={onOpenChange} shouldFilter={false}>
       <CommandInput
         placeholder="영상, 뉴스, 블로그 통합 검색..."
         value={query}
