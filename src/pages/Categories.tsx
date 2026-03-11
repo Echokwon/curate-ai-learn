@@ -154,13 +154,13 @@ const Categories = () => {
             {/* Filters Sidebar - Enhanced */}
             <aside
               className={cn(
-                "lg:w-80 shrink-0 space-y-6",
+                "lg:w-80 shrink-0",
                 showFilters ? "block" : "hidden lg:block"
               )}
             >
               {/* Filter Container with Enhanced Styling */}
-              <div className="bg-gradient-to-br from-accent/5 via-primary/5 to-secondary/10 rounded-2xl p-1">
-                <div className="bg-card rounded-xl border-2 border-accent/20 p-6 space-y-6 shadow-lg">
+              <div className="bg-gradient-to-br from-accent/5 via-primary/5 to-secondary/10 rounded-2xl p-1 max-h-[60vh] lg:max-h-none overflow-y-auto">
+                <div className="bg-card rounded-xl border-2 border-accent/20 p-4 lg:p-6 space-y-4 lg:space-y-6 shadow-lg">
                   {/* Filter Header with Icon Emphasis */}
                   <div className="flex items-center justify-between pb-4 border-b border-accent/20">
                     <div className="flex items-center gap-3">

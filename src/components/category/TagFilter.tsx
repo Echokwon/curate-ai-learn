@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { PurposeTag, JobTag, ToolTag } from "@/data/dummyVideos";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface TagFilterProps<T extends string> {
   title: string;
@@ -16,10 +17,17 @@ export function TagFilter<T extends string>({
   onToggle,
   colorClass = "bg-primary",
 }: TagFilterProps<T>) {
+  const isMobile = useIsMobile();
+
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-      <div className="flex flex-wrap gap-2">
+      {title && <h3 className="text-sm font-semibold text-foreground">{title}</h3>}
+      <div
+        className={cn(
+          "flex gap-2",
+          isMobile ? "flex-nowrap overflow-x-auto pb-2 scrollbar-hide" : "flex-wrap"
+        )}
+      >
         {tags.map((tag) => {
           const isSelected = selectedTags.includes(tag);
           return (
@@ -27,8 +35,9 @@ export function TagFilter<T extends string>({
               key={tag}
               onClick={() => onToggle(tag)}
               className={cn(
-                "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
+                "rounded-full font-medium transition-all duration-200 whitespace-nowrap",
                 "border border-border hover:border-primary/50",
+                isMobile ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm",
                 isSelected
                   ? `${colorClass} text-primary-foreground border-transparent`
                   : "bg-background text-muted-foreground hover:text-foreground"
