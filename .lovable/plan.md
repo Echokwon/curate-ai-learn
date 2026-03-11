@@ -1,36 +1,22 @@
 
 
-# CMS 대시보드에 "유저 관리" 탭 추가
+## 모바일 메뉴 AI 허브 / About 그룹화
 
-## 개요
-기존 CMS 대시보드의 탭(영상/뉴스/가이드/실적/스폰서)에 "유저 관리" 탭을 추가하여 가입된 모든 유저 목록과 역할 관리 기능을 통합합니다. 이미 `UserManagement` 컴포넌트가 존재하므로 이를 활용합니다.
+### 문제
+모바일 메뉴에서 `allNavItems`가 모든 항목을 플랫하게 펼쳐서 보여주고 있음. 데스크톱처럼 "AI 허브", "About" 그룹으로 묶어야 함.
 
-## 수정 파일
+### 해결
+모바일 메뉴에서 `allNavItems`를 단순 나열하는 대신, 섹션별로 구분하여 표시:
 
-### `src/pages/CmsDashboard.tsx`
-1. **mainTab 타입에 `"users"` 추가**: `"videos" | "news" | "records" | "sponsors" | "blog" | "users"`
-2. **TabsList를 6열로 변경**: `grid-cols-5` → `grid-cols-6`
-3. **새 TabsTrigger 추가**: `<Users />` 아이콘 + "유저 관리"
-4. **새 TabsContent 추가**: `<UserManagement />` 컴포넌트 렌더링
-5. **import 추가**: `Users` (lucide-react), `UserManagement` 컴포넌트
-6. **통계 카드에 유저 수 카드 추가**: profiles 테이블에서 총 유저 수를 조회하여 표시
+**`src/components/layout/Header.tsx` 모바일 메뉴 영역 수정**
 
-### `src/components/admin/UserManagement.tsx`
-- 현재 컴포넌트는 이미 유저 목록 + 관리자 토글 기능을 갖추고 있어 그대로 활용
-- 가입일(`created_at`) 표시를 추가하여 더 유용한 정보 제공
-- 검색 기능 추가 (이름으로 유저 필터링)
-- profiles 쿼리에 `created_at` 필드 추가
+1. `allNavItems.map()` 플랫 렌더링 제거
+2. 대신 구조화된 렌더링:
+   - `topNavItems` 개별 링크 (Home, 학습 로드맵, 카테고리, AI News)
+   - **AI 허브** 섹션 헤더 + `aiHubItems` 하위 링크들 (들여쓰기)
+   - KAEC 라디오 개별 링크
+   - **About** 섹션 헤더 + `aboutItems` 하위 링크들 (들여쓰기)
+   - 관리자 섹션 (기존 유지)
 
-## 구현 상세
-
-### CmsDashboard 변경사항
-- `Users` 아이콘을 lucide-react에서 import
-- `UserManagement`를 `@/components/admin/UserManagement`에서 import
-- TabsList 6열 그리드, 마지막에 "유저 관리" 탭
-- TabsContent에서 `<UserManagement />` 렌더
-
-### UserManagement 개선사항
-- 검색 Input 추가 (display_name 기준 필터)
-- 각 유저 카드에 가입일 표시 (`created_at` from profiles)
-- 전체 유저 수 / 관리자 수 상단 요약 표시
+3. 그룹 헤더는 `text-xs font-semibold text-muted-foreground uppercase` 스타일, 하위 항목은 `pl-8`로 들여쓰기하여 시각적 계층 표현
 
