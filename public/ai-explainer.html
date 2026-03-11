@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI란 무엇인가? — 인공지능 완전 정복</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #04060f;
+      --surface: #0b0f1e;
+      --card: #111625;
+      --border: rgba(99,179,255,0.12);
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --accent3: #8b5cf6;
+      --text: #e8edf8;
+      --muted: #7a8aaa;
+      --glow: rgba(59,130,246,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: .4;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .orb1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(59,130,246,.25) 0%, transparent 70%); top: -100px; left: -150px; animation: drift 12s ease-in-out infinite alternate; }
+    .orb2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(139,92,246,.2) 0%, transparent 70%); bottom: -80px; right: -120px; animation: drift 15s ease-in-out infinite alternate-reverse; }
+    .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(6,182,212,.15) 0%, transparent 70%); top: 40%; left: 55%; animation: drift 9s ease-in-out infinite alternate; }
+
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,20px) scale(1.05); } }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border: 1px solid rgba(6,182,212,.3);
+      padding: .35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      animation: fadeUp .9s .1s ease both;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 600px;
+      animation: fadeUp 1s .2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 1s .35s ease both;
+    }
+
+    .btn {
+      padding: .8rem 2rem;
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+      border: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 24px var(--glow); }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 0 36px var(--glow); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--muted); font-size: .75rem; letter-spacing: .1em;
+      animation: fadeUp 1s .6s ease both;
+    }
+    .scroll-arrow { width: 20px; height: 20px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); animation: bounce 1.6s infinite; }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(5px)} }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── DEFINITION ── */
+    .definition {
+      padding: 7rem 2rem;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .definition-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .definition-text p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .definition-text p strong { color: var(--text); }
+
+    .big-quote {
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 1.5rem;
+      margin: 2rem 0;
+      background: rgba(59,130,246,.06);
+      border-radius: 0 8px 8px 0;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    /* Brain SVG visual */
+    .brain-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .brain-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid;
+      animation: spin linear infinite;
+    }
+    .ring1 { width: 280px; height: 280px; border-color: rgba(59,130,246,.2); animation-duration: 20s; }
+    .ring2 { width: 210px; height: 210px; border-color: rgba(6,182,212,.25); animation-duration: 14s; animation-direction: reverse; }
+    .ring3 { width: 140px; height: 140px; border-color: rgba(139,92,246,.3); animation-duration: 8s; }
+
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .brain-center {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 40px var(--glow);
+      z-index: 1;
+    }
+
+    .dot {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 8px var(--accent2);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      padding: 7rem 2rem;
+      background: var(--surface);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .step-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(59,130,246,.06));
+      pointer-events: none;
+    }
+    .step-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+
+    .step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(59,130,246,.15);
+      line-height: 1;
+      margin-bottom: .75rem;
+    }
+
+    .step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+    .step-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+
+    .step-card p { color: var(--muted); font-size: .92rem; }
+
+    /* ── TYPES ── */
+    .types { padding: 7rem 2rem; background: var(--bg); }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .type-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.2rem;
+      display: flex;
+      gap: 1.5rem;
+      transition: all .25s;
+      cursor: default;
+    }
+    .type-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 0 30px rgba(59,130,246,.1); }
+
+    .type-icon-wrap {
+      width: 54px; height: 54px; flex-shrink: 0;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .type-card:nth-child(1) .type-icon-wrap { background: rgba(59,130,246,.15); }
+    .type-card:nth-child(2) .type-icon-wrap { background: rgba(6,182,212,.15); }
+    .type-card:nth-child(3) .type-icon-wrap { background: rgba(139,92,246,.15); }
+    .type-card:nth-child(4) .type-icon-wrap { background: rgba(16,185,129,.15); }
+
+    .type-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .type-info p { color: var(--muted); font-size: .9rem; }
+
+    /* ── TECH STACK ── */
+    .tech { padding: 7rem 2rem; background: var(--surface); }
+
+    .tech-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+
+    .tech-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all .2s;
+    }
+    .tech-item:hover { border-color: var(--accent2); background: rgba(6,182,212,.05); }
+
+    .tech-item .tech-emoji { font-size: 2rem; margin-bottom: .75rem; display: block; }
+    .tech-item h4 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+    .tech-item p { color: var(--muted); font-size: .82rem; }
+
+    /* ── APPLICATIONS ── */
+    .apps { padding: 7rem 2rem; background: var(--bg); }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      transition: all .25s;
+    }
+    .app-card:hover { transform: translateY(-5px); border-color: rgba(139,92,246,.5); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+
+    .app-card .emoji { font-size: 2.2rem; display: block; margin-bottom: .75rem; }
+    .app-card h4 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+    .app-card p { color: var(--muted); font-size: .82rem; }
+
+    /* ── FAQ ── */
+    .faq { padding: 7rem 2rem; background: var(--surface); }
+
+    .faq-list { margin-top: 3rem; max-width: 800px; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 1.4rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      gap: 1rem;
+      transition: color .2s;
+    }
+    .faq-q:hover { color: var(--accent2); }
+
+    .faq-toggle {
+      width: 26px; height: 26px; flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: all .25s;
+      color: var(--accent);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .faq-a.open { max-height: 400px; padding-bottom: 1.4rem; }
+    .faq-item.open .faq-toggle { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(45deg); }
+
+    /* ── FOOTER CTA ── */
+    .footer-cta {
+      padding: 7rem 2rem;
+      background: linear-gradient(135deg, var(--bg) 0%, #08081a 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 800px 400px at 50% 50%, rgba(59,130,246,.08) 0%, transparent 70%);
+    }
+    .footer-cta h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -.03em; position: relative; }
+    .footer-cta p { color: var(--muted); margin: 1rem auto 2.5rem; max-width: 500px; position: relative; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(4,6,15,.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 0 auto 3.5rem; max-width: 300px;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+    .divider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    /* ── STAT BAR ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 4rem;
+    }
+    .stat-item {
+      background: var(--card);
+      padding: 2rem;
+      text-align: center;
+    }
+    .stat-num { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .stat-label { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .definition-grid, .steps, .type-grid, .tech-list { grid-template-columns: 1fr; }
+      .app-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AI GUIDE</a>
+  <ul class="nav-links">
+    <li><a href="#definition">정의</a></li>
+    <li><a href="#how">원리</a></li>
+    <li><a href="#types">종류</a></li>
+    <li><a href="#apps">활용</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#faq" class="btn btn-primary" style="padding:.55rem 1.2rem; font-size:.85rem;">시작하기</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <span class="hero-tag">Artificial Intelligence 101</span>
+  <h1><span class="highlight">인공지능</span>이란<br>무엇인가?</h1>
+  <p class="hero-sub">기계가 어떻게 스스로 학습하고 판단하는지, 핵심 개념부터 실생활 활용까지 쉽게 알아봅니다.</p>
+  <div class="hero-cta">
+    <a href="#definition" class="btn btn-primary">개념 이해하기</a>
+    <a href="#apps" class="btn btn-ghost">활용 사례 보기</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>스크롤</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- DEFINITION -->
+<section class="definition" id="definition">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// 01 · DEFINITION</div>
+      <h2 class="section-title">AI의 정의</h2>
+    </div>
+
+    <div class="definition-grid">
+      <div class="definition-text reveal">
+        <p><strong>인공지능(AI, Artificial Intelligence)</strong>은 인간의 학습, 추론, 문제 해결, 언어 이해 등의 지적 능력을 컴퓨터로 구현하는 기술입니다.</p>
+        <div class="big-quote">
+          "AI는 데이터에서 패턴을 발견하고, 그 경험을 바탕으로 스스로 성능을 개선하는 시스템입니다."
+        </div>
+        <p>단순히 규칙을 따르는 프로그램이 아닙니다. AI는 <strong>수백만 개의 예시</strong>로부터 배우며, 한 번도 본 적 없는 상황에서도 합리적인 판단을 내릴 수 있습니다.</p>
+        <p>스마트폰의 음성 인식, 넷플릭스 추천 알고리즘, 의료 진단 보조 시스템 — 이 모든 것이 AI 기술 위에 만들어져 있습니다.</p>
+      </div>
+
+      <div class="brain-visual reveal">
+        <div class="brain-ring ring1"></div>
+        <div class="brain-ring ring2"></div>
+        <div class="brain-ring ring3"></div>
+        <!-- dots on rings -->
+        <div class="dot" style="top:10px;left:50%;transform:translateX(-50%)"></div>
+        <div class="dot" style="bottom:10px;left:50%;transform:translateX(-50%);background:var(--accent3)"></div>
+        <div class="dot" style="left:10px;top:50%;transform:translateY(-50%);background:var(--accent)"></div>
+        <div class="dot" style="right:10px;top:50%;transform:translateY(-50%);background:var(--accent2)"></div>
+        <div class="brain-center">🧠</div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats reveal">
+      <div class="stat-item">
+        <div class="stat-num">1950</div>
+        <div class="stat-label">앨런 튜링의 최초 AI 개념 제안</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$1.8조</div>
+        <div class="stat-label">2030년 전망 글로벌 AI 시장 규모</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">77%</div>
+        <div class="stat-label">이미 AI 기능을 사용 중인 사람의 비율</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10억+</div>
+        <div class="stat-label">ChatGPT 월간 활성 사용자 수</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// 02 · HOW IT WORKS</div>
+      <h2 class="section-title">AI는 어떻게<br>작동하나요?</h2>
+      <p style="color:var(--muted); max-width:600px;">AI가 지식을 습득하고 활용하는 과정은 인간의 학습 방식과 놀랍도록 유사합니다.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon">📦</div>
+        <h3>데이터 수집</h3>
+        <p>AI는 방대한 양의 데이터(텍스트, 이미지, 소리 등)를 입력으로 받습니다. 데이터는 AI의 '교과서'와 같습니다. 더 많고 다양한 데이터일수록 AI는 더 똑똑해집니다.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon">⚙️</div>
+        <h3>학습 (훈련)</h3>
+        <p>알고리즘이 데이터에서 패턴을 찾아냅니다. 예를 들어 고양이 사진 100만 장을 보여주면 AI는 '고양이다움'을 규정하는 특징을 스스로 학습합니다.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon">💡</div>
+        <h3>추론 & 출력</h3>
+        <p>학습된 모델은 새로운 입력에 대해 예측하고 결정을 내립니다. 오차를 줄이기 위해 스스로 수백만 번 반복해 최적화됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section class="types" id="types">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// 03 · TYPES</div>
+      <h2 class="section-title">AI의 주요 종류</h2>
+      <p style="color:var(--muted); max-width:600px;">현재 우리 주변에서 활용되는 AI는 크게 4가지 형태로 나눌 수 있습니다.</p>
+    </div>
+
+    <div class="type-grid">
+      <div class="type-card reveal">
+        <div class="type-icon-wrap">🤖</div>
+        <div class="type-info">
+          <h3>머신러닝 (ML)</h3>
+          <p>명시적인 프로그래밍 없이 데이터로부터 패턴을 학습합니다. 스팸 필터, 신용 점수 평가 등 수많은 분야에 활용됩니다.</p>
+        </div>
+      </div>
+      <div class="type-card reveal">
+        <div class="type-icon-wrap">🧬</div>
+        <div class="type-info">
+          <h3>딥러닝 (Deep Learning)</h3>
+          <p>인간 뇌의 신경망을 모방한 심층 신경망으로 이미지·음성 인식, 자연어 처리 등에 특히 강력한 성능을 보입니다.</p>
+        </div>
+      </div>
+      <div class="type-card reveal">
+        <div class="type-icon-wrap">💬</div>
+        <div class="type-info">
+          <h3>자연어 처리 (NLP)</h3>
+          <p>인간의 언어를 이해하고 생성합니다. ChatGPT, 번역기, 챗봇 등이 NLP 기술을 기반으로 합니다.</p>
+        </div>
+      </div>
+      <div class="type-card reveal">
+        <div class="type-icon-wrap">🎨</div>
+        <div class="type-info">
+          <h3>생성형 AI (Generative AI)</h3>
+          <p>학습한 패턴을 바탕으로 새로운 텍스트, 이미지, 코드 등을 창조합니다. DALL-E, Midjourney, Claude가 대표적입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// 04 · KEY CONCEPTS</div>
+      <h2 class="section-title">꼭 알아야 할<br>핵심 용어 6가지</h2>
+    </div>
+
+    <div class="tech-list">
+      <div class="tech-item reveal">
+        <span class="tech-emoji">🔢</span>
+        <h4>알고리즘</h4>
+        <p>AI가 문제를 해결하는 단계별 수학적 절차. 모든 AI의 핵심 구성 요소입니다.</p>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-emoji">🧩</span>
+        <h4>모델</h4>
+        <p>학습 완료된 AI 시스템. 입력을 받아 출력을 생성하는 '완성된 두뇌'입니다.</p>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-emoji">🎯</span>
+        <h4>훈련 (Training)</h4>
+        <p>데이터를 통해 AI가 패턴을 익히는 과정. 사람의 '공부'와 동일한 개념입니다.</p>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-emoji">📊</span>
+        <h4>데이터셋</h4>
+        <p>AI를 학습시키기 위한 구조화된 데이터 모음. 품질이 곧 AI의 성능입니다.</p>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-emoji">🔮</span>
+        <h4>추론 (Inference)</h4>
+        <p>학습된 모델이 실제로 예측·판단을 내리는 과정. 배운 것을 실전에 적용합니다.</p>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-emoji">⚡</span>
+        <h4>GPU</h4>
+        <p>수천 개의 연산을 동시 처리하는 반도체. AI 훈련의 속도를 크게 높여줍니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="apps" id="apps">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// 05 · APPLICATIONS</div>
+      <h2 class="section-title">일상 속 AI<br>활용 사례</h2>
+      <p style="color:var(--muted); max-width:600px;">AI는 이미 우리 삶 곳곳에 깊숙이 자리 잡고 있습니다.</p>
+    </div>
+
+    <div class="app-grid">
+      <div class="app-card reveal">
+        <span class="emoji">🏥</span>
+        <h4>의료·헬스케어</h4>
+        <p>암 조기 발견, 신약 개발, AI 영상 판독</p>
+      </div>
+      <div class="app-card reveal">
+        <span class="emoji">🚗</span>
+        <h4>자율주행</h4>
+        <p>도로 인식, 장애물 회피, 경로 최적화</p>
+      </div>
+      <div class="app-card reveal">
+        <span class="emoji">📱</span>
+        <h4>스마트폰</h4>
+        <p>얼굴 인식, Siri/Bixby, 사진 보정</p>
+      </div>
+      <div class="app-card reveal">
+        <span class="emoji">🛒</span>
+        <h4>전자상거래</h4>
+        <p>개인화 추천, 가격 최적화, 재고 관리</p>
+      </div>
+      <div class="app-card reveal">
+        <span class="emoji">🎵</span>
+        <h4>엔터테인먼트</h4>
+        <p>넷플릭스 추천, 음악 생성, 게임 NPC</p>
+      </div>
+      <div class="app-card reveal">
+        <span class="emoji">💼</span>
+        <h4>금융</h4>
+        <p>사기 탐지, 로보어드바이저, 신용 평가</p>
+      </div>
+      <div class="app-card reveal">
+        <span class="emoji">📚</span>
+        <h4>교육</h4>
+        <p>맞춤형 학습, 자동 채점, 튜터링 AI</p>
+      </div>
+      <div class="app-card reveal">
+        <span class="emoji">🌍</span>
+        <h4>기후·환경</h4>
+        <p>기상 예측, 에너지 최적화, 자원 분배</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// 06 · FAQ</div>
+      <h2 class="section-title">자주 묻는 질문</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          AI는 스스로 생각할 수 있나요?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">
+          현재의 AI는 '약한 AI(Narrow AI)'로, 특정 작업에서는 인간을 능가하지만 인간처럼 범용적으로 사고하지는 못합니다. AI는 통계적 패턴 인식을 통해 매우 그럴듯한 결과물을 만들어내지만, 진정한 의미의 '이해'나 '의식'이 있다고 보기는 어렵습니다. 인간과 같은 범용 AI(AGI)는 아직 연구 중입니다.
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          AI를 배우려면 수학·코딩을 알아야 하나요?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">
+          AI를 사용하는 것과 AI를 만드는 것은 다릅니다. ChatGPT, Claude 등 AI 도구를 활용하는 데는 특별한 수학·코딩 지식이 필요 없습니다. 하지만 AI 모델을 직접 개발하거나 데이터 과학자로 일하고 싶다면 선형대수, 통계, Python 등을 공부하는 것이 도움이 됩니다.
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          AI는 일자리를 빼앗나요?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">
+          반복적이고 규칙 기반의 작업은 AI로 자동화될 가능성이 높습니다. 하지만 역사적으로 새로운 기술은 일부 일자리를 없애는 동시에 새로운 직업군을 창출해왔습니다. 중요한 것은 AI를 '경쟁자'가 아닌 '도구'로 활용하는 역량을 키우는 것입니다.
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          AI는 항상 정확한가요?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">
+          아닙니다. AI는 '환각(hallucination)'이라 불리는 오류를 범할 수 있습니다. 없는 사실을 그럴듯하게 만들어내거나, 편향된 데이터로 인해 불공정한 결과를 낼 수도 있습니다. 따라서 중요한 결정에는 AI 결과를 반드시 사람이 검토해야 합니다.
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          AI와 머신러닝의 차이는?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">
+          AI는 가장 넓은 개념으로, 기계가 지능적으로 행동하는 모든 기술을 포함합니다. 머신러닝은 AI의 하위 분야로, 데이터로부터 자동으로 학습하는 방법론입니다. 딥러닝은 머신러닝의 하위 분야로, 인공 신경망을 여러 층 쌓아 학습하는 방식입니다. AI ⊃ 머신러닝 ⊃ 딥러닝의 관계입니다.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="container">
+    <h2 class="reveal">AI의 시대,<br>지금 바로 시작하세요</h2>
+    <p class="reveal">AI는 특별한 사람만의 기술이 아닙니다. 누구나 배우고 활용할 수 있는 도구입니다.</p>
+    <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#definition" class="btn btn-primary">처음부터 다시 보기</a>
+      <a href="#how" class="btn btn-ghost">작동 원리 보기</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const ans = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').classList.remove('open');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      ans.classList.add('open');
+    }
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
