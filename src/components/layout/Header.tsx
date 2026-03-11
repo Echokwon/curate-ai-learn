@@ -286,16 +286,64 @@ export const Header = () => {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border py-4 animate-fade-in">
             <nav className="flex flex-col gap-1">
-              {allNavItems.map((item) => (
+              {topNavItems.map((item) => (
                 <Link
                   key={item.href}
                   to={item.href}
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    window.scrollTo(0, 0);
-                  }}
+                  onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
                   className={cn(
                     "px-4 py-3 text-base font-medium rounded-lg transition-colors",
+                    location.pathname === item.href
+                      ? "text-primary bg-primary/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              {/* AI 허브 그룹 */}
+              <div className="px-4 pt-3 pb-1">
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">AI 허브</p>
+              </div>
+              {aiHubItems.map((item) => (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                  className={cn(
+                    "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors",
+                    location.pathname === item.href
+                      ? "text-primary bg-primary/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              {/* KAEC 라디오 */}
+              <Link
+                to="/radio"
+                onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                className={cn(
+                  "px-4 py-3 text-base font-medium rounded-lg transition-colors",
+                  location.pathname === "/radio"
+                    ? "text-primary bg-primary/5"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                )}
+              >
+                KAEC 라디오
+              </Link>
+              {/* About 그룹 */}
+              <div className="px-4 pt-3 pb-1">
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">About</p>
+              </div>
+              {aboutItems.map((item) => (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                  className={cn(
+                    "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors",
                     location.pathname === item.href
                       ? "text-primary bg-primary/5"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary"
