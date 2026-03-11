@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { VideoCard } from "@/components/video/VideoCard";
@@ -130,7 +131,15 @@ const DifficultyTabContent = ({ difficulty, onNextTab, isLast }: DifficultyTabCo
 };
 
 const Roadmap = () => {
+  const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState<Video["difficulty"]>("입문");
+
+  useEffect(() => {
+    const level = searchParams.get("level") as Video["difficulty"] | null;
+    if (level && difficultyOrder.includes(level)) {
+      setActiveTab(level);
+    }
+  }, [searchParams]);
 
   const handleNextTab = () => {
     const currentIndex = difficultyOrder.indexOf(activeTab);
