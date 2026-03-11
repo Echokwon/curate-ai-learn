@@ -91,7 +91,24 @@ export const SearchDialog = ({
       />
       <CommandList>
         <CommandEmpty>
-          {loading ? "검색 중..." : query.length < 2 ? "2글자 이상 입력하세요" : "검색 결과가 없습니다"}
+          {loading ? (
+            <div className="flex items-center justify-center gap-2">
+              <div className="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin" />
+              <span>검색 중...</span>
+            </div>
+          ) : query.length < 2 ? (
+            <span>검색어를 2글자 이상 입력해주세요</span>
+          ) : (
+            <div className="space-y-2">
+              <p>검색 결과가 없습니다. 다른 키워드로 검색해보세요.</p>
+              <button
+                className="text-sm text-accent hover:underline"
+                onClick={() => { onOpenChange(false); setQuery(""); navigate("/categories"); }}
+              >
+                카테고리에서 직접 찾아보기 →
+              </button>
+            </div>
+          )}
         </CommandEmpty>
         {grouped.map((g) => {
           const Icon = icons[g.type];

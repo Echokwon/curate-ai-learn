@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { VideoCard } from "@/components/video/VideoCard";
 import { useVideos, getDifficultyColor, Video } from "@/hooks/useVideos";
@@ -22,6 +23,7 @@ type ToolTag = "ChatGPT" | "자동화" | "영상AI" | "이미지AI" | "업무툴
 const difficulties: Video["difficulty"][] = ["입문", "기초", "실전", "심화"];
 
 const Categories = () => {
+  const [searchParams] = useSearchParams();
   const { data: allVideos = [], isLoading } = useVideos();
   
   const [searchQuery, setSearchQuery] = useState("");
@@ -30,6 +32,19 @@ const Categories = () => {
   const [selectedTool, setSelectedTool] = useState<ToolTag[]>([]);
   const [selectedDifficulty, setSelectedDifficulty] = useState<Video["difficulty"][]>([]);
   const [showFilters, setShowFilters] = useState(true);
+
+  // Apply URL query params as initial filters
+  useEffect(() => {
+    const purposeParams = searchParams.getAll("purpose") as PurposeTag[];
+    const jobParams = searchParams.getAll("job") as JobTag[];
+    const toolParams = searchParams.getAll("tool") as ToolTag[];
+    const diffParams = searchParams.getAll("difficulty") as Video["difficulty"][];
+
+    if (purposeParams.length) setSelectedPurpose(purposeParams.filter(p => purposeTags.includes(p)));
+    if (jobParams.length) setSelectedJob(jobParams.filter(j => jobTags.includes(j)));
+    if (toolParams.length) setSelectedTool(toolParams.filter(t => toolTags.includes(t)));
+    if (diffParams.length) setSelectedDifficulty(diffParams.filter(d => difficulties.includes(d)));
+  }, [searchParams]);
 
   const toggleTag = <T extends string>(
     tag: T,
