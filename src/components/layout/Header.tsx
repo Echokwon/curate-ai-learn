@@ -339,25 +339,30 @@ export const Header = () => {
               >
                 KAEC 라디오
               </Link>
-              {/* About 그룹 */}
-              <div className="px-4 pt-3 pb-1">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">About</p>
-              </div>
-              {aboutItems.map((item) => (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
-                  className={cn(
-                    "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors",
-                    location.pathname === item.href
-                      ? "text-primary bg-primary/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {/* About 그룹 - Collapsible */}
+              <Collapsible>
+                <CollapsibleTrigger className="flex items-center justify-between w-full px-4 py-3 text-base font-medium rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary group">
+                  About
+                  <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  {aboutItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                      className={cn(
+                        "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors block",
+                        location.pathname === item.href
+                          ? "text-primary bg-primary/5"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </CollapsibleContent>
+              </Collapsible>
               {isAdmin && (
                 <>
                   <div className="px-4 pt-3 pb-1">
