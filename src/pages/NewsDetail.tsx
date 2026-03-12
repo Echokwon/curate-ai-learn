@@ -137,7 +137,7 @@ export default function NewsDetail() {
 
             {/* Rich text content for CEO columns */}
             {isCeoColumn && news.content ? (
-              <div className="prose prose-lg max-w-none mb-8" dangerouslySetInnerHTML={{ __html: news.content }} />
+              <div className="blog-content prose prose-lg max-w-none mb-8" dangerouslySetInnerHTML={{ __html: news.content }} />
             ) : (
               <>
                 {/* Content Points */}
