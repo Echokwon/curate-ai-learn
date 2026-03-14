@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Radio, Wifi } from "lucide-react";
 import type { ChannelId } from "./RadioChannelTabs";
 
@@ -58,15 +58,15 @@ interface Props {
 
 export const YoutubeChannel = ({ channelId }: Props) => {
   const streams = channelStreams[channelId] || [];
-  const [activeStream, setActiveStream] = useState<StreamItem | null>(null);
+  const [activeStreamId, setActiveStreamId] = useState<string | null>(null);
 
-  // Derive the effective stream: use activeStream if it belongs to current channel, otherwise first stream
-  const effectiveStream = streams.find((s) => s.id === effectiveStream?.id) ?? streams[0] ?? null;
+  const effectiveStream = streams.find((s) => s.id === activeStreamId) ?? streams[0] ?? null;
 
-  // Sync state when effective stream differs
-  if (effectiveStream && effectiveStream.id !== effectiveStream?.id) {
-    setActiveStream(effectiveStream);
-  }
+  useEffect(() => {
+    if (effectiveStream && effectiveStream.id !== activeStreamId) {
+      setActiveStreamId(effectiveStream.id);
+    }
+  }, [effectiveStream, activeStreamId]);
 
   if (!effectiveStream) {
     return <div className="text-gray-400 text-center py-12">콘텐츠가 없습니다.</div>;
@@ -114,7 +114,7 @@ export const YoutubeChannel = ({ channelId }: Props) => {
           return (
             <button
               key={stream.id}
-              onClick={() => setActiveStream(stream)}
+              onClick={() => setActiveStreamId(stream.id)}
               className={`flex items-center gap-3 p-3 rounded-xl border transition-all text-left ${
                 isActive
                   ? "border-violet-500 bg-violet-500/10 shadow-lg shadow-violet-500/10"
