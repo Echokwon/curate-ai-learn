@@ -152,7 +152,7 @@ const Roadmap = () => {
     <Layout>
       <div className="bg-gradient-to-b from-primary/5 to-background">
         {/* Hero Section - Compact */}
-        <div className="container-custom py-6 md:py-8">
+        <div className="container-custom py-8 md:py-12">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
               <Map className="w-5 h-5 text-primary" />
