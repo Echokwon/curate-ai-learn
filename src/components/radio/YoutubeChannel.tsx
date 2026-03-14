@@ -61,10 +61,10 @@ export const YoutubeChannel = ({ channelId }: Props) => {
   const [activeStream, setActiveStream] = useState<StreamItem | null>(null);
 
   // Derive the effective stream: use activeStream if it belongs to current channel, otherwise first stream
-  const effectiveStream = streams.find((s) => s.id === activeStream?.id) ?? streams[0] ?? null;
+  const effectiveStream = streams.find((s) => s.id === effectiveStream?.id) ?? streams[0] ?? null;
 
   // Sync state when effective stream differs
-  if (effectiveStream && effectiveStream.id !== activeStream?.id) {
+  if (effectiveStream && effectiveStream.id !== effectiveStream?.id) {
     setActiveStream(effectiveStream);
   }
 
@@ -78,16 +78,16 @@ export const YoutubeChannel = ({ channelId }: Props) => {
       <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black">
         <div className="aspect-video">
           <iframe
-            key={activeStream.id}
-            src={`https://www.youtube.com/embed/${activeStream.id}?autoplay=1&rel=0`}
+            key={effectiveStream.id}
+            src={`https://www.youtube.com/embed/${effectiveStream.id}?autoplay=1&rel=0`}
             allow="autoplay; encrypted-media; fullscreen"
             allowFullScreen
             className="w-full h-full"
-            title={activeStream.title}
+            title={effectiveStream.title}
           />
         </div>
         <div className="absolute top-3 left-3 flex items-center gap-2">
-          {activeStream.isLive && (
+          {effectiveStream.isLive && (
             <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-xs font-semibold">
               <Wifi className="h-3 w-3" />
               LIVE
@@ -102,15 +102,15 @@ export const YoutubeChannel = ({ channelId }: Props) => {
           <Radio className="h-4 w-4 text-white" />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-white truncate">{activeStream.title}</p>
-          <p className="text-xs text-gray-400">{activeStream.channel}</p>
+          <p className="text-sm font-medium text-white truncate">{effectiveStream.title}</p>
+          <p className="text-xs text-gray-400">{effectiveStream.channel}</p>
         </div>
       </div>
 
       {/* Stream selector */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
         {streams.map((stream) => {
-          const isActive = activeStream.id === stream.id;
+          const isActive = effectiveStream.id === stream.id;
           return (
             <button
               key={stream.id}
