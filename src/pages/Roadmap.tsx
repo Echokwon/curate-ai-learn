@@ -196,7 +196,7 @@ const Roadmap = () => {
       </div>
 
       {/* Content Section - Compact */}
-      <div className="container-custom py-4 pb-8">
+      <div className="container-custom py-6 md:py-8 pb-12 md:pb-16">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as Video["difficulty"])}>
           <TabsList className="hidden">
             {difficultyOrder.map((diff) => (
