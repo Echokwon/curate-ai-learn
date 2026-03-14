@@ -58,11 +58,18 @@ interface Props {
 
 export const YoutubeChannel = ({ channelId }: Props) => {
   const streams = channelStreams[channelId] || [];
-  const [activeStream, setActiveStream] = useState<StreamItem>(streams[0]);
+  const [activeStream, setActiveStream] = useState<StreamItem | null>(null);
 
-  // Reset active stream when channel changes
-  if (!streams.find((s) => s.id === activeStream.id)) {
-    setActiveStream(streams[0]);
+  // Derive the effective stream: use activeStream if it belongs to current channel, otherwise first stream
+  const effectiveStream = streams.find((s) => s.id === activeStream?.id) ?? streams[0] ?? null;
+
+  // Sync state when effective stream differs
+  if (effectiveStream && effectiveStream.id !== activeStream?.id) {
+    setActiveStream(effectiveStream);
+  }
+
+  if (!effectiveStream) {
+    return <div className="text-gray-400 text-center py-12">콘텐츠가 없습니다.</div>;
   }
 
   return (
