@@ -1,7 +1,7 @@
-import { Radio, BookOpen, Brain, Cpu, Heart } from "lucide-react";
+import { TrendingUp, Code, Lightbulb, Brain, Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type ChannelId = "ai-briefing" | "edu-talk" | "focus" | "ai-life" | "healing";
+export type ChannelId = "ai-trend" | "ai-coding" | "ai-tips" | "focus" | "healing";
 
 interface Channel {
   id: ChannelId;
@@ -10,10 +10,10 @@ interface Channel {
 }
 
 const channels: Channel[] = [
-  { id: "ai-briefing", label: "AI 브리핑", icon: Radio },
-  { id: "edu-talk", label: "에듀 토크", icon: BookOpen },
+  { id: "ai-trend", label: "AI 트렌드", icon: TrendingUp },
+  { id: "ai-coding", label: "AI 코딩", icon: Code },
+  { id: "ai-tips", label: "AI 활용팁", icon: Lightbulb },
   { id: "focus", label: "집중 모드", icon: Brain },
-  { id: "ai-life", label: "AI 라이프", icon: Cpu },
   { id: "healing", label: "힐링 채널", icon: Heart },
 ];
 

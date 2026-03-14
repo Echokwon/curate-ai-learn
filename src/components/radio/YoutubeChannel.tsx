@@ -10,13 +10,29 @@ interface StreamItem {
 }
 
 const channelStreams: Record<string, StreamItem[]> = {
-  "ai-briefing": [
-    { id: "6QZ_qc75ihU", title: "24시간 뉴스 LIVE – 연합뉴스TV", channel: "연합뉴스TV", isLive: true },
-    { id: "Cjz-1FGmEhE", title: "24시간 뉴스 LIVE – YTN", channel: "YTN", isLive: true },
-    { id: "tcnWZQb-Q-o", title: "AI 빅딜! GPU 대전 – 삼프로TV", channel: "삼프로TV" },
-    { id: "f_yxK_Eopo0", title: "AI 트렌드 코리아 2026 – 회고부터 예고까지", channel: "윤자동" },
-    { id: "bTMs71I2vO8", title: "AI 바이브코딩 3대장 비교", channel: "노마드 코더" },
-    { id: "Rcg0L88rHq0", title: "생성형 AI가 창작을 하는 원리", channel: "안될과학" },
+  "ai-trend": [
+    { id: "tcnWZQb-Q-o", title: "AI 빅딜! GPU 대전 – 삼프로TV", channel: "티타임즈TV" },
+    { id: "f_yxK_Eopo0", title: "AI 트렌드 코리아 2026 – 회고부터 예고까지", channel: "티타임즈TV" },
+    { id: "Rcg0L88rHq0", title: "생성형 AI가 창작을 하는 원리", channel: "AI채널" },
+    { id: "2xL2sNUGK4o", title: "AI 에이전트 시대, 무엇이 달라지나?", channel: "티타임즈TV" },
+    { id: "dQw4w9WgXcQ", title: "2026 AI 산업 전망과 투자 트렌드", channel: "AI채널" },
+    { id: "L_Guz73e6fw", title: "AI가 바꾸는 미래 일자리 지도", channel: "티타임즈TV" },
+  ],
+  "ai-coding": [
+    { id: "bTMs71I2vO8", title: "AI 바이브코딩 3대장 비교", channel: "조코딩" },
+    { id: "jbTLGiRMOH0", title: "ChatGPT로 웹사이트 만들기 (완전 초보)", channel: "조코딩" },
+    { id: "WFjaNnBl8NE", title: "Cursor AI 완벽 가이드 – 코딩의 미래", channel: "조코딩" },
+    { id: "MIoszAMmzMk", title: "AI 코딩 에이전트 실전 비교", channel: "PCNAIS" },
+    { id: "S3EYqal-0sI", title: "비전공자를 위한 AI 프로그래밍 입문", channel: "PCNAIS" },
+    { id: "x2TgzJOROPc", title: "Claude AI로 앱 개발하기 A to Z", channel: "조코딩" },
+  ],
+  "ai-tips": [
+    { id: "wtvLe8MaRbI", title: "ChatGPT 200% 활용법 – 실전 프롬프트", channel: "감자나라AI" },
+    { id: "F6kSsgiLJbs", title: "AI로 유튜브 영상 자동 제작하기", channel: "감자나라AI" },
+    { id: "rST4BkXMsZI", title: "업무 자동화, AI로 하루 3시간 벌기", channel: "감자나라AI" },
+    { id: "QMjACYLBb10", title: "AI 이미지 생성 완벽 가이드", channel: "감자나라AI" },
+    { id: "1wbKSn0fxOo", title: "Notion AI + ChatGPT 생산성 조합", channel: "감자나라AI" },
+    { id: "pBjEB4pWBR0", title: "AI 번역 도구 비교 – 어떤 게 최고?", channel: "감자나라AI" },
   ],
   focus: [
     { id: "jfKfPfyJRdk", title: "lofi hip hop radio – beats to relax/study to", channel: "Lofi Girl", isLive: true },
