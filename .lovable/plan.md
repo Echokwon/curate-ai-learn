@@ -1,36 +1,45 @@
 
 
-# CMS 대시보드에 "유저 관리" 탭 추가
+## KAEC 라디오 페이지 리뉴얼 — 팟캐스트 스타일로 재구성
 
-## 개요
-기존 CMS 대시보드의 탭(영상/뉴스/가이드/실적/스폰서)에 "유저 관리" 탭을 추가하여 가입된 모든 유저 목록과 역할 관리 기능을 통합합니다. 이미 `UserManagement` 컴포넌트가 존재하므로 이를 활용합니다.
+### 채널 분석
 
-## 수정 파일
+제공된 5개 유튜브 채널 기반으로 새 카테고리를 구성합니다:
 
-### `src/pages/CmsDashboard.tsx`
-1. **mainTab 타입에 `"users"` 추가**: `"videos" | "news" | "records" | "sponsors" | "blog" | "users"`
-2. **TabsList를 6열로 변경**: `grid-cols-5` → `grid-cols-6`
-3. **새 TabsTrigger 추가**: `<Users />` 아이콘 + "유저 관리"
-4. **새 TabsContent 추가**: `<UserManagement />` 컴포넌트 렌더링
-5. **import 추가**: `Users` (lucide-react), `UserManagement` 컴포넌트
-6. **통계 카드에 유저 수 카드 추가**: profiles 테이블에서 총 유저 수를 조회하여 표시
+| 채널 | 콘텐츠 성격 |
+|------|------------|
+| 티타임즈TV (@TTimesTV) | AI/테크 뉴스, 트렌드 분석 |
+| 조코딩 (@jocoding) | AI 코딩 튜토리얼, 바이브코딩 |
+| PCNAIS (@PCNAIS) | AI 교육, 실습 콘텐츠 |
+| AI채널 (@AI-io3ik) | AI 뉴스, 리뷰 |
+| 감자나라AI (@감자나라ai) | AI 활용 팁, 실전 가이드 |
 
-### `src/components/admin/UserManagement.tsx`
-- 현재 컴포넌트는 이미 유저 목록 + 관리자 토글 기능을 갖추고 있어 그대로 활용
-- 가입일(`created_at`) 표시를 추가하여 더 유용한 정보 제공
-- 검색 기능 추가 (이름으로 유저 필터링)
-- profiles 쿼리에 `created_at` 필드 추가
+### 새 채널 구성 (5개)
 
-## 구현 상세
+```text
+기존: AI 브리핑 | 에듀 토크 | 집중 모드 | AI 라이프 | 힐링 채널
+변경: AI 트렌드 | AI 코딩   | AI 활용팁 | 집중 모드 | 힐링 채널
+```
 
-### CmsDashboard 변경사항
-- `Users` 아이콘을 lucide-react에서 import
-- `UserManagement`를 `@/components/admin/UserManagement`에서 import
-- TabsList 6열 그리드, 마지막에 "유저 관리" 탭
-- TabsContent에서 `<UserManagement />` 렌더
+1. **AI 트렌드** — 티타임즈TV, AI채널 (뉴스/트렌드 분석)
+2. **AI 코딩** — 조코딩, PCNAIS (코딩/개발 튜토리얼)
+3. **AI 활용팁** — 감자나라AI (실전 AI 활용)
+4. **집중 모드** — 기존 유지 (로파이, 재즈 등)
+5. **힐링 채널** — 기존 유지 (자연소리, 명상)
 
-### UserManagement 개선사항
-- 검색 Input 추가 (display_name 기준 필터)
-- 각 유저 카드에 가입일 표시 (`created_at` from profiles)
-- 전체 유저 수 / 관리자 수 상단 요약 표시
+### 수정 파일
+
+| 파일 | 작업 |
+|------|------|
+| `src/components/radio/RadioChannelTabs.tsx` | ChannelId 타입 변경, 탭 라벨/아이콘 업데이트 |
+| `src/components/radio/YoutubeChannel.tsx` | ai-briefing 제거, 새 3개 채널(ai-trend, ai-coding, ai-tips) 영상 데이터 추가 |
+| `src/pages/Radio.tsx` | PodcastChannel 제거, 모든 채널을 YoutubeChannel로 통일, 시간 배너 텍스트 업데이트 |
+| `src/components/radio/PodcastChannel.tsx` | 더 이상 사용하지 않으므로 삭제 가능 (또는 유지) |
+
+### 주요 변경 사항
+
+- **ChannelId 타입**: `"ai-trend" | "ai-coding" | "ai-tips" | "focus" | "healing"`
+- **모든 채널이 YouTube 임베드 방식** — RSS 팟캐스트 채널 제거, 통일된 팟캐스트 스타일 UI
+- **각 채널별 6개 대표 영상** 하드코딩 (해당 유튜브 채널의 인기/대표 영상 ID 사용)
+- 시간대별 배너도 새 채널명에 맞게 업데이트
 
