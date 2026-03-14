@@ -3,16 +3,12 @@ import { Helmet } from "react-helmet-async";
 import { Layout } from "@/components/layout/Layout";
 import { RadioChannelTabs, type ChannelId } from "@/components/radio/RadioChannelTabs";
 import { YoutubeChannel } from "@/components/radio/YoutubeChannel";
-import { PodcastChannel } from "@/components/radio/PodcastChannel";
 import { Radio, Sparkles } from "lucide-react";
-
-const youtubeChannels: ChannelId[] = ["ai-briefing", "focus", "healing"];
-const podcastChannels: ChannelId[] = ["edu-talk", "ai-life"];
 
 const getTimeBanner = () => {
   const h = new Date().getHours();
   if (h >= 6 && h < 12)
-    return { text: "AI 브리핑으로 하루를 시작하세요 ☀️", channel: "ai-briefing" as ChannelId };
+    return { text: "AI 트렌드로 하루를 시작하세요 ☀️", channel: "ai-trend" as ChannelId };
   if (h >= 12 && h < 18)
     return { text: "집중 모드로 생산성을 높여보세요 🎯", channel: "focus" as ChannelId };
   return { text: "힐링 채널로 하루를 마무리하세요 🌙", channel: "healing" as ChannelId };
@@ -26,7 +22,7 @@ const Radio_Page = () => {
     <Layout>
       <Helmet>
         <title>KAEC 라디오 - AI 오디오 콘텐츠 허브 | 한국AI에듀센터</title>
-        <meta name="description" content="AI 브리핑, 교육 팟캐스트, 집중 음악, 힐링 사운드를 한곳에서. KAEC 라디오로 AI 학습을 더 풍요롭게." />
+        <meta name="description" content="AI 트렌드, 코딩 튜토리얼, 활용팁, 집중 음악, 힐링 사운드를 한곳에서. KAEC 라디오로 AI 학습을 더 풍요롭게." />
       </Helmet>
 
       <div className="min-h-screen" style={{ background: "#0f1117" }}>
@@ -62,12 +58,7 @@ const Radio_Page = () => {
 
         {/* Content */}
         <div className="container-kaec pb-24">
-          {youtubeChannels.includes(activeChannel) && (
-            <YoutubeChannel channelId={activeChannel} />
-          )}
-          {podcastChannels.includes(activeChannel) && (
-            <PodcastChannel channelId={activeChannel} />
-          )}
+          <YoutubeChannel channelId={activeChannel} />
         </div>
       </div>
     </Layout>
