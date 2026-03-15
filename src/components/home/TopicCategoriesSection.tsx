@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 const topics = [
   { icon: Lightbulb, label: "AI 기초", query: "purpose=학습", isNew: false },
   { icon: MessageSquare, label: "챗봇 활용", query: "tool=ChatGPT", isNew: false },
-  { icon: Baby, label: "부모를 위한 AI", query: "purpose=학습&job=학생", isNew: true },
+  { icon: Baby, label: "부모를 위한 AI", query: "job=부모/아이", isNew: true },
   { icon: ImageIcon, label: "이미지/영상 생성", query: "tool=이미지AI&tool=영상AI", isNew: false },
   { icon: Briefcase, label: "업무 활용", query: "purpose=업무", isNew: false },
   { icon: GraduationCap, label: "교육 활용", query: "job=교육자", isNew: false },

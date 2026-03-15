@@ -17,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 type PurposeTag = "업무" | "돈벌기" | "학습" | "취미";
-type JobTag = "직장인" | "자영업" | "교육자" | "학생" | "프리랜서";
+type JobTag = "직장인" | "자영업" | "교육자" | "학생" | "프리랜서" | "부모/아이";
 type ToolTag = "ChatGPT" | "자동화" | "영상AI" | "이미지AI" | "업무툴" | "노션" | "엑셀" | "프롬프트";
 
 const difficulties: Video["difficulty"][] = ["입문", "기초", "실전", "심화"];

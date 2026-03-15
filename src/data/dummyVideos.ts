@@ -1,7 +1,7 @@
 export type Difficulty = "입문" | "기초" | "실전" | "심화";
 
 export type PurposeTag = "업무" | "돈벌기" | "학습" | "취미";
-export type JobTag = "직장인" | "자영업" | "교육자" | "학생" | "프리랜서";
+export type JobTag = "직장인" | "자영업" | "교육자" | "학생" | "프리랜서" | "부모/아이";
 export type ToolTag = "ChatGPT" | "자동화" | "영상AI" | "이미지AI" | "업무툴" | "노션" | "엑셀" | "프롬프트";
 
 export interface Video {

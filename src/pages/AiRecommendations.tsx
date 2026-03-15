@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select";
 
 const difficulties = ["입문", "기초", "실전", "심화"] as const;
-const purposes = ["업무", "학습", "돈", "취미"] as const;
+const purposes = ["업무", "학습", "돈", "취미", "부모/아이"] as const;
 const tools = ["ChatGPT", "Claude", "Gemini", "Midjourney", "Runway", "Notion AI", "Cursor"] as const;
 
 // 일반 사용자용 툴 필터
