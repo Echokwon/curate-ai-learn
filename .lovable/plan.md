@@ -1,36 +1,70 @@
 
 
-# CMS 대시보드에 "유저 관리" 탭 추가
+## 메인페이지 프리미엄 디자인 리뉴얼 계획
 
-## 개요
-기존 CMS 대시보드의 탭(영상/뉴스/가이드/실적/스폰서)에 "유저 관리" 탭을 추가하여 가입된 모든 유저 목록과 역할 관리 기능을 통합합니다. 이미 `UserManagement` 컴포넌트가 존재하므로 이를 활용합니다.
+현재 메인페이지는 기능적으로는 충분하지만, 섹션 간 시각적 차별화가 부족하고 전체적으로 단조로운 느낌입니다. 다음과 같이 고급스러운 디자인으로 업그레이드하겠습니다.
 
-## 수정 파일
+---
 
-### `src/pages/CmsDashboard.tsx`
-1. **mainTab 타입에 `"users"` 추가**: `"videos" | "news" | "records" | "sponsors" | "blog" | "users"`
-2. **TabsList를 6열로 변경**: `grid-cols-5` → `grid-cols-6`
-3. **새 TabsTrigger 추가**: `<Users />` 아이콘 + "유저 관리"
-4. **새 TabsContent 추가**: `<UserManagement />` 컴포넌트 렌더링
-5. **import 추가**: `Users` (lucide-react), `UserManagement` 컴포넌트
-6. **통계 카드에 유저 수 카드 추가**: profiles 테이블에서 총 유저 수를 조회하여 표시
+### 1. Hero Section — 글래스모피즘 + 애니메이션 배경
 
-### `src/components/admin/UserManagement.tsx`
-- 현재 컴포넌트는 이미 유저 목록 + 관리자 토글 기능을 갖추고 있어 그대로 활용
-- 가입일(`created_at`) 표시를 추가하여 더 유용한 정보 제공
-- 검색 기능 추가 (이름으로 유저 필터링)
-- profiles 쿼리에 `created_at` 필드 추가
+- 현재의 단순 SVG 패턴 대신 **animated gradient orbs** (부드럽게 움직이는 그라데이션 원)을 배경에 추가
+- 레벨 선택 카드에 **glassmorphism** 효과 적용 (backdrop-blur, 반투명 배경, 미세한 border)
+- 타이틀에 **gradient text** 효과 (amber → mint 그라데이션)
+- CTA 버튼에 **glow 효과** 추가
 
-## 구현 상세
+### 2. ValueCardsSection — 아이콘 카드 고급화
 
-### CmsDashboard 변경사항
-- `Users` 아이콘을 lucide-react에서 import
-- `UserManagement`를 `@/components/admin/UserManagement`에서 import
-- TabsList 6열 그리드, 마지막에 "유저 관리" 탭
-- TabsContent에서 `<UserManagement />` 렌더
+- 카드에 hover 시 **gradient border** 애니메이션 적용
+- 아이콘 배경을 **gradient circle**로 변경
+- 전체 섹션에 미세한 **dot grid 패턴** 배경 추가
 
-### UserManagement 개선사항
-- 검색 Input 추가 (display_name 기준 필터)
-- 각 유저 카드에 가입일 표시 (`created_at` from profiles)
-- 전체 유저 수 / 관리자 수 상단 요약 표시
+### 3. UserTypeSection — 인터랙티브 카드
+
+- 카드에 **좌측 컬러 액센트 바** 추가
+- hover 시 카드가 살짝 기울어지는 **subtle tilt** 효과
+- 아이콘에 **pulse 애니메이션** 추가
+
+### 4. TopicCategoriesSection — 모던 그리드
+
+- 카드에 **gradient overlay on hover** 적용
+- NEW 뱃지에 **pulse glow** 애니메이션 추가
+
+### 5. StatsCounter — 다크 글래스모피즘
+
+- 현재 단색 배경 대신 **gradient + blur** 배경
+- 각 수치에 **ring/circle progress** 느낌의 장식 추가
+- 숫자에 **gradient color** 적용
+
+### 6. PartnerLogosSection — 세련된 스크롤
+
+- 현재 텍스트 박스 대신 **frosted glass 카드** 스타일
+- 양쪽에 **fade-out gradient mask** 추가로 자연스러운 무한 스크롤
+
+### 7. NewsletterSection — CTA 강조
+
+- **gradient border card** 로 감싸기
+- 배경에 미세한 **radial gradient glow** 추가
+
+### 8. 공통 추가 사항
+
+- 새로운 CSS keyframes: `float`, `pulse-glow`, `gradient-shift` 애니메이션
+- 섹션 간 **subtle divider** (gradient line 또는 wave SVG)
+- 전체적으로 **더 넉넉한 패딩**과 여백
+
+---
+
+### 변경 파일
+
+| 파일 | 변경 내용 |
+|------|-----------|
+| `src/index.css` | 새 애니메이션 keyframes, 글래스모피즘 유틸리티 클래스 추가 |
+| `src/components/home/HeroSection.tsx` | animated orbs 배경, glassmorphism 카드, gradient text |
+| `src/components/home/ValueCardsSection.tsx` | gradient border 카드, 개선된 아이콘 스타일 |
+| `src/components/home/UserTypeSection.tsx` | 액센트 바, 개선된 hover 효과 |
+| `src/components/home/TopicCategoriesSection.tsx` | hover gradient, NEW 뱃지 애니메이션 |
+| `src/components/home/StatsCounter.tsx` | gradient 배경, 장식 요소 |
+| `src/components/home/PartnerLogosSection.tsx` | frosted glass 카드, fade mask |
+| `src/components/home/NewsletterSection.tsx` | gradient border card, glow 배경 |
+| `tailwind.config.ts` | 새 애니메이션 등록 |
 
