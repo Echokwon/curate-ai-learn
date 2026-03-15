@@ -33,6 +33,8 @@ const VideoEdit = () => {
   const queryClient = useQueryClient();
   const { data: video, isLoading } = useVideo(id || "");
 
+  const jobTagOptions = ["직장인", "자영업", "교육자", "학생", "프리랜서", "부모/아이"];
+
   const [formData, setFormData] = useState({
     title: "",
     youtubeUrl: "",
@@ -43,6 +45,7 @@ const VideoEdit = () => {
     kaecCommentary: "",
     toolTags: [] as string[],
     purposeTags: [] as string[],
+    jobTags: [] as string[],
   });
   const [isSaving, setIsSaving] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);

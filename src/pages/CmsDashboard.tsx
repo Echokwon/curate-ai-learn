@@ -525,6 +525,54 @@ const CmsDashboard = () => {
                             </SelectContent>
                           </Select>
                         </div>
+
+                        <div>
+                          <Label>직업 태그</Label>
+                          <div className="flex flex-wrap gap-2 mt-1">
+                            {jobTagOptions.map((tag) => (
+                              <Button
+                                key={tag}
+                                type="button"
+                                variant={newVideo.jobTags.includes(tag) ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => {
+                                  setNewVideo((prev) => ({
+                                    ...prev,
+                                    jobTags: prev.jobTags.includes(tag)
+                                      ? prev.jobTags.filter((t) => t !== tag)
+                                      : [...prev.jobTags, tag],
+                                  }));
+                                }}
+                              >
+                                {tag}
+                              </Button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label>목적 태그</Label>
+                          <div className="flex flex-wrap gap-2 mt-1">
+                            {purposeTagOptions.map((tag) => (
+                              <Button
+                                key={tag}
+                                type="button"
+                                variant={newVideo.purposeTags.includes(tag) ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => {
+                                  setNewVideo((prev) => ({
+                                    ...prev,
+                                    purposeTags: prev.purposeTags.includes(tag)
+                                      ? prev.purposeTags.filter((t) => t !== tag)
+                                      : [...prev.purposeTags, tag],
+                                  }));
+                                }}
+                              >
+                                {tag}
+                              </Button>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                       <DialogFooter>
                         <DialogClose asChild>
