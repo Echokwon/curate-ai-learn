@@ -83,6 +83,9 @@ const CmsDashboard = () => {
   const [sortField, setSortField] = useState<SortField>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
+  const jobTagOptions = ["직장인", "자영업", "교육자", "학생", "프리랜서", "부모/아이"];
+  const purposeTagOptions = ["업무", "학습", "돈", "취미"];
+
   const [newVideo, setNewVideo] = useState({
     youtubeUrl: "",
     title: "",
@@ -90,6 +93,8 @@ const CmsDashboard = () => {
     duration: "",
     durationSeconds: 0,
     difficulty: "입문" as Video["difficulty"],
+    jobTags: [] as string[],
+    purposeTags: [] as string[],
   });
   const [metadataFetched, setMetadataFetched] = useState(false);
 
