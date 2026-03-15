@@ -271,10 +271,6 @@ const CmsDashboard = () => {
         difficulty: "입문" as Video["difficulty"],
         jobTags: [],
         purposeTags: [],
-        channelName: "",
-        duration: "",
-        durationSeconds: 0,
-        difficulty: "입문",
       });
       setMetadataFetched(false);
     } catch (error) {
