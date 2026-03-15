@@ -362,6 +362,29 @@ const VideoEdit = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
+                    <Label>직업 태그</Label>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {jobTagOptions.map((tag) => (
+                        <Button
+                          key={tag}
+                          variant={formData.jobTags.includes(tag) ? "default" : "outline"}
+                          size="sm"
+                          onClick={() => {
+                            setFormData((prev) => ({
+                              ...prev,
+                              jobTags: prev.jobTags.includes(tag)
+                                ? prev.jobTags.filter((t) => t !== tag)
+                                : [...prev.jobTags, tag],
+                            }));
+                          }}
+                        >
+                          {tag}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
                     <Label>도구 태그</Label>
                     <div className="flex flex-wrap gap-2 mb-2">
                       {formData.toolTags.map((tag, i) => (
