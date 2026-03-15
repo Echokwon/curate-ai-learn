@@ -250,8 +250,8 @@ const CmsDashboard = () => {
         summary: "",
         kaec_commentary: "",
         tool_tags: [],
-        purpose_tags: [],
-        job_tags: [],
+        purpose_tags: newVideo.purposeTags,
+        job_tags: newVideo.jobTags,
       });
 
       if (error) throw error;
