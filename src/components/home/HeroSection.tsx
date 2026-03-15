@@ -58,20 +58,20 @@ export const HeroSection = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
-          <Link
-            to="/ai-assessment"
+          <a
+            href="/ai-assessment.html"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-primary-foreground font-bold text-sm md:text-base hover:bg-accent/90 transition-all hover:scale-105 shadow-xl"
           >
             🧠 AI 활용 능력 테스트
             <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            to="/ai-explainer"
+          </a>
+          <a
+            href="/ai-explainer.html"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 text-white font-bold text-sm md:text-base hover:bg-white/20 transition-all border border-white/20"
           >
             🖥️ AI란 무엇인가?
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </a>
         </div>
 
         <p className="text-xs text-white/50">
