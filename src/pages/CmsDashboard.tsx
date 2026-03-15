@@ -83,6 +83,9 @@ const CmsDashboard = () => {
   const [sortField, setSortField] = useState<SortField>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
+  const jobTagOptions = ["직장인", "자영업", "교육자", "학생", "프리랜서", "부모/아이"];
+  const purposeTagOptions = ["업무", "학습", "돈", "취미"];
+
   const [newVideo, setNewVideo] = useState({
     youtubeUrl: "",
     title: "",
@@ -90,6 +93,8 @@ const CmsDashboard = () => {
     duration: "",
     durationSeconds: 0,
     difficulty: "입문" as Video["difficulty"],
+    jobTags: [] as string[],
+    purposeTags: [] as string[],
   });
   const [metadataFetched, setMetadataFetched] = useState(false);
 
@@ -245,8 +250,8 @@ const CmsDashboard = () => {
         summary: "",
         kaec_commentary: "",
         tool_tags: [],
-        purpose_tags: [],
-        job_tags: [],
+        purpose_tags: newVideo.purposeTags,
+        job_tags: newVideo.jobTags,
       });
 
       if (error) throw error;
@@ -263,7 +268,9 @@ const CmsDashboard = () => {
         channelName: "",
         duration: "",
         durationSeconds: 0,
-        difficulty: "입문",
+        difficulty: "입문" as Video["difficulty"],
+        jobTags: [],
+        purposeTags: [],
       });
       setMetadataFetched(false);
     } catch (error) {
@@ -517,6 +524,54 @@ const CmsDashboard = () => {
                               ))}
                             </SelectContent>
                           </Select>
+                        </div>
+
+                        <div>
+                          <Label>직업 태그</Label>
+                          <div className="flex flex-wrap gap-2 mt-1">
+                            {jobTagOptions.map((tag) => (
+                              <Button
+                                key={tag}
+                                type="button"
+                                variant={newVideo.jobTags.includes(tag) ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => {
+                                  setNewVideo((prev) => ({
+                                    ...prev,
+                                    jobTags: prev.jobTags.includes(tag)
+                                      ? prev.jobTags.filter((t) => t !== tag)
+                                      : [...prev.jobTags, tag],
+                                  }));
+                                }}
+                              >
+                                {tag}
+                              </Button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label>목적 태그</Label>
+                          <div className="flex flex-wrap gap-2 mt-1">
+                            {purposeTagOptions.map((tag) => (
+                              <Button
+                                key={tag}
+                                type="button"
+                                variant={newVideo.purposeTags.includes(tag) ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => {
+                                  setNewVideo((prev) => ({
+                                    ...prev,
+                                    purposeTags: prev.purposeTags.includes(tag)
+                                      ? prev.purposeTags.filter((t) => t !== tag)
+                                      : [...prev.purposeTags, tag],
+                                  }));
+                                }}
+                              >
+                                {tag}
+                              </Button>
+                            ))}
+                          </div>
                         </div>
                       </div>
                       <DialogFooter>

@@ -33,6 +33,8 @@ const VideoEdit = () => {
   const queryClient = useQueryClient();
   const { data: video, isLoading } = useVideo(id || "");
 
+  const jobTagOptions = ["직장인", "자영업", "교육자", "학생", "프리랜서", "부모/아이"];
+
   const [formData, setFormData] = useState({
     title: "",
     youtubeUrl: "",
@@ -43,6 +45,7 @@ const VideoEdit = () => {
     kaecCommentary: "",
     toolTags: [] as string[],
     purposeTags: [] as string[],
+    jobTags: [] as string[],
   });
   const [isSaving, setIsSaving] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -61,6 +64,7 @@ const VideoEdit = () => {
         kaecCommentary: video.kaecCommentary,
         toolTags: video.toolTags,
         purposeTags: video.purposeTags,
+        jobTags: video.jobTags,
       });
     }
   }, [video]);
@@ -146,6 +150,7 @@ const VideoEdit = () => {
           kaec_commentary: formData.kaecCommentary,
           tool_tags: formData.toolTags,
           purpose_tags: formData.purposeTags,
+          job_tags: formData.jobTags,
           thumbnail_url: thumbnailUrl,
         })
         .eq("id", id);
@@ -356,6 +361,29 @@ const VideoEdit = () => {
                   <CardTitle>태그</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
+                  <div>
+                    <Label>직업 태그</Label>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {jobTagOptions.map((tag) => (
+                        <Button
+                          key={tag}
+                          variant={formData.jobTags.includes(tag) ? "default" : "outline"}
+                          size="sm"
+                          onClick={() => {
+                            setFormData((prev) => ({
+                              ...prev,
+                              jobTags: prev.jobTags.includes(tag)
+                                ? prev.jobTags.filter((t) => t !== tag)
+                                : [...prev.jobTags, tag],
+                            }));
+                          }}
+                        >
+                          {tag}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
                   <div>
                     <Label>도구 태그</Label>
                     <div className="flex flex-wrap gap-2 mb-2">
