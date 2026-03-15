@@ -10,19 +10,20 @@ import {
 import { Badge } from "@/components/ui/badge";
 
 const topics = [
-  { icon: Lightbulb, label: "AI 기초", query: "purpose=학습", isNew: false },
-  { icon: MessageSquare, label: "챗봇 활용", query: "tool=ChatGPT", isNew: false },
-  { icon: Baby, label: "부모를 위한 AI", query: "job=부모/아이", isNew: true },
-  { icon: ImageIcon, label: "이미지/영상 생성", query: "tool=이미지AI&tool=영상AI", isNew: false },
-  { icon: Briefcase, label: "업무 활용", query: "purpose=업무", isNew: false },
-  { icon: GraduationCap, label: "교육 활용", query: "job=교육자", isNew: false },
+  { icon: Lightbulb, label: "AI 기초", query: "purpose=학습", isNew: false, gradient: "from-amber-500 to-orange-500" },
+  { icon: MessageSquare, label: "챗봇 활용", query: "tool=ChatGPT", isNew: false, gradient: "from-blue-500 to-indigo-500" },
+  { icon: Baby, label: "부모를 위한 AI", query: "job=부모/아이", isNew: true, gradient: "from-pink-500 to-rose-500" },
+  { icon: ImageIcon, label: "이미지/영상 생성", query: "tool=이미지AI&tool=영상AI", isNew: false, gradient: "from-purple-500 to-violet-500" },
+  { icon: Briefcase, label: "업무 활용", query: "purpose=업무", isNew: false, gradient: "from-emerald-500 to-teal-500" },
+  { icon: GraduationCap, label: "교육 활용", query: "job=교육자", isNew: false, gradient: "from-cyan-500 to-blue-500" },
 ];
 
 export const TopicCategoriesSection = () => {
   return (
-    <section className="py-10 md:py-14 bg-secondary/30">
+    <section className="relative py-12 md:py-16 bg-secondary/30">
+      <div className="absolute top-0 left-0 right-0 section-divider" />
       <div className="container-kaec">
-        <div className="flex items-end justify-between mb-8">
+        <div className="flex items-end justify-between mb-10">
           <div>
             <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2">
               주제별 콘텐츠 탐색
@@ -45,19 +46,19 @@ export const TopicCategoriesSection = () => {
               <Link
                 key={topic.label}
                 to={`/categories?${topic.query}`}
-                className={`group relative flex flex-col items-center gap-2 p-4 md:p-5 rounded-xl border bg-card hover:shadow-md transition-all duration-200 ${
+                className={`gradient-border-card group relative flex flex-col items-center gap-3 p-5 md:p-6 rounded-xl border bg-card hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 ${
                   topic.isNew
-                    ? "border-accent shadow-sm hover:border-accent/70"
-                    : "border-border hover:border-accent/50"
+                    ? "border-accent/50 shadow-sm"
+                    : "border-border"
                 }`}
               >
                 {topic.isNew && (
-                  <Badge className="absolute -top-2 -right-2 bg-accent text-primary-foreground text-[10px] px-1.5 py-0.5">
+                  <Badge className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-[10px] px-2 py-0.5 animate-pulse-glow">
                     NEW
                   </Badge>
                 )}
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                  <Icon className="w-5 h-5 text-primary group-hover:text-accent transition-colors" />
+                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${topic.gradient} flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-md`}>
+                  <Icon className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-sm font-medium text-foreground text-center">
                   {topic.label}

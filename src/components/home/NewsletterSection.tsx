@@ -35,13 +35,19 @@ export const NewsletterSection = () => {
   };
 
   return (
-    <section id="newsletter" className="py-12 md:py-16 bg-background">
-      <div className="container-kaec">
-        <div className="max-w-2xl mx-auto text-center">
+    <section id="newsletter" className="relative py-14 md:py-20 bg-background overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 section-divider" />
+      {/* Radial glow */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="w-[600px] h-[400px] rounded-full bg-accent/5 blur-[100px]" />
+      </div>
+
+      <div className="container-kaec relative">
+        <div className="gradient-border-card max-w-2xl mx-auto bg-card rounded-2xl p-8 md:p-12 border border-border text-center">
           {/* Icon */}
           <div className="flex justify-center mb-6">
-            <div className="h-14 w-14 rounded-2xl bg-accent/10 flex items-center justify-center">
-              <Mail className="h-7 w-7 text-accent" />
+            <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-accent to-emerald-400 flex items-center justify-center shadow-lg">
+              <Mail className="h-7 w-7 text-white" />
             </div>
           </div>
 
@@ -68,7 +74,7 @@ export const NewsletterSection = () => {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-accent text-accent-foreground hover:bg-accent/90"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg"
             >
               {isSubmitting ? "신청 중..." : "무료 구독"}
             </Button>

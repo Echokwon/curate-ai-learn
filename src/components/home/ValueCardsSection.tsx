@@ -8,6 +8,7 @@ const values = [
     description: "AI 활용 능력을 테스트해보세요",
     href: "/ai-assessment.html",
     external: true,
+    gradient: "from-violet-500 to-purple-600",
   },
   {
     icon: BookOpen,
@@ -15,6 +16,7 @@ const values = [
     description: "수준별 체계적 AI 학습 가이드",
     href: "/roadmap",
     external: false,
+    gradient: "from-blue-500 to-cyan-500",
   },
   {
     icon: Wrench,
@@ -22,6 +24,7 @@ const values = [
     description: "실무에 바로 쓰는 AI 도구 소개",
     href: "/ai-tools-guide",
     external: false,
+    gradient: "from-amber-500 to-orange-500",
   },
   {
     icon: Gamepad2,
@@ -29,28 +32,32 @@ const values = [
     description: "AI를 직접 써보는 플레이그라운드",
     href: "/ai-playground",
     external: false,
+    gradient: "from-emerald-500 to-teal-500",
   },
 ];
 
 export const ValueCardsSection = () => {
   return (
-    <section className="py-10 md:py-14 bg-background">
+    <section className="relative py-12 md:py-16 bg-background">
+      {/* Section Divider */}
+      <div className="absolute top-0 left-0 right-0 section-divider" />
+      
       <div className="container-kaec">
-        <h2 className="text-center text-xl md:text-2xl font-bold text-foreground mb-8">
+        <h2 className="text-center text-xl md:text-2xl font-bold text-foreground mb-10">
           이 사이트에서 할 수 있는 것
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {values.map((item) => {
             const Icon = item.icon;
             const content = (
-              <div className="group flex flex-col items-center text-center p-5 md:p-6 rounded-xl border border-border bg-card hover:border-accent/50 hover:shadow-lg transition-all duration-200 cursor-pointer">
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-3 group-hover:bg-accent/20 transition-colors">
-                  <Icon className="w-6 h-6 text-accent" />
+              <div className="gradient-border-card group flex flex-col items-center text-center p-6 md:p-7 rounded-xl bg-card hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-1 border border-border">
+                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.gradient} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  <Icon className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="font-semibold text-foreground text-sm md:text-base mb-1">
+                <h3 className="font-semibold text-foreground text-sm md:text-base mb-1.5">
                   {item.title}
                 </h3>
-                <p className="text-xs md:text-sm text-muted-foreground">
+                <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
                   {item.description}
                 </p>
               </div>
