@@ -150,6 +150,7 @@ const VideoEdit = () => {
           kaec_commentary: formData.kaecCommentary,
           tool_tags: formData.toolTags,
           purpose_tags: formData.purposeTags,
+          job_tags: formData.jobTags,
           thumbnail_url: thumbnailUrl,
         })
         .eq("id", id);
