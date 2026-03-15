@@ -22,7 +22,7 @@ const userTypes = [
     icon: Baby,
     label: "아이 교육에 AI 활용하고 싶어요",
     description: "부모와 아이를 위한 AI 콘텐츠",
-    to: "/categories?purpose=학습&job=학생",
+    to: "/categories?job=부모/아이",
     color: "text-pink-500",
     bgColor: "bg-pink-500/10",
   },
