@@ -1,5 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { HeroSection } from "@/components/home/HeroSection";
+import { ValueCardsSection } from "@/components/home/ValueCardsSection";
 import { UserTypeSection } from "@/components/home/UserTypeSection";
 import { TopicCategoriesSection } from "@/components/home/TopicCategoriesSection";
 import { TopVideosSection } from "@/components/home/TopVideosSection";
@@ -16,6 +17,7 @@ const Index = () => {
   return (
     <Layout>
       <HeroSection />
+      <ValueCardsSection />
       <UserTypeSection />
       <TopicCategoriesSection />
       <TopVideosSection />
