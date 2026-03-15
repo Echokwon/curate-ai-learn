@@ -64,6 +64,7 @@ const VideoEdit = () => {
         kaecCommentary: video.kaecCommentary,
         toolTags: video.toolTags,
         purposeTags: video.purposeTags,
+        jobTags: video.jobTags,
       });
     }
   }, [video]);
