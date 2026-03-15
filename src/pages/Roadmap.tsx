@@ -90,6 +90,20 @@ const DifficultyTabContent = ({ difficulty, onNextTab, isLast }: DifficultyTabCo
                 </span>
               )}
             </div>
+            {user && videos.length > 0 && (
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
+                  <span>학습 진도</span>
+                  <span className="font-medium text-primary">{Math.round((completedCount / videos.length) * 100)}%</span>
+                </div>
+                <div className="h-2 bg-muted rounded-full overflow-hidden">
+                  <div
+                    className={cn("h-full rounded-full transition-all duration-500", getDifficultyColor(difficulty))}
+                    style={{ width: `${(completedCount / videos.length) * 100}%` }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
