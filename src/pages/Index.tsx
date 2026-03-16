@@ -8,7 +8,6 @@ import { NewsSummarySection } from "@/components/home/NewsSummarySection";
 import { ContinueWatchingSection } from "@/components/home/ContinueWatchingSection";
 import { StatsCounter } from "@/components/home/StatsCounter";
 import { PartnerLogosSection } from "@/components/home/PartnerLogosSection";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { usePageTracking } from "@/hooks/useAnalytics";
 
 const Index = () => {
