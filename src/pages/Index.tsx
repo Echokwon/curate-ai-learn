@@ -24,7 +24,6 @@ const Index = () => {
       <ContinueWatchingSection />
       <StatsCounter />
       <PartnerLogosSection />
-      <NewsletterSection />
     </Layout>
   );
 };
