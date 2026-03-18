@@ -10,7 +10,7 @@ const levels = [
 
 export const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden gradient-navy py-20 md:py-28">
+    <section className="relative overflow-hidden gradient-navy py-12 md:py-16">
       {/* Animated Gradient Orbs */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -left-40 w-80 h-80 rounded-full bg-accent/20 blur-[100px] animate-float" />
