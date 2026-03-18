@@ -38,7 +38,7 @@ export const HeroSection = () => {
           </span>
         </h1>
 
-        <p className="text-base md:text-lg text-white/60 max-w-xl mx-auto mb-12">
+        <p className="text-base md:text-lg text-white/60 max-w-xl mx-auto mb-8">
           초보자부터 실무자까지, 내 수준에 맞는 AI 학습을 시작하세요.
         </p>
 
