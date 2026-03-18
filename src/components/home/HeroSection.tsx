@@ -10,7 +10,7 @@ const levels = [
 
 export const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden gradient-navy py-12 md:py-16">
+    <section className="relative overflow-hidden gradient-navy py-8 md:py-12">
       {/* Animated Gradient Orbs */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -left-40 w-80 h-80 rounded-full bg-accent/20 blur-[100px] animate-float" />
@@ -25,12 +25,12 @@ export const HeroSection = () => {
 
       <div className="container-kaec relative text-center">
         {/* Tags */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-amber-300/90 text-xs md:text-sm mb-6 tracking-wide">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-amber-300/90 text-xs md:text-sm mb-4 tracking-wide">
           <Sparkles className="w-3.5 h-3.5" />
           AI 교육 · 체험 · 도구 가이드 · 실무 활용 · 컨설팅
         </div>
 
-        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-3 leading-tight">
           AI를 배우고, 체험하고,
           <br />
           <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 bg-clip-text text-transparent animate-gradient-shift" style={{ backgroundSize: '200% auto' }}>
@@ -38,13 +38,13 @@ export const HeroSection = () => {
           </span>
         </h1>
 
-        <p className="text-base md:text-lg text-white/60 max-w-xl mx-auto mb-12">
+        <p className="text-base md:text-lg text-white/60 max-w-xl mx-auto mb-8">
           초보자부터 실무자까지, 내 수준에 맞는 AI 학습을 시작하세요.
         </p>
 
         {/* Level Cards — Glassmorphism */}
-        <div className="mb-10">
-          <h2 className="text-lg md:text-xl font-bold text-white/90 mb-6">
+        <div className="mb-6">
+          <h2 className="text-lg md:text-xl font-bold text-white/90 mb-4">
             내 수준을 선택하세요
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-2xl mx-auto">
@@ -65,7 +65,7 @@ export const HeroSection = () => {
         </div>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-3">
           <a
             href="/ai-assessment.html"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-accent-foreground font-bold text-sm md:text-base hover:bg-accent/90 transition-all hover:scale-105 shadow-[0_4px_24px_hsl(var(--accent)/0.4)] animate-pulse-glow"
