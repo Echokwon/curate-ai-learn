@@ -65,7 +65,7 @@ export const HeroSection = () => {
         </div>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-3">
           <a
             href="/ai-assessment.html"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-accent-foreground font-bold text-sm md:text-base hover:bg-accent/90 transition-all hover:scale-105 shadow-[0_4px_24px_hsl(var(--accent)/0.4)] animate-pulse-glow"
