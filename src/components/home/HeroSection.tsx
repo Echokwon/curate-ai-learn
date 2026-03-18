@@ -43,8 +43,8 @@ export const HeroSection = () => {
         </p>
 
         {/* Level Cards — Glassmorphism */}
-        <div className="mb-10">
-          <h2 className="text-lg md:text-xl font-bold text-white/90 mb-6">
+        <div className="mb-6">
+          <h2 className="text-lg md:text-xl font-bold text-white/90 mb-4">
             내 수준을 선택하세요
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-2xl mx-auto">
