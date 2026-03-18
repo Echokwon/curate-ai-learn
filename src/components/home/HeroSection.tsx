@@ -25,7 +25,7 @@ export const HeroSection = () => {
 
       <div className="container-kaec relative text-center">
         {/* Tags */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-amber-300/90 text-xs md:text-sm mb-6 tracking-wide">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-amber-300/90 text-xs md:text-sm mb-4 tracking-wide">
           <Sparkles className="w-3.5 h-3.5" />
           AI 교육 · 체험 · 도구 가이드 · 실무 활용 · 컨설팅
         </div>
