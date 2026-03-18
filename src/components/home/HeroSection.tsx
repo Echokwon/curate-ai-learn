@@ -30,7 +30,7 @@ export const HeroSection = () => {
           AI 교육 · 체험 · 도구 가이드 · 실무 활용 · 컨설팅
         </div>
 
-        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-3 leading-tight">
           AI를 배우고, 체험하고,
           <br />
           <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 bg-clip-text text-transparent animate-gradient-shift" style={{ backgroundSize: '200% auto' }}>
