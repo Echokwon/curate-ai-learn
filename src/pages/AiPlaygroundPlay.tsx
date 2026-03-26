@@ -177,13 +177,14 @@ const AiPlaygroundPlay = () => {
         {isLoading ? (
           <Skeleton className="w-full aspect-video rounded-lg" />
         ) : (
-          <div className="w-full bg-muted rounded-lg overflow-hidden border" style={{ height: '70vh' }}>
+          <div className="w-full bg-muted rounded-lg overflow-hidden border" style={{ height: 'calc(100vh - 200px)', minHeight: '400px' }}>
             <iframe
               ref={iframeRef}
               srcDoc={iframeContent}
               className="w-full h-full border-0"
               sandbox="allow-scripts allow-same-origin"
               title={demo?.title || "AI Demo"}
+              style={{ display: 'block' }}
             />
           </div>
         )}
