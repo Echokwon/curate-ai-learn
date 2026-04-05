@@ -40,6 +40,7 @@ import { RequireAdmin } from "./components/auth/RequireAdmin";
 import { Suspense } from "react";
 import { RadioPlayerProvider } from "./contexts/RadioPlayerContext";
 import Radio from "./pages/Radio";
+import AiMarketing from "./pages/AiMarketing";
 
 const queryClient = new QueryClient();
 
