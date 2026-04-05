@@ -88,6 +88,7 @@ const App = () => (
             <Route path="/mypage" element={<MyPage />} />
             <Route path="/saved-videos" element={<SavedVideos />} />
             <Route path="/radio" element={<Radio />} />
+            <Route path="/ai-marketing" element={<AiMarketing />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
