@@ -72,7 +72,7 @@ const Index = () => {
         <FadeIn delay={100}>
           <div className="text-center pt-14 px-5">
             <div className="flex items-center justify-center gap-3 mb-3">
-              <img src={kaecLogo} alt="한국AI에듀센터" className="h-20 w-auto object-contain" />
+              <img src={kaecLogo} alt="한국AI에듀센터" className="h-20 w-auto object-contain brightness-[1.8] contrast-[1.1]" />
             </div>
             <h1 className="text-[clamp(28px,5vw,42px)] font-extrabold tracking-tight mb-3 leading-tight text-white">
               한국AI에듀센터
