@@ -21,7 +21,7 @@ const Radio_Page = () => {
   return (
     <Layout>
       <Helmet>
-        <title>울산AI 라디오 - AI 오디오 콘텐츠 허브 | 울산AI에듀센터</title>
+        <title>울산AI 라디오 - AI 오디오 콘텐츠 허브 | 한국AI에듀센터</title>
         <meta name="description" content="AI 트렌드, 코딩 튜토리얼, 활용팁, 집중 음악, 힐링 사운드를 한곳에서. 울산AI 라디오로 AI 학습을 더 풍요롭게." />
       </Helmet>
 

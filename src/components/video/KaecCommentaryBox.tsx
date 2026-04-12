@@ -35,7 +35,7 @@ export const KaecCommentaryBox = ({ kaecCommentary, relatedVideoIds }: KaecComme
           </div>
           <div className="space-y-2">
             <h3 className="font-semibold text-foreground text-lg">
-              울산AI에듀센터의 코멘트
+              한국AI에듀센터의 코멘트
             </h3>
             <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
               {commentary}

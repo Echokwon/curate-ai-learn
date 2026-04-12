@@ -45,7 +45,7 @@ const sections = [
   {
     title: "안내",
     items: [
-      { name: "기관 소개", desc: "울산AI에듀센터 소개", href: "/about", icon: GraduationCap },
+      { name: "기관 소개", desc: "한국AI에듀센터 소개", href: "/about", icon: GraduationCap },
       { name: "문의하기", desc: "입학 상담 및 문의", href: "/contact", icon: Phone },
       { name: "문의 게시판", desc: "질문 및 답변", href: "/inquiry-board", icon: HelpCircle },
       { name: "개인정보처리방침", desc: "개인정보 보호 안내", href: "/privacy", icon: Shield },
@@ -60,7 +60,7 @@ const ServicesHub = () => {
         <div className="gradient-navy py-12">
           <div className="container-kaec">
             <h1 className="text-3xl font-bold text-white mb-2">전체 서비스</h1>
-            <p className="text-white/70">울산AI에듀센터의 모든 기능을 한눈에 확인하세요.</p>
+            <p className="text-white/70">한국AI에듀센터의 모든 기능을 한눈에 확인하세요.</p>
           </div>
         </div>
 

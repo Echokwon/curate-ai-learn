@@ -65,7 +65,7 @@ export default function NewsDetail() {
   return (
     <>
       <Helmet>
-        <title>{news.title} - AI News | 울산AI에듀센터</title>
+        <title>{news.title} - AI News | 한국AI에듀센터</title>
         <meta name="description" content={news.summary} />
       </Helmet>
 

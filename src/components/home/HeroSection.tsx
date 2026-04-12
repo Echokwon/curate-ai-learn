@@ -25,7 +25,7 @@ export const HeroSection = () => {
         </div>
 
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight">
-          울산AI에듀센터
+          한국AI에듀센터
         </h1>
 
         <p className="text-xl md:text-2xl lg:text-3xl font-medium text-gold mb-6">

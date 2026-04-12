@@ -61,7 +61,7 @@ export const Header = () => {
           <Link to="/" className="flex items-center gap-2" onClick={() => window.scrollTo(0, 0)}>
             <img 
               src={kaecLogo} 
-              alt="울산AI에듀센터" 
+              alt="한국AI에듀센터" 
               className="h-10 w-auto object-contain"
             />
           </Link>

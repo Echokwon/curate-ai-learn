@@ -17,7 +17,7 @@ const AiPlayground = () => {
   return (
     <Layout>
       <Helmet>
-        <title>AI 체험관 - 울산AI에듀센터</title>
+        <title>AI 체험관 - 한국AI에듀센터</title>
         <meta name="description" content="AI로 만든 게임과 도구들을 직접 체험해보세요." />
       </Helmet>
 

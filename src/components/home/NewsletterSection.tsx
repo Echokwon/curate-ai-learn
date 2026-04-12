@@ -22,7 +22,7 @@ export const NewsletterSection = () => {
       if (error) throw error;
 
       toast.success("구독 신청이 완료되었습니다!", {
-        description: "매주 울산AI에듀센터의 AI 추천 콘텐츠를 받아보세요.",
+        description: "매주 한국AI에듀센터의 AI 추천 콘텐츠를 받아보세요.",
       });
       setEmail("");
     } catch (error: any) {
@@ -56,7 +56,7 @@ export const NewsletterSection = () => {
             주간 AI 추천 뉴스레터
           </h2>
           <p className="text-muted-foreground mb-8">
-            매주 울산AI에듀센터가 엄선한 AI 학습 콘텐츠를 이메일로 받아보세요.
+            매주 한국AI에듀센터가 엄선한 AI 학습 콘텐츠를 이메일로 받아보세요.
             <br className="hidden sm:block" />
             놓치면 안 되는 핵심 영상만 골라드립니다.
           </p>

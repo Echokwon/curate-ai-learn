@@ -94,7 +94,7 @@ const AiRecommendations = () => {
               관심 분야를 선택하고 새 영상을 수집해보세요.
             </p>
             <p className="text-white/80 max-w-2xl mt-4">
-              울산AI에듀센터는 AI를 단순한 도구 사용법이 아닌,<br />
+              한국AI에듀센터는 AI를 단순한 도구 사용법이 아닌,<br />
               실제 성과로 이어지는 실천 역량으로 다룹니다.
             </p>
           </div>
