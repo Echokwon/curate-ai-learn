@@ -97,16 +97,18 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {config.courses.map((course) => (
-              <div
+              <Link
                 key={course.title}
+                to={`/${branch}/course/${course.slug}`}
                 className="group rounded-xl border border-border bg-card p-6 hover:border-[#C9A84C]/40 hover:shadow-lg transition-all"
               >
                 <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/10 flex items-center justify-center mb-4 group-hover:bg-[#C9A84C]/20 transition-colors">
                   <course.icon className="w-6 h-6 text-[#C9A84C]" />
                 </div>
                 <h3 className="text-lg font-bold text-foreground mb-2">{course.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{course.desc}</p>
-              </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">{course.desc}</p>
+                <span className="text-sm font-semibold text-[#C9A84C] group-hover:underline">자세히 보기 →</span>
+              </Link>
             ))}
           </div>
         </div>
