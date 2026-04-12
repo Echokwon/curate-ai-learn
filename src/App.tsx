@@ -43,6 +43,7 @@ import Radio from "./pages/Radio";
 import AiMarketing from "./pages/AiMarketing";
 import ServicesHub from "./pages/ServicesHub";
 import BranchPage from "./pages/BranchPage";
+import CourseDetail from "./pages/CourseDetail";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/suji" element={<BranchPage branch="suji" />} />
             <Route path="/ulsan" element={<BranchPage branch="ulsan" />} />
+            <Route path="/:branch/course/:courseSlug" element={<CourseDetail />} />
             <Route path="/video/:id" element={<VideoDetail />} />
             <Route path="/video/:id/edit" element={<VideoEdit />} />
             <Route path="/roadmap" element={<Roadmap />} />
