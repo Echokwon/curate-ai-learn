@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Users, Building2, Star, BookOpen, Target, Monitor, Building, Handshake, Mail, MessageCircle } from "lucide-react";
 import { usePageTracking } from "@/hooks/useAnalytics";
-import kaecLogo from "@/assets/kaec-logo.png";
+import kaecLogo from "@/assets/kaec-logo-light.png";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const [visible, setVisible] = useState(false);
