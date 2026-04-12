@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import kaecLogo from "@/assets/kaec-logo.png";
 
@@ -13,14 +13,13 @@ export const Footer = () => {
             <Link to="/" className="flex items-center gap-2 mb-4">
               <img
                 src={kaecLogo}
-                alt="KAEC 한국AI에듀센터"
+                alt="울산AI에듀센터"
                 className="h-12 w-auto object-contain" />
-              
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              AI 공부, 여기서부터 시작하세요.
+              울산에서 시작하는 AI 혁신
               <br />
-              당신의 AI 학습 여정을 함께합니다.
+              당신의 AI 역량을 키워드립니다.
             </p>
           </div>
 
@@ -29,91 +28,86 @@ export const Footer = () => {
             <h3 className="font-semibold text-foreground mb-4">빠른 링크</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/roadmap" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  학습 로드맵
+                <Link to="/courses" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  과정소개
                 </Link>
               </li>
               <li>
-                <Link to="/categories" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  카테고리 탐색
+                <Link to="/news" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  AI뉴스
                 </Link>
               </li>
               <li>
-                <Link to="/weekly" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  주간 추천
+                <Link to="/alumni" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  원우회
                 </Link>
               </li>
               <li>
-                <Link to="/subscribe" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  구독 안내
+                <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  입학신청
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Courses */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4">지원</h3>
+            <h3 className="font-semibold text-foreground mb-4">교육 과정</h3>
             <ul className="space-y-2">
               <li>
+                <Link to="/courses/ceo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  AI CEO 최고위과정
+                </Link>
+              </li>
+              <li>
+                <Link to="/courses/practical" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  AI 실무 활용과정
+                </Link>
+              </li>
+              <li>
+                <Link to="/courses/leader" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  AI 차세대리더과정
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  교육·컨설팅 문의
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  KAEC 소개
-                </Link>
-              </li>
-              <li>
-                <Link to="/#newsletter" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  뉴스레터 구독
+                  기업 맞춤 AI교육
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact & Newsletter */}
+          {/* Contact */}
           <div>
             <h3 className="font-semibold text-foreground mb-4">문의</h3>
             <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Phone className="h-4 w-4" />
+                052-000-0000
+              </div>
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard.writeText("kaeckwon@gmail.com");
+                  navigator.clipboard.writeText("info@ulsan-ai.kr");
                   toast.success("이메일이 복사되었습니다");
                 }}
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                
                 <Mail className="h-4 w-4" />
-                kaeckwon@gmail.com
+                info@ulsan-ai.kr
               </button>
-              <a
-                href="#"
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                
-                <MessageCircle className="h-4 w-4" />
-                카카오톡 문의
-              </a>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4" />
+                울산광역시 남구
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Trust Notice */}
-        <div className="mt-8 p-4 rounded-lg bg-primary/5 border border-primary/10">
-          <p className="text-xs text-muted-foreground text-center">
-            본 서비스는 개인정보를 판매하지 않으며, 더 나은 추천을 위해 익명화된 이용 데이터를 활용합니다.{" "}
-            <Link to="/privacy" className="text-primary hover:underline">
-              자세히 알아보기
-            </Link>
-          </p>
-        </div>
-
         {/* Bottom */}
-        <div className="mt-6 pt-6 border-t border-border">
+        <div className="mt-8 pt-6 border-t border-border">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="text-xs text-muted-foreground">
-              © 2026 KAEC. All rights reserved.
+              © 2026 울산AI에듀센터. All rights reserved.
             </p>
             <div className="flex gap-4">
               <Link to="/privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
@@ -126,6 +120,6 @@ export const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>);
-
+    </footer>
+  );
 };
