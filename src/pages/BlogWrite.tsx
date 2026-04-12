@@ -100,7 +100,7 @@
    return (
      <Layout>
        <Helmet>
-         <title>{isEditMode ? "글 수정" : "새 글 작성"} | KAEC AI 가이드</title>
+         <title>{isEditMode ? "글 수정" : "새 글 작성"} | 울산AI에듀센터 AI 가이드</title>
        </Helmet>
  
        {/* Header Bar */}

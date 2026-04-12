@@ -178,7 +178,7 @@ const About = () => {
             <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
               <img
                 src={organizationChart}
-                alt="KAEC 조직도"
+                alt="울산AI 조직도"
                 className="w-full h-auto object-contain"
               />
             </div>

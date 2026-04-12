@@ -316,7 +316,7 @@ const CmsDashboard = () => {
         <div className="gradient-navy py-8">
           <div className="container-kaec">
             <h1 className="text-3xl font-bold text-white mb-2">CMS 대시보드</h1>
-            <p className="text-white/80">KAEC 콘텐츠를 관리합니다.</p>
+            <p className="text-white/80">울산AI 콘텐츠를 관리합니다.</p>
           </div>
         </div>
 
@@ -360,7 +360,7 @@ const CmsDashboard = () => {
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">
-                  KAEC Pick
+                  울산AI Pick
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -437,7 +437,7 @@ const CmsDashboard = () => {
                     onClick={() => setActiveVideoTab("kaec")}
                   >
                     <Sparkles className="h-4 w-4 mr-2" />
-                    KAEC Pick
+                    울산AI Pick
                   </Button>
                   <Button
                     variant={activeVideoTab === "ai" ? "default" : "outline"}
@@ -459,7 +459,7 @@ const CmsDashboard = () => {
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>새 KAEC Pick 영상 추가</DialogTitle>
+                        <DialogTitle>새 울산AI Pick 영상 추가</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-4 py-4">
                         <div>

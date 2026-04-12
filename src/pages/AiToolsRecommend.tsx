@@ -86,7 +86,7 @@ export default function AiToolsRecommend() {
   return (
     <Layout>
       <Helmet>
-        <title>AI 도구 추천 | KAEC</title>
+        <title>AI 도구 추천 | 울산AI에듀센터</title>
         <meta
           name="description"
           content="카테고리별 무료·유료 AI 도구를 한눈에 비교하고 바로 사용해보세요."

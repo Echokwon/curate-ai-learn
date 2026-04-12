@@ -142,7 +142,7 @@ export default function BlogDetail() {
   return (
     <Layout>
       <Helmet>
-        <title>{post.title} | AI 도구 가이드 | KAEC</title>
+        <title>{post.title} | AI 도구 가이드 | 울산AI에듀센터</title>
         <meta name="description" content={post.summary} />
       </Helmet>
 

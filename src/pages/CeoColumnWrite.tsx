@@ -81,7 +81,7 @@ export default function CeoColumnWrite() {
         difficulty: "입문" as const,
         published_at: new Date().toISOString().split("T")[0],
         read_time_minutes: Math.max(1, Math.ceil((content.length || 0) / 500)),
-        source_name: "KAEC CEO",
+        source_name: "울산AI CEO",
         source_url: null,
         kaec_comment_importance: "",
         kaec_comment_impact: "",
@@ -127,7 +127,7 @@ export default function CeoColumnWrite() {
   return (
     <Layout>
       <Helmet>
-        <title>{isEditMode ? "칼럼 수정" : "CEO 칼럼 작성"} | KAEC</title>
+        <title>{isEditMode ? "칼럼 수정" : "CEO 칼럼 작성"} | 울산AI에듀센터</title>
       </Helmet>
 
       <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b">
