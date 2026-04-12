@@ -1,0 +1,111 @@
+import { Link } from "react-router-dom";
+import { ArrowLeft, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import kaecLogo from "@/assets/kaec-logo.png";
+
+interface BranchHeaderProps {
+  branchName: string;
+}
+
+const navItems = [
+  { label: "홈", href: "/" },
+  { label: "과정소개", href: "#courses" },
+  { label: "AI뉴스", href: "/news" },
+  { label: "교육실적", href: "#records" },
+  { label: "문의하기", href: "#enrollment" },
+];
+
+export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = (href: string) => {
+    setMobileOpen(false);
+    if (href.startsWith("#")) {
+      const el = document.getElementById(href.slice(1));
+      el?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0A1628]/95 backdrop-blur-md">
+      <div className="container-kaec flex items-center justify-between h-16">
+        {/* Left: Back button */}
+        <Link
+          to="/"
+          className="flex items-center gap-1.5 text-sm text-white/60 hover:text-[#C9A84C] transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span className="hidden sm:inline">지점 선택</span>
+        </Link>
+
+        {/* Center: Logo + Branch */}
+        <Link to="/" className="flex items-center gap-2">
+          <img src={kaecLogo} alt="한국AI에듀센터" className="h-8 w-auto" />
+          <span className="text-white font-bold text-sm md:text-base">
+            한국AI에듀센터 <span className="text-[#C9A84C]">{branchName}</span>
+          </span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-6">
+          {navItems.map((item) =>
+            item.href.startsWith("#") ? (
+              <button
+                key={item.label}
+                onClick={() => handleNavClick(item.href)}
+                className="text-sm text-white/70 hover:text-[#C9A84C] transition-colors"
+              >
+                {item.label}
+              </button>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.href}
+                className="text-sm text-white/70 hover:text-[#C9A84C] transition-colors"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+        </nav>
+
+        {/* Mobile Toggle */}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="md:hidden text-white"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </Button>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-white/10 bg-[#0A1628] px-6 py-4 space-y-3">
+          {navItems.map((item) =>
+            item.href.startsWith("#") ? (
+              <button
+                key={item.label}
+                onClick={() => handleNavClick(item.href)}
+                className="block w-full text-left text-sm text-white/70 hover:text-[#C9A84C] py-2"
+              >
+                {item.label}
+              </button>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="block text-sm text-white/70 hover:text-[#C9A84C] py-2"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+        </div>
+      )}
+    </header>
+  );
+};

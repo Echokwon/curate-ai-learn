@@ -42,6 +42,7 @@ import { RadioPlayerProvider } from "./contexts/RadioPlayerContext";
 import Radio from "./pages/Radio";
 import AiMarketing from "./pages/AiMarketing";
 import ServicesHub from "./pages/ServicesHub";
+import BranchPage from "./pages/BranchPage";
 
 const queryClient = new QueryClient();
 
@@ -56,6 +57,8 @@ const App = () => (
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/suji" element={<BranchPage branch="suji" />} />
+            <Route path="/ulsan" element={<BranchPage branch="ulsan" />} />
             <Route path="/video/:id" element={<VideoDetail />} />
             <Route path="/video/:id/edit" element={<VideoEdit />} />
             <Route path="/roadmap" element={<Roadmap />} />

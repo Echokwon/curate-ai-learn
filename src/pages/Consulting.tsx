@@ -183,7 +183,7 @@ const Consulting = () => {
               직업으로 연결합니다
             </h1>
             <p className="text-lg lg:text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-              울산AI에듀센터는 AI를 단순한 도구 사용법이 아닌,
+              한국AI에듀센터는 AI를 단순한 도구 사용법이 아닌,
               <br />
               실제 성과로 이어지는 실천 역량으로 다룹니다.
             </p>
@@ -216,7 +216,7 @@ const Consulting = () => {
             <span className="text-sm font-semibold text-accent tracking-wider uppercase">Education Records</span>
             <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">교육 실적</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              울산AI에듀센터가 진행한 다양한 AI 교육 프로그램을 확인하세요
+              한국AI에듀센터가 진행한 다양한 AI 교육 프로그램을 확인하세요
             </p>
           </div>
 
@@ -278,7 +278,7 @@ const Consulting = () => {
             <span className="text-sm font-semibold text-accent tracking-wider uppercase">Consulting Records</span>
             <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">컨설팅 실적</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              울산AI에듀센터가 수행한 AI 컨설팅 프로젝트를 확인하세요
+              한국AI에듀센터가 수행한 AI 컨설팅 프로젝트를 확인하세요
             </p>
           </div>
 
@@ -508,7 +508,7 @@ const Consulting = () => {
             </span>
             <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">교육에서 성과까지, 하나의 흐름으로</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              울산AI에듀센터는 교육으로 신뢰를 만들고, 컨설팅으로 성과와 수익을 만듭니다
+              한국AI에듀센터는 교육으로 신뢰를 만들고, 컨설팅으로 성과와 수익을 만듭니다
             </p>
           </div>
 
@@ -553,7 +553,7 @@ const Consulting = () => {
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">지금 시작하세요</h2>
             <p className="text-lg text-white/80 max-w-2xl mx-auto">
-              AI 학습의 첫 걸음부터 실질적 성과까지, 울산AI에듀센터가 함께합니다
+              AI 학습의 첫 걸음부터 실질적 성과까지, 한국AI에듀센터가 함께합니다
             </p>
           </div>
 

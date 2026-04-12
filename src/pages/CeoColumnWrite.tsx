@@ -127,7 +127,7 @@ export default function CeoColumnWrite() {
   return (
     <Layout>
       <Helmet>
-        <title>{isEditMode ? "칼럼 수정" : "CEO 칼럼 작성"} | 울산AI에듀센터</title>
+        <title>{isEditMode ? "칼럼 수정" : "CEO 칼럼 작성"} | 한국AI에듀센터</title>
       </Helmet>
 
       <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b">

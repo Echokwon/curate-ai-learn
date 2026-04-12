@@ -50,7 +50,7 @@ export default function PromptLibrary() {
   return (
     <Layout>
       <Helmet>
-        <title>프롬프트 라이브러리 | 울산AI에듀센터</title>
+        <title>프롬프트 라이브러리 | 한국AI에듀센터</title>
         <meta name="description" content="실무에서 검증된 AI 프롬프트를 모아놓은 라이브러리입니다. 복사 한 번으로 바로 사용하세요." />
       </Helmet>
 

@@ -9,7 +9,7 @@ const features = [
   {
     icon: Award,
     title: "수료 인증",
-    description: "울산AI에듀센터 공식 수료증 발급 및 이력 관리",
+    description: "한국AI에듀센터 공식 수료증 발급 및 이력 관리",
   },
   {
     icon: Handshake,
@@ -32,7 +32,7 @@ export const AlumniSection = () => {
             원우회 · 수강생 커뮤니티
           </h2>
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-            울산AI에듀센터 수료 후에도 이어지는 성장의 네트워크
+            한국AI에듀센터 수료 후에도 이어지는 성장의 네트워크
           </p>
         </div>
 

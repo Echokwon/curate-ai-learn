@@ -117,7 +117,7 @@ const Contact = () => {
                   Get in Touch
                 </h2>
                 <p className="text-muted-foreground mb-8">
-                  울산AI에듀센터는 여러분의 AI 학습과 성장을 함께합니다.
+                  한국AI에듀센터는 여러분의 AI 학습과 성장을 함께합니다.
                   교육이나 컨설팅에 관해 궁금한 점이 있으시면 언제든지 문의해주세요.
                 </p>
               </div>
