@@ -41,6 +41,7 @@ import { Suspense } from "react";
 import { RadioPlayerProvider } from "./contexts/RadioPlayerContext";
 import Radio from "./pages/Radio";
 import AiMarketing from "./pages/AiMarketing";
+import ServicesHub from "./pages/ServicesHub";
 
 const queryClient = new QueryClient();
 
@@ -89,6 +90,7 @@ const App = () => (
             <Route path="/saved-videos" element={<SavedVideos />} />
             <Route path="/radio" element={<Radio />} />
             <Route path="/ai-marketing" element={<AiMarketing />} />
+            <Route path="/services" element={<ServicesHub />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

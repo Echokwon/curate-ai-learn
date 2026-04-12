@@ -23,6 +23,7 @@ const navItems = [
   { label: "AI뉴스", href: "/news" },
   { label: "원우회", href: "/alumni" },
   { label: "입학신청", href: "/contact" },
+  { label: "전체 서비스", href: "/services" },
 ];
 
 const adminSubItems = [
