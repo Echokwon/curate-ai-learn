@@ -85,8 +85,8 @@ const Consulting = () => {
       overview: "AI 강사로 활동하거나 AI 기반 1인 비즈니스를 시작할 수 있도록 지원합니다.",
       recommended: ["AI 강사로 활동하고 싶은 분", "AI 기반 창업을 준비하는 분", "프리랜서·1인 기업을 꿈꾸는 분"],
       goals: ["AI 강의 커리큘럼 설계", "실습 중심 강의 운영 역량", "AI 기반 비즈니스 모델 수립"],
-      curriculum: ["AI 강의 기획과 설계", "실습 운영과 피드백", "1인 비즈니스 모델 개발", "KAEC 인증 프로세스"],
-      outcomes: ["개인 강의 커리큘럼", "KAEC 인증 강사 자격", "비즈니스 모델 캔버스"],
+      curriculum: ["AI 강의 기획과 설계", "실습 운영과 피드백", "1인 비즈니스 모델 개발", "울산AI 인증 프로세스"],
+      outcomes: ["개인 강의 커리큘럼", "울산AI 인증 강사 자격", "비즈니스 모델 캔버스"],
     },
   ];
 
@@ -133,7 +133,7 @@ const Consulting = () => {
         "AI 기반 콘텐츠 기획 및 제작",
         "자동 게시·관리 시스템 구축",
         "커뮤니티 성장 전략 수립",
-        "KAEC 브랜드 연계 가능",
+        "울산AI 브랜드 연계 가능",
       ],
 
       results: "지속 가능한 콘텐츠 운영 체계. 시간은 줄이고, 도달과 참여는 높이는 시스템.",
@@ -183,7 +183,7 @@ const Consulting = () => {
               직업으로 연결합니다
             </h1>
             <p className="text-lg lg:text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-              KAEC는 AI를 단순한 도구 사용법이 아닌,
+              울산AI에듀센터는 AI를 단순한 도구 사용법이 아닌,
               <br />
               실제 성과로 이어지는 실천 역량으로 다룹니다.
             </p>
@@ -216,7 +216,7 @@ const Consulting = () => {
             <span className="text-sm font-semibold text-accent tracking-wider uppercase">Education Records</span>
             <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">교육 실적</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              KAEC가 진행한 다양한 AI 교육 프로그램을 확인하세요
+              울산AI에듀센터가 진행한 다양한 AI 교육 프로그램을 확인하세요
             </p>
           </div>
 
@@ -278,7 +278,7 @@ const Consulting = () => {
             <span className="text-sm font-semibold text-accent tracking-wider uppercase">Consulting Records</span>
             <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">컨설팅 실적</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              KAEC가 수행한 AI 컨설팅 프로젝트를 확인하세요
+              울산AI에듀센터가 수행한 AI 컨설팅 프로젝트를 확인하세요
             </p>
           </div>
 
@@ -336,7 +336,7 @@ const Consulting = () => {
         <div className="container-kaec">
           <div className="text-center mb-16">
             <span className="text-sm font-semibold text-accent tracking-wider uppercase">Ⅰ. Education Programs</span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">KAEC 교육 프로그램</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">울산AI 교육 프로그램</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
               대상별 맞춤 교육으로, AI 역량을 체계적으로 키웁니다
             </p>
@@ -440,7 +440,7 @@ const Consulting = () => {
         <div className="container-kaec">
           <div className="text-center mb-16">
             <span className="text-sm font-semibold text-accent tracking-wider uppercase">Ⅱ. Consulting Services</span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">KAEC 컨설팅 프로그램</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">울산AI 컨설팅 프로그램</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
               개인과 조직의 상황에 맞는 맞춤 전략을 제공합니다
             </p>
@@ -508,7 +508,7 @@ const Consulting = () => {
             </span>
             <h2 className="text-3xl lg:text-4xl font-bold text-foreground mt-4">교육에서 성과까지, 하나의 흐름으로</h2>
             <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              KAEC는 교육으로 신뢰를 만들고, 컨설팅으로 성과와 수익을 만듭니다
+              울산AI에듀센터는 교육으로 신뢰를 만들고, 컨설팅으로 성과와 수익을 만듭니다
             </p>
           </div>
 
@@ -553,7 +553,7 @@ const Consulting = () => {
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">지금 시작하세요</h2>
             <p className="text-lg text-white/80 max-w-2xl mx-auto">
-              AI 학습의 첫 걸음부터 실질적 성과까지, KAEC가 함께합니다
+              AI 학습의 첫 걸음부터 실질적 성과까지, 울산AI에듀센터가 함께합니다
             </p>
           </div>
 

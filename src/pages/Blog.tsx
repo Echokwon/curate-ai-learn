@@ -16,7 +16,7 @@ export default function Blog() {
   return (
     <Layout>
       <Helmet>
-        <title>AI 도구 가이드 | KAEC</title>
+        <title>AI 도구 가이드 | 울산AI에듀센터</title>
         <meta name="description" content="AI 도구 활용 가이드와 실무 팁을 제공합니다." />
       </Helmet>
 

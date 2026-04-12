@@ -17,32 +17,12 @@ import kaecLogo from "@/assets/kaec-logo.png";
 import { useTheme } from "@/hooks/useTheme";
 import { SearchDialog } from "./SearchDialog";
 
-const topNavItems = [
-  { label: "Home", href: "/" },
-  { label: "학습 로드맵", href: "/roadmap" },
-  { label: "카테고리", href: "/categories" },
-  { label: "AI News", href: "/news" },
-];
-
-const aiHubItems = [
-  { label: "AI 가이드", href: "/blog" },
-  { label: "AI 관련 사이트", href: "/ai-tools-guide" },
-  { label: "AI 도구 추천", href: "/ai-tools-recommend" },
-  { label: "AI 체험관", href: "/ai-playground" },
-  { label: "프롬프트 라이브러리", href: "/prompt-library" },
-];
-
-const aboutItems = [
-  { label: "교육·컨설팅", href: "/consulting" },
-  { label: "창업·창직", href: "/startup-career" },
-  { label: "소개", href: "/about" },
-];
-
-const allNavItems = [
-  ...topNavItems,
-  ...aiHubItems,
-  { label: "KAEC 라디오", href: "/radio" },
-  ...aboutItems,
+const navItems = [
+  { label: "홈", href: "/" },
+  { label: "과정소개", href: "/courses" },
+  { label: "AI뉴스", href: "/news" },
+  { label: "원우회", href: "/alumni" },
+  { label: "입학신청", href: "/contact" },
 ];
 
 const adminSubItems = [
@@ -56,8 +36,6 @@ export const Header = () => {
   const location = useLocation();
   const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
-
-  // allNavItems used for mobile menu
 
   const handleSignOut = async () => {
     await signOut();
@@ -82,20 +60,20 @@ export const Header = () => {
           <Link to="/" className="flex items-center gap-2" onClick={() => window.scrollTo(0, 0)}>
             <img 
               src={kaecLogo} 
-              alt="KAEC 한국AI에듀센터" 
+              alt="울산AI에듀센터" 
               className="h-10 w-auto object-contain"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5">
-            {topNavItems.map((item) => (
+          <nav className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
                 onClick={() => window.scrollTo(0, 0)}
                 className={cn(
-                  "px-2.5 py-2 text-sm font-medium rounded-md transition-colors",
+                  "px-3 py-2 text-sm font-medium rounded-md transition-colors",
                   location.pathname === item.href
                     ? "text-primary bg-primary/5"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -104,69 +82,6 @@ export const Header = () => {
                 {item.label}
               </Link>
             ))}
-            {/* AI 허브 드롭다운 */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  className={cn(
-                    "px-2.5 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1",
-                    aiHubItems.some(i => location.pathname === i.href)
-                      ? "text-primary bg-primary/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  )}
-                >
-                  AI 허브
-                  <ChevronDown className="h-3.5 w-3.5" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-44">
-                {aiHubItems.map((item) => (
-                  <DropdownMenuItem key={item.href} asChild className="cursor-pointer">
-                    <Link to={item.href} onClick={() => window.scrollTo(0, 0)}>
-                      {item.label}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {/* KAEC 라디오 */}
-            <Link
-              to="/radio"
-              onClick={() => window.scrollTo(0, 0)}
-              className={cn(
-                "px-2.5 py-2 text-sm font-medium rounded-md transition-colors",
-                location.pathname === "/radio"
-                  ? "text-primary bg-primary/5"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-              )}
-            >
-              KAEC 라디오
-            </Link>
-            {/* About 드롭다운 */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  className={cn(
-                    "px-2.5 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1",
-                    aboutItems.some(i => location.pathname === i.href)
-                      ? "text-primary bg-primary/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  )}
-                >
-                  About
-                  <ChevronDown className="h-3.5 w-3.5" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-44">
-                {aboutItems.map((item) => (
-                  <DropdownMenuItem key={item.href} asChild className="cursor-pointer">
-                    <Link to={item.href} onClick={() => window.scrollTo(0, 0)}>
-                      {item.label}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
             {isAdmin && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -196,28 +111,13 @@ export const Header = () => {
             )}
           </nav>
 
-          {/* CTA Button & Auth (Desktop) */}
+          {/* CTA & Auth (Desktop) */}
           <div className="hidden md:flex items-center gap-2">
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={() => setSearchOpen(true)}
-              className="h-9 w-9"
-              aria-label="검색"
-            >
+            <Button size="icon" variant="ghost" onClick={() => setSearchOpen(true)} className="h-9 w-9" aria-label="검색">
               <Search className="h-4 w-4" />
             </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={toggleTheme}
-              className="h-9 w-9"
-              aria-label="테마 전환"
-            >
+            <Button size="icon" variant="ghost" onClick={toggleTheme} className="h-9 w-9" aria-label="테마 전환">
               {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            </Button>
-            <Button size="sm" variant="outline" asChild>
-              <Link to="/contact-select" onClick={() => window.scrollTo(0, 0)}>문의</Link>
             </Button>
             
             {loading ? (
@@ -287,7 +187,7 @@ export const Header = () => {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border py-4 animate-fade-in">
             <nav className="flex flex-col gap-1">
-              {topNavItems.map((item) => (
+              {navItems.map((item) => (
                 <Link
                   key={item.href}
                   to={item.href}
@@ -302,67 +202,6 @@ export const Header = () => {
                   {item.label}
                 </Link>
               ))}
-              {/* AI 허브 그룹 - Collapsible */}
-              <Collapsible>
-                <CollapsibleTrigger className="flex items-center justify-between w-full px-4 py-3 text-base font-medium rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary group">
-                  AI 허브
-                  <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  {aiHubItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      to={item.href}
-                      onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
-                      className={cn(
-                        "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors block",
-                        location.pathname === item.href
-                          ? "text-primary bg-primary/5"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </CollapsibleContent>
-              </Collapsible>
-              {/* KAEC 라디오 */}
-              <Link
-                to="/radio"
-                onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
-                className={cn(
-                  "px-4 py-3 text-base font-medium rounded-lg transition-colors",
-                  location.pathname === "/radio"
-                    ? "text-primary bg-primary/5"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                )}
-              >
-                KAEC 라디오
-              </Link>
-              {/* About 그룹 - Collapsible */}
-              <Collapsible>
-                <CollapsibleTrigger className="flex items-center justify-between w-full px-4 py-3 text-base font-medium rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary group">
-                  About
-                  <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  {aboutItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      to={item.href}
-                      onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
-                      className={cn(
-                        "pl-8 pr-4 py-3 text-base font-medium rounded-lg transition-colors block",
-                        location.pathname === item.href
-                          ? "text-primary bg-primary/5"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </CollapsibleContent>
-              </Collapsible>
               {isAdmin && (
                 <>
                   <div className="px-4 pt-3 pb-1">
@@ -372,10 +211,7 @@ export const Header = () => {
                     <Link
                       key={item.href}
                       to={item.href}
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        window.scrollTo(0, 0);
-                      }}
+                      onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
                       className={cn(
                         "px-4 py-3 text-base font-medium rounded-lg transition-colors flex items-center gap-2",
                         location.pathname === item.href
@@ -395,49 +231,22 @@ export const Header = () => {
                 {theme === "light" ? <Moon className="h-4 w-4 mr-2" /> : <Sun className="h-4 w-4 mr-2" />}
                 {theme === "light" ? "다크모드" : "라이트모드"}
               </Button>
-              <Button variant="outline" asChild>
-                <Link to="/contact-select" onClick={() => {
-                  setMobileMenuOpen(false);
-                  window.scrollTo(0, 0);
-                }}>
-                  문의
-                </Link>
-              </Button>
-              
               {isAuthenticated ? (
                 <>
                   <Button variant="outline" asChild>
-                    <Link to="/mypage" onClick={() => {
-                      setMobileMenuOpen(false);
-                      window.scrollTo(0, 0);
-                    }}>
+                    <Link to="/mypage" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}>
                       <User className="w-4 h-4 mr-2" />
                       마이페이지
                     </Link>
                   </Button>
-                  <Button variant="outline" asChild>
-                    <Link to="/saved-videos" onClick={() => {
-                      setMobileMenuOpen(false);
-                      window.scrollTo(0, 0);
-                    }}>
-                      <Bookmark className="w-4 h-4 mr-2" />
-                      저장한 영상
-                    </Link>
-                  </Button>
-                  <Button variant="destructive" onClick={() => {
-                    handleSignOut();
-                    setMobileMenuOpen(false);
-                  }}>
+                  <Button variant="destructive" onClick={handleSignOut}>
                     <LogOut className="w-4 h-4 mr-2" />
                     로그아웃
                   </Button>
                 </>
               ) : (
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                  <Link to="/auth" onClick={() => {
-                    setMobileMenuOpen(false);
-                    window.scrollTo(0, 0);
-                  }}>
+                <Button className="bg-primary text-primary-foreground" asChild>
+                  <Link to="/auth" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}>
                     <User className="w-4 h-4 mr-2" />
                     로그인
                   </Link>
@@ -447,6 +256,7 @@ export const Header = () => {
           </div>
         )}
       </div>
+
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );

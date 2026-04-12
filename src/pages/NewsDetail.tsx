@@ -65,7 +65,7 @@ export default function NewsDetail() {
   return (
     <>
       <Helmet>
-        <title>{news.title} - AI News | KAEC</title>
+        <title>{news.title} - AI News | 울산AI에듀센터</title>
         <meta name="description" content={news.summary} />
       </Helmet>
 
@@ -163,7 +163,7 @@ export default function NewsDetail() {
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <MessageSquare className="h-5 w-5 text-primary" />
-                  KAEC 코멘트
+                  울산AI 코멘트
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -208,7 +208,7 @@ export default function NewsDetail() {
             <div className="grid gap-3 sm:grid-cols-3 mb-12">
               <Button className="w-full" asChild>
                 <Link to="/subscribe">
-                  📬 KAEC 뉴스레터 구독하기
+                  📬 울산AI 뉴스레터 구독하기
                 </Link>
               </Button>
               <Button variant="outline" className="w-full" asChild>

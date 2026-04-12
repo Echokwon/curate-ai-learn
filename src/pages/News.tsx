@@ -127,8 +127,8 @@ export default function News() {
   return (
     <>
       <Helmet>
-        <title>AI News - KAEC가 골라주는 핵심 AI 업데이트</title>
-        <meta name="description" content="AI 초보부터 중급자까지, 오늘 꼭 알아야 할 AI 뉴스를 KAEC가 쉽게 정리해드립니다." />
+        <title>AI News - 울산AI에듀센터가 골라주는 핵심 AI 업데이트</title>
+        <meta name="description" content="AI 초보부터 중급자까지, 오늘 꼭 알아야 할 AI 뉴스를 울산AI에듀센터가 쉽게 정리해드립니다." />
       </Helmet>
 
       <Layout>

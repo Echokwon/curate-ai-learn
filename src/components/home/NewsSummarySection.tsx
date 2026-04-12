@@ -49,7 +49,7 @@ export const NewsSummarySection = () => {
                   </p>
                 </div>
                 <Badge variant="outline" className="text-[10px] px-2 py-0.5 border-accent text-accent whitespace-nowrap flex-shrink-0">
-                  KAEC 관점
+                  울산AI 관점
                 </Badge>
               </Link>
             ))}

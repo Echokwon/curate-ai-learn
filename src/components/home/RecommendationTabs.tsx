@@ -67,7 +67,7 @@ export const RecommendationTabs = () => {
             <TabsList className="grid grid-cols-2 w-auto">
               <TabsTrigger value="kaec" className="flex items-center gap-2 px-4">
                 <Sparkles className="h-4 w-4" />
-                <span>KAEC PICK</span>
+                <span>울산AI PICK</span>
               </TabsTrigger>
               <TabsTrigger value="ai" className="flex items-center gap-2 px-4">
                 <Bot className="h-4 w-4" />
@@ -86,7 +86,7 @@ export const RecommendationTabs = () => {
           <TabsContent value="kaec" className="mt-0">
             <div className="mb-4">
               <p className="text-sm text-muted-foreground">
-                KAEC 에디터가 엄선한 AI 학습 영상입니다.
+                울산AI 에디터가 엄선한 AI 학습 영상입니다.
               </p>
             </div>
             {renderVideoGrid(kaecVideos, kaecLoading)}

@@ -6,7 +6,7 @@ export const VideoDetailCTA = () => {
   return (
     <div className="bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5 border border-primary/20 rounded-2xl p-6 md:p-8">
       <h3 className="text-lg font-bold text-foreground mb-2">
-        더 많은 KAEC 콘텐츠를 받아보세요
+        더 많은 울산AI 콘텐츠를 받아보세요
       </h3>
       <p className="text-muted-foreground mb-6">
         AI 학습에 도움이 되는 큐레이션 콘텐츠를 무료로 구독하거나, 1:1 맞춤 교육을 받아보세요.
@@ -24,7 +24,7 @@ export const VideoDetailCTA = () => {
             </div>
             <div className="text-center">
               <p className="font-semibold text-foreground text-sm">뉴스레터 구독</p>
-              <p className="text-xs text-muted-foreground">KAEC 추천 로드맵 받기</p>
+              <p className="text-xs text-muted-foreground">울산AI 추천 로드맵 받기</p>
             </div>
           </Button>
         </Link>

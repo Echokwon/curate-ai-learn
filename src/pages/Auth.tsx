@@ -101,15 +101,15 @@ const Auth = () => {
   return (
     <>
       <Helmet>
-        <title>로그인 - KAEC</title>
-        <meta name="description" content="KAEC 로그인 페이지" />
+        <title>로그인 - 울산AI에듀센터</title>
+        <meta name="description" content="울산AI 로그인 페이지" />
       </Helmet>
 
       <Layout>
         <div className="min-h-[calc(100vh-200px)] flex items-center justify-center py-12 px-4">
           <Card className="w-full max-w-md">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold">KAEC</CardTitle>
+              <CardTitle className="text-2xl font-bold">울산AI에듀센터</CardTitle>
               <CardDescription>AI 학습 플랫폼에 오신 것을 환영합니다</CardDescription>
             </CardHeader>
             <CardContent>

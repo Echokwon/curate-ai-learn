@@ -138,7 +138,7 @@ const AiPlaygroundPlay = () => {
   return (
     <Layout>
       <Helmet>
-        <title>{demo?.title || "AI 체험"} - KAEC AI 체험관</title>
+        <title>{demo?.title || "AI 체험"} - 울산AI에듀센터 AI 체험관</title>
         <meta name="description" content={demo?.description || "AI로 만든 콘텐츠 체험"} />
       </Helmet>
 

@@ -6,8 +6,8 @@ const PrivacyPolicy = () => {
   return (
     <>
       <Helmet>
-        <title>개인정보처리방침 - KAEC</title>
-        <meta name="description" content="KAEC의 개인정보 처리 및 데이터 활용 방침을 안내합니다." />
+        <title>개인정보처리방침 - 울산AI에듀센터</title>
+        <meta name="description" content="울산AI에듀센터의 개인정보 처리 및 데이터 활용 방침을 안내합니다." />
       </Helmet>
 
       <Layout>
@@ -20,7 +20,7 @@ const PrivacyPolicy = () => {
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-4">개인정보처리방침</h1>
               <p className="text-muted-foreground">
-                KAEC는 사용자의 개인정보를 소중히 여기며,
+                울산AI에듀센터는 사용자의 개인정보를 소중히 여기며,
                 <br />
                 투명한 데이터 활용 정책을 운영합니다.
               </p>
@@ -62,7 +62,7 @@ const PrivacyPolicy = () => {
               <div className="mt-8">
                 <h2>1. 수집하는 데이터</h2>
               </div>
-              <p>KAEC는 더 나은 서비스 제공을 위해 다음의 익명화된 행동 데이터를 수집합니다:</p>
+              <p>울산AI에듀센터는 더 나은 서비스 제공을 위해 다음의 익명화된 행동 데이터를 수집합니다:</p>
               <ul>
                 <li>방문 페이지 기록</li>
                 <li>클릭한 콘텐츠</li>

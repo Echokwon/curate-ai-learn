@@ -17,7 +17,7 @@ const About = () => {
               Korea AI Education Center
             </p>
             <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
-              About KAEC
+              About 울산AI에듀센터
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
               AI로 배우고, 일하고, 새로운 직업을 만드는 사람들의 출발점
@@ -33,12 +33,12 @@ const About = () => {
             <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
               <img
                 src={missionVisionImage}
-                alt="KAEC Mission, Vision, Core Values"
+                alt="울산AI Mission, Vision, Core Values"
                 className="w-full h-auto object-contain"
               />
             </div>
             <p className="text-center text-muted-foreground mt-8 text-lg leading-relaxed max-w-2xl mx-auto">
-              KAEC는 생성형 AI 교육을 통해<br className="hidden sm:inline" />
+              울산AI에듀센터는 생성형 AI 교육을 통해<br className="hidden sm:inline" />
               더 많은 사람들이 기술을 이해하고<br className="hidden sm:inline" />
               삶과 일에 활용하도록 돕습니다.
             </p>
@@ -131,25 +131,25 @@ const About = () => {
                 ) : (
                   <>
                     <p className="text-muted-foreground leading-relaxed">
-                      안녕하십니까. 한국AI에듀센터(Korea AI Education Center, KAEC) 대표 권재진입니다.
+                      안녕하십니까. 울산AI에듀센터(Korea AI Education Center, KAEC) 대표 권재진입니다.
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
-                      인공지능은 이제 일부 전문가나 개발자만의 영역이 아닙니다. AI는 이미 우리의 일상과 업무, 산업 전반에 깊숙이 스며들어 있으며, 삶의 방식 자체를 빠르게 변화시키고 있습니다. 그러나 많은 분들께서는 여전히 AI를 어렵고 낯선 기술로 느끼시거나, 어디서부터 어떻게 시작해야 할지 몰라 막연한 불안 속에 머물러 계십니다. KAEC는 바로 그 지점에서 출발하였습니다.
+                      인공지능은 이제 일부 전문가나 개발자만의 영역이 아닙니다. AI는 이미 우리의 일상과 업무, 산업 전반에 깊숙이 스며들어 있으며, 삶의 방식 자체를 빠르게 변화시키고 있습니다. 그러나 많은 분들께서는 여전히 AI를 어렵고 낯선 기술로 느끼시거나, 어디서부터 어떻게 시작해야 할지 몰라 막연한 불안 속에 머물러 계십니다. 울산AI에듀센터는 바로 그 지점에서 출발하였습니다.
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
-                      KAEC는 단순히 AI 기술을 전달하는 교육기관이 아니라, AI를 올바르게 이해하고 스스로 활용할 수 있도록 돕는 교육 플랫폼을 지향하고 있습니다. 도구 사용법이나 기능 설명에 그치지 않고, AI를 통해 개인의 역량을 확장하고 새로운 기회를 만들어갈 수 있도록 안내하는 것이 KAEC의 역할이라고 생각합니다. AI는 누군가의 일자리를 위협하는 존재가 아니라, 제대로 활용할 수 있다면 한 사람의 능력을 수십 배, 수백 배로 확장시켜 주는 강력한 파트너가 될 수 있습니다.
+                      울산AI에듀센터는 단순히 AI 기술을 전달하는 교육기관이 아니라, AI를 올바르게 이해하고 스스로 활용할 수 있도록 돕는 교육 플랫폼을 지향하고 있습니다. 도구 사용법이나 기능 설명에 그치지 않고, AI를 통해 개인의 역량을 확장하고 새로운 기회를 만들어갈 수 있도록 안내하는 것이 울산AI에듀센터의 역할이라고 생각합니다. AI는 누군가의 일자리를 위협하는 존재가 아니라, 제대로 활용할 수 있다면 한 사람의 능력을 수십 배, 수백 배로 확장시켜 주는 강력한 파트너가 될 수 있습니다.
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
-                      특히 KAEC는 생성형 AI 시대에 필요한 핵심 역량을 '문제를 푸는 능력'이 아니라, 문제를 발견하고 정의하는 능력에서 찾고 있습니다. 정해진 답을 빠르게 찾는 시대는 이미 지나갔습니다. 이제는 무엇을 질문할 것인지, 어떤 방향으로 AI를 활용할 것인지를 스스로 판단할 수 있는 힘이 중요합니다. KAEC의 모든 교육 과정과 콘텐츠 큐레이션, 그리고 컨설팅 서비스는 이러한 철학을 바탕으로 설계되고 있습니다.
+                      특히 울산AI에듀센터는 생성형 AI 시대에 필요한 핵심 역량을 '문제를 푸는 능력'이 아니라, 문제를 발견하고 정의하는 능력에서 찾고 있습니다. 정해진 답을 빠르게 찾는 시대는 이미 지나갔습니다. 이제는 무엇을 질문할 것인지, 어떤 방향으로 AI를 활용할 것인지를 스스로 판단할 수 있는 힘이 중요합니다. 울산AI에듀센터의 모든 교육 과정과 콘텐츠 큐레이션, 그리고 컨설팅 서비스는 이러한 철학을 바탕으로 설계되고 있습니다.
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
-                      또한 KAEC는 AI를 특정 계층의 전유물이 아닌, 모든 사람이 배우고 활용할 수 있는 보편적인 도구로 확산시키고자 합니다. 직장인, 자영업자, 교육자, 창작자 등 AI에 관심 있는 모든 분들께서 각자의 삶과 현장에서 AI를 실질적으로 활용하실 수 있도록 돕는 것이 KAEC의 사명입니다.
+                      또한 울산AI에듀센터는 AI를 특정 계층의 전유물이 아닌, 모든 사람이 배우고 활용할 수 있는 보편적인 도구로 확산시키고자 합니다. 직장인, 자영업자, 교육자, 창작자 등 AI에 관심 있는 모든 분들께서 각자의 삶과 현장에서 AI를 실질적으로 활용하실 수 있도록 돕는 것이 울산AI에듀센터의 사명입니다.
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
-                      KAEC는 앞으로도 교육, 콘텐츠 큐레이션, 창직·창업, 컨설팅을 아우르는 AI 교육 생태계를 지속적으로 구축해 나가겠습니다. "AI 공부, 여기서부터 시작하세요"라는 KAEC의 메시지가 많은 분들의 실제 출발점이 되기를 진심으로 바랍니다.
+                      울산AI에듀센터는 앞으로도 교육, 콘텐츠 큐레이션, 창직·창업, 컨설팅을 아우르는 AI 교육 생태계를 지속적으로 구축해 나가겠습니다. "AI 공부, 여기서부터 시작하세요"라는 울산AI에듀센터의 메시지가 많은 분들의 실제 출발점이 되기를 진심으로 바랍니다.
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
-                      AI와 함께 성장하고, AI로 새로운 미래를 설계하고자 하는 모든 분들과 KAEC가 함께하겠습니다.
+                      AI와 함께 성장하고, AI로 새로운 미래를 설계하고자 하는 모든 분들과 울산AI에듀센터가 함께하겠습니다.
                     </p>
                     <p className="text-foreground font-medium mt-6">
                       감사합니다.
@@ -178,12 +178,12 @@ const About = () => {
             <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
               <img
                 src={organizationChart}
-                alt="KAEC 조직도"
+                alt="울산AI 조직도"
                 className="w-full h-auto object-contain"
               />
             </div>
             <p className="text-center text-muted-foreground mt-8 text-lg leading-relaxed max-w-2xl mx-auto">
-              KAEC는 교육·연구·컨설팅이<br className="hidden sm:inline" />
+              울산AI에듀센터는 교육·연구·컨설팅이<br className="hidden sm:inline" />
               유기적으로 연결된 구조로 운영됩니다.
             </p>
           </div>
@@ -194,7 +194,7 @@ const About = () => {
       <section className="py-16 lg:py-20 gradient-navy">
         <div className="container-kaec text-center">
           <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
-            KAEC와 함께 AI 여정을 시작하세요
+            울산AI에듀센터와 함께 AI 여정을 시작하세요
           </h2>
           <p className="text-white/80 mb-8 max-w-xl mx-auto">
             교육, 컨설팅, 창업·창직까지 — 당신의 목표에 맞는 프로그램을 찾아보세요.

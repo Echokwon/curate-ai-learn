@@ -175,7 +175,7 @@ export default function AiToolsGuide() {
   return (
     <Layout>
       <Helmet>
-        <title>AI 도구 가이드 | KAEC</title>
+        <title>AI 도구 가이드 | 울산AI에듀센터</title>
         <meta name="description" content="이미지 생성, 영상 제작, 음악 생성 등 다양한 AI 서비스를 한눈에 확인하고 바로 이용할 수 있습니다." />
       </Helmet>
 

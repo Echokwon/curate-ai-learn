@@ -4,9 +4,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* KAEC Design System - Type C
-   Colors: Deep Navy/Blue + White + Light Gray + Mint Point
-   Tone: Trust, Tech, Clean Education Platform
+/* 울산AI에듀센터 Design System
+   Colors: Deep Navy/Blue + Gold Accent + White + Light Gray
+   Tone: Premium, Trust, AI Education
 */
 
 @layer base {
@@ -53,13 +53,14 @@
     --difficulty-practical: 262 83% 58%;
     --difficulty-advanced: 0 84% 60%;
 
-    /* KAEC Custom */
+    /* Custom */
     --navy: 222 47% 20%;
     --navy-light: 222 47% 35%;
     --mint: 168 76% 42%;
     --mint-light: 168 76% 90%;
     --gray-light: 220 14% 96%;
     --gray-medium: 220 9% 46%;
+    --gold: 45 93% 58%;
 
     --sidebar-background: 222 47% 11%;
     --sidebar-foreground: 0 0% 98%;
