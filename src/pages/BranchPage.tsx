@@ -13,7 +13,7 @@ interface BranchConfig {
   branchName: string;
   branchKey: "suji" | "ulsan";
   location: string;
-  courses: { title: string; desc: string; icon: React.ElementType }[];
+  courses: { title: string; desc: string; icon: React.ElementType; slug: string }[];
 }
 
 const branchConfigs: Record<string, BranchConfig> = {
