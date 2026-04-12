@@ -1,12 +1,9 @@
 import { Layout } from "@/components/layout/Layout";
 import { HeroSection } from "@/components/home/HeroSection";
-import { ValueCardsSection } from "@/components/home/ValueCardsSection";
-import { UserTypeSection } from "@/components/home/UserTypeSection";
-import { TopicCategoriesSection } from "@/components/home/TopicCategoriesSection";
-import { TopVideosSection } from "@/components/home/TopVideosSection";
+import { CourseCardsSection } from "@/components/home/CourseCardsSection";
 import { NewsSummarySection } from "@/components/home/NewsSummarySection";
-import { ContinueWatchingSection } from "@/components/home/ContinueWatchingSection";
-import { StatsCounter } from "@/components/home/StatsCounter";
+import { EnrollmentSection } from "@/components/home/EnrollmentSection";
+import { AlumniSection } from "@/components/home/AlumniSection";
 import { PartnerLogosSection } from "@/components/home/PartnerLogosSection";
 import { usePageTracking } from "@/hooks/useAnalytics";
 
@@ -16,13 +13,10 @@ const Index = () => {
   return (
     <Layout>
       <HeroSection />
-      <ValueCardsSection />
-      <UserTypeSection />
-      <TopicCategoriesSection />
-      <TopVideosSection />
+      <CourseCardsSection />
       <NewsSummarySection />
-      <ContinueWatchingSection />
-      <StatsCounter />
+      <EnrollmentSection />
+      <AlumniSection />
       <PartnerLogosSection />
     </Layout>
   );
