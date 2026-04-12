@@ -22,10 +22,10 @@ const branchConfigs: Record<string, BranchConfig> = {
     branchKey: "suji",
     location: "경기 용인시 수지구",
     courses: [
-      { title: "AI CEO 최고위과정", desc: "경영진을 위한 AI 전략 리더십 과정", icon: Crown },
-      { title: "AI 실무 활용과정", desc: "현업에 바로 적용하는 AI 실무 교육", icon: Briefcase },
-      { title: "기업 맞춤 AI교육", desc: "기업별 특화된 AI 도입 교육 프로그램", icon: Building2 },
-      { title: "AI 강사양성과정", desc: "AI 교육 전문 강사 양성 프로그램", icon: GraduationCap },
+      { title: "AI CEO 최고위과정", desc: "경영진을 위한 AI 전략 리더십 과정", icon: Crown, slug: "ai-ceo" },
+      { title: "AI 실무 활용과정", desc: "현업에 바로 적용하는 AI 실무 교육", icon: Briefcase, slug: "ai-practical" },
+      { title: "기업 맞춤 AI교육", desc: "기업별 특화된 AI 도입 교육 프로그램", icon: Building2, slug: "corporate" },
+      { title: "AI 강사양성과정", desc: "AI 교육 전문 강사 양성 프로그램", icon: GraduationCap, slug: "instructor" },
     ],
   },
   ulsan: {
@@ -33,10 +33,10 @@ const branchConfigs: Record<string, BranchConfig> = {
     branchKey: "ulsan",
     location: "울산광역시",
     courses: [
-      { title: "AI CEO 최고위과정", desc: "경영진을 위한 AI 전략 리더십 과정", icon: Crown },
-      { title: "AI 실무 활용과정", desc: "현업에 바로 적용하는 AI 실무 교육", icon: Briefcase },
-      { title: "AI 차세대리더과정", desc: "미래 리더를 위한 AI 역량 강화 과정", icon: Users },
-      { title: "기업 맞춤 AI교육", desc: "기업별 특화된 AI 도입 교육 프로그램", icon: Building2 },
+      { title: "AI CEO 최고위과정", desc: "경영진을 위한 AI 전략 리더십 과정", icon: Crown, slug: "ai-ceo" },
+      { title: "AI 실무 활용과정", desc: "현업에 바로 적용하는 AI 실무 교육", icon: Briefcase, slug: "ai-practical" },
+      { title: "AI 차세대리더과정", desc: "미래 리더를 위한 AI 역량 강화 과정", icon: Users, slug: "next-leader" },
+      { title: "기업 맞춤 AI교육", desc: "기업별 특화된 AI 도입 교육 프로그램", icon: Building2, slug: "corporate" },
     ],
   },
 };
