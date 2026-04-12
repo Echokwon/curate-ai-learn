@@ -101,7 +101,7 @@ const Auth = () => {
   return (
     <>
       <Helmet>
-        <title>로그인 - KAEC</title>
+        <title>로그인 - 울산AI에듀센터</title>
         <meta name="description" content="KAEC 로그인 페이지" />
       </Helmet>
 

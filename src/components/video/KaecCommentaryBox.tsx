@@ -22,7 +22,7 @@ export const KaecCommentaryBox = ({ kaecCommentary, relatedVideoIds }: KaecComme
           <Lightbulb className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <h2 className="text-xl font-bold text-foreground">KAEC 해설</h2>
+          <h2 className="text-xl font-bold text-foreground">울산AI 해설</h2>
           <p className="text-sm text-muted-foreground">이 영상을 최대한 활용하는 방법</p>
         </div>
       </div>
@@ -35,7 +35,7 @@ export const KaecCommentaryBox = ({ kaecCommentary, relatedVideoIds }: KaecComme
           </div>
           <div className="space-y-2">
             <h3 className="font-semibold text-foreground text-lg">
-              KAEC의 코멘트
+              울산AI에듀센터의 코멘트
             </h3>
             <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
               {commentary}

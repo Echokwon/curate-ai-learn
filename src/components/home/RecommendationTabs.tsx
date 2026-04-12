@@ -86,7 +86,7 @@ export const RecommendationTabs = () => {
           <TabsContent value="kaec" className="mt-0">
             <div className="mb-4">
               <p className="text-sm text-muted-foreground">
-                KAEC 에디터가 엄선한 AI 학습 영상입니다.
+                울산AI 에디터가 엄선한 AI 학습 영상입니다.
               </p>
             </div>
             {renderVideoGrid(kaecVideos, kaecLoading)}

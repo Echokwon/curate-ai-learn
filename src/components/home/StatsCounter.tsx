@@ -63,7 +63,7 @@ export const StatsCounter = () => {
       </div>
 
       <div className="container-kaec relative">
-        <h2 className="text-2xl md:text-3xl font-bold text-center text-white mb-12">KAEC 성과</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-center text-white mb-12">울산AI에듀센터 성과</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
           {stats.map((s) => (
             <CounterCard key={s.label} item={s} animate={visible} />
