@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Users, Building2, Star, BookOpen, Target, Monitor, Building, Handshake, Mail, MessageCircle } from "lucide-react";
 import { usePageTracking } from "@/hooks/useAnalytics";
-import kaecLogo from "@/assets/kaec-logo.png";
+import kaecLogo from "@/assets/kaec-logo-light.png";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const [visible, setVisible] = useState(false);
@@ -72,7 +72,7 @@ const Index = () => {
         <FadeIn delay={100}>
           <div className="text-center pt-14 px-5">
             <div className="flex items-center justify-center gap-3 mb-3">
-              <img src={kaecLogo} alt="한국AI에듀센터" className="h-20 w-auto object-contain brightness-[1.8] contrast-[1.1]" />
+              <img src={kaecLogo} alt="한국AI에듀센터" className="h-28 w-auto object-contain" />
             </div>
             <h1 className="text-[clamp(28px,5vw,42px)] font-extrabold tracking-tight mb-3 leading-tight text-white">
               한국AI에듀센터
