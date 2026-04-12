@@ -33,7 +33,7 @@ const About = () => {
             <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
               <img
                 src={missionVisionImage}
-                alt="KAEC Mission, Vision, Core Values"
+                alt="울산AI Mission, Vision, Core Values"
                 className="w-full h-auto object-contain"
               />
             </div>

@@ -67,7 +67,7 @@ export const RecommendationTabs = () => {
             <TabsList className="grid grid-cols-2 w-auto">
               <TabsTrigger value="kaec" className="flex items-center gap-2 px-4">
                 <Sparkles className="h-4 w-4" />
-                <span>KAEC PICK</span>
+                <span>울산AI PICK</span>
               </TabsTrigger>
               <TabsTrigger value="ai" className="flex items-center gap-2 px-4">
                 <Bot className="h-4 w-4" />
