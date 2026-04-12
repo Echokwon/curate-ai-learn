@@ -49,7 +49,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
   return (
     <BranchLayout branchName={config.branchName}>
       {/* Hero */}
-      <section className="relative overflow-hidden gradient-navy py-20 md:py-32 min-h-[60vh] flex items-center">
+      <section className="relative overflow-hidden gradient-navy py-12 md:py-20 flex items-center">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#C9A84C]/10 blur-[120px] animate-float" />
           <div className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full bg-blue-500/8 blur-[140px] animate-float-delay" />
@@ -77,7 +77,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             <Button
               size="lg"
               variant="outline"
-              className="border-white/20 text-white hover:bg-white/10 font-bold px-8 py-6"
+              className="border-[#C9A84C]/40 text-[#C9A84C] hover:bg-[#C9A84C]/10 font-bold px-8 py-6"
               onClick={() => document.getElementById("enrollment")?.scrollIntoView({ behavior: "smooth" })}
             >
               입학 상담
