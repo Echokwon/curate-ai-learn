@@ -78,7 +78,6 @@ export const EnrollmentSection = () => {
                 </div>
               </div>
             </div>
-            </div>
           </div>
 
           {/* Form */}
