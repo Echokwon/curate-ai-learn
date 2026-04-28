@@ -1,5 +1,6 @@
 import { BranchLayout } from "@/components/layout/BranchLayout";
 import { NewsSummarySection } from "@/components/home/NewsSummarySection";
+import { CeoColumnSection } from "@/components/home/CeoColumnSection";
 import { EnrollmentSection } from "@/components/home/EnrollmentSection";
 import { useVisibleEducationRecords } from "@/hooks/useRecords";
 import { usePageTracking } from "@/hooks/useAnalytics";
@@ -124,6 +125,9 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
 
       {/* News */}
       <NewsSummarySection />
+
+      {/* CEO Column */}
+      <CeoColumnSection />
 
       {/* Education Records */}
       <section id="records" className="py-16 md:py-24 bg-background">
