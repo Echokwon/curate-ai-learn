@@ -80,7 +80,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
               className="border-[#C9A84C]/40 text-[#C9A84C] hover:bg-[#C9A84C]/10 font-bold px-8 py-6"
               onClick={() => document.getElementById("enrollment")?.scrollIntoView({ behavior: "smooth" })}
             >
-              입학 상담
+              교육 상담
             </Button>
           </div>
         </div>
