@@ -50,7 +50,7 @@ export const EnrollmentSection = () => {
           {/* Contact Info */}
           <div className="text-white">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              입학 상담 · 문의
+              교육 상담 · 문의
             </h2>
             <p className="text-white/60 mb-8 text-base leading-relaxed">
               AI 교육에 관심이 있으시다면 편하게 문의해 주세요.
