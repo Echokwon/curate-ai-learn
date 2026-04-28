@@ -30,8 +30,8 @@ export const EnrollmentSection = () => {
         name: form.name,
         phone: form.phone,
         email: form.email || "미입력",
-        inquiry_type: `입학상담 - ${form.course}`,
-        message: form.message || "입학 상담 요청",
+        inquiry_type: `교육상담 - ${form.course}`,
+        message: form.message || "교육 상담 요청",
       });
       if (error) throw error;
       toast.success("상담 신청이 완료되었습니다. 빠른 시일 내 연락드리겠습니다.");
@@ -50,7 +50,7 @@ export const EnrollmentSection = () => {
           {/* Contact Info */}
           <div className="text-white">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              입학 상담 · 문의
+              교육 상담 · 문의
             </h2>
             <p className="text-white/60 mb-8 text-base leading-relaxed">
               AI 교육에 관심이 있으시다면 편하게 문의해 주세요.
@@ -75,15 +75,6 @@ export const EnrollmentSection = () => {
                 <div>
                   <p className="text-white/50 text-xs">이메일</p>
                   <p className="text-white font-medium">info@ulsan-ai.kr</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-gold" />
-                </div>
-                <div>
-                  <p className="text-white/50 text-xs">주소</p>
-                  <p className="text-white font-medium">울산광역시 남구</p>
                 </div>
               </div>
             </div>
