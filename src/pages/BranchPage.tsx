@@ -82,6 +82,15 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             >
               교육 상담
             </Button>
+            <Link to="/instructor">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/30 text-white hover:bg-white/10 font-bold px-8 py-6"
+              >
+                강사 소개
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
