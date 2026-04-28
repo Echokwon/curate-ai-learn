@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft, MessageCircleQuestion, Cpu, User, GraduationCap, Award, Target, Mic, Building2, Users, Presentation, BookOpen } from "lucide-react";
-import instructorPhoto from "@/assets/instructor-kwon-jaejin.png";
+import instructorPhoto from "@/assets/instructor-kwon-jaejin.jpg";
 
 const careers = [
   "(현) 바른질문연구소 대표",
