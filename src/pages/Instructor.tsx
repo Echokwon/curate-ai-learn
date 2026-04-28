@@ -89,14 +89,14 @@ const Instructor = () => {
       {/* Hero - Profile */}
       <section className="bg-gradient-to-b from-[#0A1628] to-[#1A2438] py-16 md:py-20">
         <div className="container-kaec">
-          <div className="grid md:grid-cols-[280px_1fr] gap-8 md:gap-12 items-start">
+          <div className="grid md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start">
             {/* Photo */}
             <div className="mx-auto md:mx-0">
-              <div className="relative w-64 h-64 md:w-72 md:h-72 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl">
+              <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
                 <img
                   src={instructorPhoto}
                   alt="권재진 대표"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-auto object-contain"
                 />
               </div>
             </div>
