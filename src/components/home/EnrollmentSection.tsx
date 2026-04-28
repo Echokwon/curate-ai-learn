@@ -77,15 +77,7 @@ export const EnrollmentSection = () => {
                   <p className="text-white font-medium">info@ulsan-ai.kr</p>
                 </div>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-gold" />
-                </div>
-                <div>
-                  <p className="text-white/50 text-xs">주소</p>
-                  <p className="text-white font-medium">울산광역시 남구</p>
-                </div>
-              </div>
+            </div>
             </div>
           </div>
 
