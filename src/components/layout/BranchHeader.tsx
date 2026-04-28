@@ -14,6 +14,7 @@ const navItems = [
   { label: "AI뉴스", href: "/news" },
   { label: "교육실적", href: "#records" },
   { label: "문의하기", href: "#enrollment" },
+  { label: "회사소개", href: "/about" },
 ];
 
 export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
