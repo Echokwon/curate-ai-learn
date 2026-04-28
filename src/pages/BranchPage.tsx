@@ -63,7 +63,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             한국AI에듀센터 <span className="text-[#C9A84C]">{config.branchName}</span>
           </h1>
           <p className="text-lg text-white/60 mb-8">
-            {config.location} — AI 교육의 새로운 기준
+            AI 교육의 새로운 기준
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
@@ -80,7 +80,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
               className="border-[#C9A84C]/40 text-[#C9A84C] hover:bg-[#C9A84C]/10 font-bold px-8 py-6"
               onClick={() => document.getElementById("enrollment")?.scrollIntoView({ behavior: "smooth" })}
             >
-              입학 상담
+              교육 상담
             </Button>
           </div>
         </div>
