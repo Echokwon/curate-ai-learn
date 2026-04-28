@@ -30,8 +30,8 @@ export const EnrollmentSection = () => {
         name: form.name,
         phone: form.phone,
         email: form.email || "미입력",
-        inquiry_type: `입학상담 - ${form.course}`,
-        message: form.message || "입학 상담 요청",
+        inquiry_type: `교육상담 - ${form.course}`,
+        message: form.message || "교육 상담 요청",
       });
       if (error) throw error;
       toast.success("상담 신청이 완료되었습니다. 빠른 시일 내 연락드리겠습니다.");
