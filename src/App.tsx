@@ -44,6 +44,7 @@ import AiMarketing from "./pages/AiMarketing";
 import ServicesHub from "./pages/ServicesHub";
 import BranchPage from "./pages/BranchPage";
 import CourseDetail from "./pages/CourseDetail";
+import Instructor from "./pages/Instructor";
 
 const queryClient = new QueryClient();
 
@@ -96,6 +97,7 @@ const App = () => (
             <Route path="/radio" element={<Radio />} />
             <Route path="/ai-marketing" element={<AiMarketing />} />
             <Route path="/services" element={<ServicesHub />} />
+            <Route path="/instructor" element={<Instructor />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
