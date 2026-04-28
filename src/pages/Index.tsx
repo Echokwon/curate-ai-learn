@@ -1,6 +1,18 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MapPin, Users, Building2, Star, BookOpen, Target, Monitor, Building, Handshake, Mail, MessageCircle } from "lucide-react";
+import {
+  MapPin,
+  Users,
+  Building2,
+  Star,
+  BookOpen,
+  Target,
+  Monitor,
+  Building,
+  Handshake,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import { usePageTracking } from "@/hooks/useAnalytics";
 import kaecLogo from "@/assets/kaec-logo.png";
 
@@ -82,11 +94,10 @@ const Index = () => {
                 Korea AI Education Center
               </span>
             </div>
-            <p className="text-[clamp(20px,2.2vw,26px)] font-semibold text-[#1A1F2E] mb-3">
-              AI 교육의 새로운 기준
-            </p>
+            <p className="text-[clamp(20px,2.2vw,26px)] font-semibold text-[#1A1F2E] mb-3">AI 교육의 새로운 기준</p>
             <p className="text-[clamp(16px,1.6vw,18px)] text-[#5A6478] max-w-[560px] mx-auto leading-loose">
-              AI 공부, 여기서부터 시작하세요.<br />
+              AI 공부, 여기서부터 시작하세요.
+              <br />
               실무 중심 AI 교육으로 당신의 경쟁력을 높이세요.
             </p>
           </div>
@@ -98,7 +109,10 @@ const Index = () => {
             {stats.map((s) => {
               const Icon = s.icon;
               return (
-                <div key={s.label} className="text-center py-7 px-3 bg-white rounded-2xl border border-[#E8E2D2] shadow-[0_4px_16px_rgba(184,146,58,0.06)]">
+                <div
+                  key={s.label}
+                  className="text-center py-7 px-3 bg-white rounded-2xl border border-[#E8E2D2] shadow-[0_4px_16px_rgba(184,146,58,0.06)]"
+                >
                   <Icon className="w-6 h-6 mx-auto mb-2 text-[#B8923A]" />
                   <div className="text-[clamp(28px,3.5vw,36px)] font-extrabold text-[#B8923A] mb-1">{s.number}</div>
                   <div className="text-[13px] font-medium text-[#5A6478]">{s.label}</div>
@@ -146,9 +160,7 @@ const Index = () => {
                     {branch.nextOpen}
                   </div>
 
-                  <p className="text-[14px] text-[#6B7A90] italic mb-6 leading-relaxed">
-                    "{branch.review}"
-                  </p>
+                  <p className="text-[14px] text-[#6B7A90] italic mb-6 leading-relaxed">"{branch.review}"</p>
 
                   <div className="w-full py-3.5 rounded-xl text-center text-base font-bold transition-all duration-300 bg-[#B8923A]/10 text-[#B8923A] group-hover:bg-[#B8923A] group-hover:text-white">
                     입장하기 →
@@ -195,7 +207,7 @@ const Index = () => {
             </Link>
             <div className="flex justify-center gap-7 mb-4 flex-wrap">
               <span className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium">
-                <Mail className="w-4 h-4" /> contact@kaec.ai
+                <Mail className="w-4 h-4" /> jjk2469@naver.com
               </span>
               <span className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium">
                 <MessageCircle className="w-4 h-4" /> 카카오톡 문의
