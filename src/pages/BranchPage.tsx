@@ -63,7 +63,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             한국AI에듀센터 <span className="text-[#C9A84C]">{config.branchName}</span>
           </h1>
           <p className="text-lg text-white/60 mb-8">
-            {config.location} — AI 교육의 새로운 기준
+            AI 교육의 새로운 기준
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
