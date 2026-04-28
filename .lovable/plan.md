@@ -1,86 +1,65 @@
+# 메인페이지 디자인 개선 계획
 
-
-## 한국AI에듀센터 전면 재구성 — 지점 선택 랜딩 + 수지점/울산점 분리
-
-### 구조 개요
-
-```text
-/           → 지점 선택 랜딩 (수지점 | 울산점)
-/suji       → 수지점 메인 페이지 (기존 콘텐츠 기반)
-/ulsan      → 울산점 메인 페이지 (동일 구조, 텍스트만 변경)
-/services   → 전체 서비스 허브 (유지)
-```
+## 변경 요청 요약
+1. 히어로 섹션 카피("AI 교육의 새로운 기준" 등) 글씨 크기 확대 및 가독성 향상
+2. 지점 카드 순서 교체 → 울산점(왼쪽), 수지점(오른쪽)
+3. 페이지 전체 폰트 크기 업스케일
+4. 전체 톤을 다크 → **밝은(라이트) 디자인**으로 전환
 
 ---
 
-### 1. 브랜드 일괄 변경
+## 1. 라이트 테마 전환 (`src/pages/Index.tsx`)
 
-- "울산AI에듀센터" → "한국AI에듀센터" (모든 파일)
-- 영문명: "Korea AI Education Center"
-- `index.html` 메타 태그 업데이트
-- Footer 슬로건·연락처를 본사 기준으로 변경
+새 컬러 팔레트 (프리미엄 라이트):
+- 배경: `#F8F6F1` (웜 아이보리)
+- 카드 배경: `#FFFFFF` + 부드러운 보더 `#E8E2D2`
+- 메인 텍스트: `#1A1F2E` (기존 다크톤 유지 → 강한 대비)
+- 서브 텍스트: `#5A6478`
+- 약한 텍스트: `#8896AB`
+- 포인트 골드: `#B8923A` (라이트 배경에서 가독성 위해 살짝 진하게)
+- Ambient glow: 골드 톤 잔잔하게 유지
 
-### 2. 새 메인 페이지 (`src/pages/Index.tsx`)
+로고는 다시 **다크 버전(`kaec-logo.png`)** 으로 교체 (밝은 배경에 적합).
 
-풀스크린 다크 네이비 배경의 지점 선택 랜딩:
+## 2. 타이포그래피 업스케일 (가독성 강화)
 
-- 상단 중앙: "한국AI에듀센터" 로고 + 슬로건
-- 좌/우 50:50 분할 카드:
-  - **수지점** → `/suji` 이동 (호버 시 골드 글로우)
-  - **울산점** → `/ulsan` 이동
-- 각 카드에 지점명 + 한 줄 소개
-- 골드 포인트 `#C9A84C` 사용
-- Layout(Header/Footer) 없이 독립 페이지
+| 요소 | 기존 | 변경 |
+|---|---|---|
+| 메인 타이틀 (한국AI에듀센터) | `clamp(28px,5vw,42px)` | `clamp(40px,6vw,64px)` + `font-black` |
+| 영문 배지 | `text-xs md:text-sm` | `text-sm md:text-base` |
+| 서브 카피 1 ("AI 교육의 새로운 기준") | `15px` | `clamp(20px,2.2vw,26px)` + `font-semibold` |
+| 서브 카피 2 (2줄 설명) | `13px` / `max-w-[380px]` | `clamp(16px,1.6vw,18px)` + `max-w-[560px]` + `leading-loose` |
+| Stats 숫자 | `clamp(18px,3vw,24px)` | `clamp(28px,3.5vw,36px)` |
+| Stats 라벨 | `11px` | `13px` |
+| 지점명 | `22px` | `28px` |
+| 지점 지역 / 후기 / 개강일 | `12~13px` | `14~15px` |
+| 코스 태그 칩 | `11px` | `13px` |
+| "입장하기" 버튼 | `text-sm` | `text-base font-bold` |
+| Services 섹션 제목 | `22px` | `28px` |
+| Services 카드 제목 | `text-sm` | `text-base` |
+| Services 카드 설명 | `11px` | `13px` |
+| Footer 텍스트들 | `11~13px` | `13~14px` |
 
-### 3. 지점 페이지 컴포넌트 (`src/pages/BranchPage.tsx`)
+또한 히어로 섹션 좌우 패딩과 max-width를 늘려 큰 텍스트가 자연스럽게 호흡하도록 조정.
 
-수지점/울산점 공용 컴포넌트. `branch` prop으로 분기:
+## 3. 지점 카드 순서 변경
 
-| 섹션 | 구현 |
-|------|------|
-| Hero | "한국AI에듀센터 {지점명}" + 다크 네이비 배경 |
-| 과정 카드 | 수지: CEO/실무/기업교육/강사양성, 울산: CEO/실무/차세대리더/기업교육 |
-| AI 뉴스 | 기존 `NewsSummarySection` 재활용 |
-| 교육 실적 | 기존 `useVisibleEducationRecords` 훅 활용 |
-| 수강 신청 CTA | 기존 `EnrollmentSection` 재활용 |
+`branches` 배열의 순서를 **울산점 → 수지점**으로 교체. (왼쪽이 울산, 오른쪽이 수지)
 
-### 4. 지점 전용 Header (`src/components/layout/BranchHeader.tsx`)
+## 4. 라이트 모드용 카드 스타일
 
-- 좌측: "← 지점 선택" 버튼 (/ 로 이동)
-- 중앙: 로고 + 지점명
-- 메뉴: 홈(/) / 과정소개 / AI뉴스 / 교육실적 / 문의하기
-- 기존 인증·검색·테마 기능 유지
+- 지점 카드: 흰 배경 + `shadow-[0_4px_20px_rgba(184,146,58,0.08)]`, 호버 시 `shadow-[0_20px_40px_rgba(184,146,58,0.15)]` + 골드 보더 강조
+- 코스 태그 칩: `bg-[#F4EFE0]`, 텍스트 `#5A6478`, 보더 `#E8E2D2`
+- "입장하기" 버튼: 평상시 `bg-[#B8923A]/10 text-[#B8923A]`, 호버 시 `bg-[#B8923A] text-white`
+- Stats 카드: 흰 배경 + 미세한 보더, 골드 숫자
+- Services 카드: 동일한 화이트 카드 스타일
+- Footer 보더: `#E8E2D2`
 
-### 5. 지점 전용 Layout (`src/components/layout/BranchLayout.tsx`)
+## 5. 영향 범위
 
-`BranchHeader` + `Footer`를 감싸는 레이아웃 컴포넌트.
+- **수정 파일**: `src/pages/Index.tsx` (단일 파일)
+- BranchPage / Header 등 다른 페이지는 이번 변경에 포함하지 않음 (요청에 없음).
+  - 추후 원하시면 다른 페이지도 라이트 톤으로 통일 가능.
 
-### 6. 라우팅 (`src/App.tsx`)
-
-```text
-/        → Index (지점 선택 랜딩)
-/suji    → BranchPage (branch="suji")
-/ulsan   → BranchPage (branch="ulsan")
-/services → ServicesHub (유지)
-기존 라우트 전부 유지
-```
-
-### 7. Footer 업데이트
-
-- 브랜드: "한국AI에듀센터"
-- 양 지점 연락처 표시
-
-### 수정 파일
-
-| 파일 | 작업 |
-|------|------|
-| `index.html` | 메타 태그 "한국AI에듀센터"로 변경 |
-| `src/pages/Index.tsx` | 지점 선택 랜딩 페이지로 교체 |
-| `src/pages/BranchPage.tsx` | 신규 — 지점 공용 메인 페이지 |
-| `src/components/layout/BranchHeader.tsx` | 신규 — 지점 전용 헤더 |
-| `src/components/layout/BranchLayout.tsx` | 신규 — 지점 전용 레이아웃 |
-| `src/components/layout/Header.tsx` | 브랜드명 변경 |
-| `src/components/layout/Footer.tsx` | 브랜드명 + 지점 정보 변경 |
-| `src/App.tsx` | `/suji`, `/ulsan` 라우트 추가 |
-| 기타 60+ 파일 | "울산AI에듀센터" → "한국AI에듀센터" 텍스트 교체 |
-
+## 확인 사항
+- 라이트 테마 적용 시 다른 내부 페이지(/suji, /ulsan 등)는 그대로 다크 유지해도 되는지? → 기본은 메인페이지만 라이트로 변경하고, 추후 요청 시 확장하는 방향으로 진행합니다.

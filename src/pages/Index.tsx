@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Users, Building2, Star, BookOpen, Target, Monitor, Building, Handshake, Mail, MessageCircle } from "lucide-react";
 import { usePageTracking } from "@/hooks/useAnalytics";
-import kaecLogo from "@/assets/kaec-logo-light.png";
+import kaecLogo from "@/assets/kaec-logo.png";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const [visible, setVisible] = useState(false);
@@ -33,15 +33,6 @@ const stats = [
 
 const branches = [
   {
-    key: "suji",
-    name: "수지점",
-    region: "경기 용인시 수지구",
-    courses: ["AI CEO과정", "AI실무과정", "기업교육", "강사양성"],
-    path: "/suji",
-    nextOpen: "2026년 5월 개강 예정",
-    review: "실무에 바로 적용할 수 있어서 정말 좋았습니다.",
-  },
-  {
     key: "ulsan",
     name: "울산점",
     region: "울산광역시",
@@ -49,6 +40,15 @@ const branches = [
     path: "/ulsan",
     nextOpen: "2026년 5월 개강 예정",
     review: "AI를 이렇게 쉽게 배울 수 있다니 놀랍습니다.",
+  },
+  {
+    key: "suji",
+    name: "수지점",
+    region: "경기 용인시 수지구",
+    courses: ["AI CEO과정", "AI실무과정", "기업교육", "강사양성"],
+    path: "/suji",
+    nextOpen: "2026년 5월 개강 예정",
+    review: "실무에 바로 적용할 수 있어서 정말 좋았습니다.",
   },
 ];
 
@@ -63,27 +63,29 @@ const Index = () => {
   usePageTracking();
 
   return (
-    <div className="min-h-screen bg-[#1A1F2E] text-[#E8ECF2] overflow-x-hidden">
+    <div className="min-h-screen bg-[#F8F6F1] text-[#1A1F2E] overflow-x-hidden">
       {/* Ambient glow */}
-      <div className="fixed top-[-30%] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(201,168,76,0.04)_0%,transparent_70%)] pointer-events-none z-0" />
+      <div className="fixed top-[-30%] left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-[radial-gradient(circle,rgba(184,146,58,0.10)_0%,transparent_70%)] pointer-events-none z-0" />
 
       <div className="relative z-10">
         {/* ── Hero ── */}
         <FadeIn delay={100}>
-          <div className="text-center pt-14 px-5">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <img src={kaecLogo} alt="한국AI에듀센터" className="h-28 w-auto object-contain" />
+          <div className="text-center pt-16 px-6">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <img src={kaecLogo} alt="한국AI에듀센터" className="h-32 w-auto object-contain" />
             </div>
-            <h1 className="text-[clamp(28px,5vw,42px)] font-extrabold tracking-tight mb-3 leading-tight text-white">
+            <h1 className="text-[clamp(40px,6vw,64px)] font-black tracking-tight mb-4 leading-[1.1] text-[#1A1F2E]">
               한국AI에듀센터
             </h1>
-            <div className="inline-flex items-center rounded-full border border-[#C9A84C] px-6 py-1.5 mb-4">
-              <span className="text-xs md:text-sm tracking-[0.08em] text-[#C9A84C] font-semibold">
+            <div className="inline-flex items-center rounded-full border-2 border-[#B8923A] px-7 py-2 mb-6">
+              <span className="text-sm md:text-base tracking-[0.10em] text-[#B8923A] font-bold">
                 Korea AI Education Center
               </span>
             </div>
-            <p className="text-[15px] text-[#8896AB] mb-1.5">AI 교육의 새로운 기준</p>
-            <p className="text-[13px] text-[#6B7A90] max-w-[380px] mx-auto leading-relaxed">
+            <p className="text-[clamp(20px,2.2vw,26px)] font-semibold text-[#1A1F2E] mb-3">
+              AI 교육의 새로운 기준
+            </p>
+            <p className="text-[clamp(16px,1.6vw,18px)] text-[#5A6478] max-w-[560px] mx-auto leading-loose">
               AI 공부, 여기서부터 시작하세요.<br />
               실무 중심 AI 교육으로 당신의 경쟁력을 높이세요.
             </p>
@@ -92,14 +94,14 @@ const Index = () => {
 
         {/* ── Stats ── */}
         <FadeIn delay={300}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-[680px] mx-auto mt-10 px-5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-[820px] mx-auto mt-14 px-6">
             {stats.map((s) => {
               const Icon = s.icon;
               return (
-                <div key={s.label} className="text-center py-5 px-2 bg-[#232A3C] rounded-2xl border border-[#2E3750]">
-                  <Icon className="w-5 h-5 mx-auto mb-1.5 text-[#6B7A90]" />
-                  <div className="text-[clamp(18px,3vw,24px)] font-extrabold text-[#C9A84C] mb-0.5">{s.number}</div>
-                  <div className="text-[11px] text-[#8896AB]">{s.label}</div>
+                <div key={s.label} className="text-center py-7 px-3 bg-white rounded-2xl border border-[#E8E2D2] shadow-[0_4px_16px_rgba(184,146,58,0.06)]">
+                  <Icon className="w-6 h-6 mx-auto mb-2 text-[#B8923A]" />
+                  <div className="text-[clamp(28px,3.5vw,36px)] font-extrabold text-[#B8923A] mb-1">{s.number}</div>
+                  <div className="text-[13px] font-medium text-[#5A6478]">{s.label}</div>
                 </div>
               );
             })}
@@ -108,47 +110,47 @@ const Index = () => {
 
         {/* ── Branch Cards ── */}
         <FadeIn delay={500}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-[740px] mx-auto mt-12 px-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[840px] mx-auto mt-14 px-6">
             {branches.map((branch) => (
               <Link
                 key={branch.key}
                 to={branch.path}
-                className="group relative overflow-hidden rounded-[20px] border border-[#2E3750] bg-gradient-to-br from-[#232A3C] to-[#1E2535] transition-all duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] hover:border-[#C9A84C]/40"
+                className="group relative overflow-hidden rounded-[20px] border border-[#E8E2D2] bg-white shadow-[0_4px_20px_rgba(184,146,58,0.08)] transition-all duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(184,146,58,0.18)] hover:border-[#B8923A]/50"
               >
                 {/* Image area */}
-                <div className="h-[100px] flex items-center justify-center border-b border-[#2E3750] relative overflow-hidden bg-[#C9A84C]/[0.03]">
-                  <div className="absolute w-[120px] h-[120px] rounded-full -top-5 -right-5 bg-[#C9A84C]/[0.04]" />
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-[#C9A84C]/15 border border-[#C9A84C]/25">
-                    <MapPin className="w-5 h-5 text-[#C9A84C]" />
+                <div className="h-[110px] flex items-center justify-center border-b border-[#E8E2D2] relative overflow-hidden bg-[#FBF8EF]">
+                  <div className="absolute w-[140px] h-[140px] rounded-full -top-6 -right-6 bg-[#B8923A]/[0.08]" />
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#B8923A]/15 border border-[#B8923A]/30">
+                    <MapPin className="w-6 h-6 text-[#B8923A]" />
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-[22px] font-bold mb-1 text-white">{branch.name}</h3>
-                  <p className="text-[13px] text-[#C9A84C] mb-4">{branch.region}</p>
+                <div className="p-7">
+                  <h3 className="text-[28px] font-bold mb-1.5 text-[#1A1F2E]">{branch.name}</h3>
+                  <p className="text-[15px] font-semibold text-[#B8923A] mb-5">{branch.region}</p>
 
-                  <div className="flex flex-wrap gap-1.5 mb-4">
+                  <div className="flex flex-wrap gap-2 mb-5">
                     {branch.courses.map((course) => (
                       <span
                         key={course}
-                        className="text-[11px] px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[#8896AB]"
+                        className="text-[13px] px-3 py-1.5 rounded-full bg-[#F4EFE0] border border-[#E8E2D2] text-[#5A6478] font-medium"
                       >
                         {course}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-[12px] text-[#8896AB] mb-2">
-                    <span className="text-[#C9A84C]">▸</span>
+                  <div className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium mb-2">
+                    <span className="text-[#B8923A]">▸</span>
                     {branch.nextOpen}
                   </div>
 
-                  <p className="text-[12px] text-[#6B7A90] italic mb-5 leading-relaxed">
+                  <p className="text-[14px] text-[#6B7A90] italic mb-6 leading-relaxed">
                     "{branch.review}"
                   </p>
 
-                  <div className="w-full py-3 rounded-xl text-center text-sm font-bold transition-all duration-300 bg-[#C9A84C]/15 text-[#C9A84C] group-hover:bg-[#C9A84C] group-hover:text-[#1A1F2E]">
+                  <div className="w-full py-3.5 rounded-xl text-center text-base font-bold transition-all duration-300 bg-[#B8923A]/10 text-[#B8923A] group-hover:bg-[#B8923A] group-hover:text-white">
                     입장하기 →
                   </div>
                 </div>
@@ -159,22 +161,22 @@ const Index = () => {
 
         {/* ── Services ── */}
         <FadeIn delay={700}>
-          <div className="max-w-[740px] mx-auto mt-16 px-5">
-            <div className="text-center mb-7">
-              <p className="text-[11px] font-bold text-[#C9A84C] tracking-[0.12em] uppercase mb-2">Our Services</p>
-              <h2 className="text-[22px] font-bold text-white">KAEC에서 할 수 있는 것들</h2>
+          <div className="max-w-[840px] mx-auto mt-20 px-6">
+            <div className="text-center mb-9">
+              <p className="text-[13px] font-bold text-[#B8923A] tracking-[0.14em] uppercase mb-3">Our Services</p>
+              <h2 className="text-[28px] md:text-[32px] font-bold text-[#1A1F2E]">KAEC에서 할 수 있는 것들</h2>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {services.map((s) => {
                 const Icon = s.icon;
                 return (
                   <div
                     key={s.title}
-                    className="bg-[#232A3C]/60 rounded-2xl p-6 md:p-5 text-center border border-[#2E3750] hover:border-[#C9A84C]/30 hover:-translate-y-0.5 hover:bg-[#232A3C] hover:shadow-md transition-all duration-300"
+                    className="bg-white rounded-2xl p-6 text-center border border-[#E8E2D2] shadow-[0_4px_16px_rgba(184,146,58,0.06)] hover:border-[#B8923A]/40 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(184,146,58,0.14)] transition-all duration-300"
                   >
-                    <Icon className="w-7 h-7 mx-auto mb-3 text-[#C9A84C]" />
-                    <h4 className="text-sm font-bold mb-2 text-[#E8ECF2]">{s.title}</h4>
-                    <p className="text-[11px] text-[#8896AB] leading-relaxed">{s.desc}</p>
+                    <Icon className="w-8 h-8 mx-auto mb-3 text-[#B8923A]" />
+                    <h4 className="text-base font-bold mb-2 text-[#1A1F2E]">{s.title}</h4>
+                    <p className="text-[13px] text-[#5A6478] leading-relaxed">{s.desc}</p>
                   </div>
                 );
               })}
@@ -184,22 +186,22 @@ const Index = () => {
 
         {/* ── Footer ── */}
         <FadeIn delay={900}>
-          <div className="mt-16 py-7 px-5 border-t border-[#2E3750] text-center">
+          <div className="mt-20 py-9 px-5 border-t border-[#E8E2D2] text-center">
             <Link
               to="/services"
-              className="inline-block px-7 py-2.5 rounded-full border border-[#C9A84C]/40 text-[#C9A84C] text-[13px] font-semibold hover:bg-[#C9A84C]/10 transition-colors mb-4"
+              className="inline-block px-8 py-3 rounded-full border-2 border-[#B8923A]/50 text-[#B8923A] text-[14px] font-bold hover:bg-[#B8923A]/10 transition-colors mb-5"
             >
               전체 서비스 보기 →
             </Link>
-            <div className="flex justify-center gap-6 mb-4">
-              <span className="flex items-center gap-1.5 text-[12px] text-[#6B7A90]">
-                <Mail className="w-3.5 h-3.5" /> contact@kaec.ai
+            <div className="flex justify-center gap-7 mb-4 flex-wrap">
+              <span className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium">
+                <Mail className="w-4 h-4" /> contact@kaec.ai
               </span>
-              <span className="flex items-center gap-1.5 text-[12px] text-[#6B7A90]">
-                <MessageCircle className="w-3.5 h-3.5" /> 카카오톡 문의
+              <span className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium">
+                <MessageCircle className="w-4 h-4" /> 카카오톡 문의
               </span>
             </div>
-            <p className="text-[11px] text-[#4A566A]">© 2026 한국AI에듀센터. All rights reserved.</p>
+            <p className="text-[13px] text-[#8896AB]">© 2026 한국AI에듀센터. All rights reserved.</p>
           </div>
         </FadeIn>
       </div>
