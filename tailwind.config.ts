@@ -110,6 +110,10 @@ export default {
           "0%, 100%": { boxShadow: "0 0 8px hsl(168 76% 42% / 0.3)" },
           "50%": { boxShadow: "0 0 20px hsl(168 76% 42% / 0.6)" },
         },
+        "profile-in": {
+          from: { opacity: "0", transform: "translateY(16px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -120,6 +124,7 @@ export default {
         "float-delay": "float 10s ease-in-out 2s infinite",
         "float-slow": "float 12s ease-in-out 4s infinite",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        "profile-in": "profile-in 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
       },
       spacing: {
         "18": "4.5rem",
