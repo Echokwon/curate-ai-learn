@@ -168,6 +168,75 @@ const Instructor = () => {
         </div>
       </section>
 
+      {/* Associate Researcher */}
+      <section className="py-16 md:py-20 bg-background border-b border-border">
+        <div className="container-kaec">
+          <div className="grid md:grid-cols-[280px_1fr] gap-8 md:gap-12 items-start">
+            {/* Photo placeholder */}
+            <div className="mx-auto md:mx-0">
+              <div className="relative w-64 md:w-72 aspect-[3/4] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-xl bg-gradient-to-br from-[#0A1628] to-[#1A2438] flex items-center justify-center">
+                <User className="w-24 h-24 text-[#C9A84C]/40" />
+              </div>
+            </div>
+
+            {/* Profile Info */}
+            <div className="text-center md:text-left">
+              <p className="text-[#C9A84C] text-sm md:text-base mb-3 font-medium">
+                AI 기술과 교육의 다리를 놓습니다
+              </p>
+              <div className="flex items-baseline justify-center md:justify-start gap-3 mb-4 flex-wrap">
+                <h2 className="text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+                  권민구
+                </h2>
+                <span className="text-lg md:text-xl text-muted-foreground font-medium">
+                  전임 연구원
+                </span>
+              </div>
+              <p className="text-sm text-muted-foreground/80 mb-4 italic">
+                Associate Research Engineer
+              </p>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#C9A84C] font-semibold">
+                <span>한국AI에듀센터 연구원</span>
+                <span className="text-muted-foreground/30">|</span>
+                <span>AI 교육 콘텐츠 개발</span>
+              </div>
+              <p className="text-foreground/80 leading-relaxed mb-3 text-base md:text-lg">
+                생성형 AI 기술 연구와 교육 콘텐츠 개발을 담당하며,
+                <br className="hidden md:block" />
+                실무 현장에 적용 가능한 AI 솔루션을 설계하고 있습니다.
+              </p>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                최신 AI 트렌드를 분석하고, 교육 프로그램과 플랫폼에
+                <br className="hidden md:block" />
+                기술적 깊이를 더하는 연구·개발 활동을 수행합니다.
+              </p>
+
+              {/* Mini info grid */}
+              <div className="grid sm:grid-cols-3 gap-3 mt-8">
+                <div className="rounded-lg border border-border bg-card p-4">
+                  <p className="text-xs text-muted-foreground mb-1">전문 분야</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    생성형 AI / 프롬프트 엔지니어링
+                  </p>
+                </div>
+                <div className="rounded-lg border border-border bg-card p-4">
+                  <p className="text-xs text-muted-foreground mb-1">담당 업무</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    AI 콘텐츠 R&D / 플랫폼 개발
+                  </p>
+                </div>
+                <div className="rounded-lg border border-border bg-card p-4">
+                  <p className="text-xs text-muted-foreground mb-1">관심 영역</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    AI 교육 자동화 / LLM 활용
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Three columns: career / expertise / certs */}
       <section className="py-16 md:py-20 bg-background">
         <div className="container-kaec grid md:grid-cols-3 gap-6">
