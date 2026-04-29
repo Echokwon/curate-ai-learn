@@ -250,7 +250,7 @@ const Instructor = () => {
                   <img
                     src={minguPhoto}
                     alt="권민구 전임 연구원"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-[center_15%]"
                   />
                 </div>
               )}
