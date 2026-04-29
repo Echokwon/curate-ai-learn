@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     {
       name: "html-build-version",
-      transformIndexHtml(html) {
+      transformIndexHtml(html: string) {
         return html
           .replace(/%BUILD_VERSION%/g, BUILD_VERSION)
           .replace(
