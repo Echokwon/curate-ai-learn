@@ -61,6 +61,7 @@ const topics = [
 ];
 
 const Instructor = () => {
+  const [activeProfile, setActiveProfile] = useState<"jaejin" | "mingu">("jaejin");
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
