@@ -465,12 +465,25 @@ const ProfileCard = ({
       <h3 className="text-xl font-bold text-foreground">{title}</h3>
     </div>
     <ul className="space-y-2.5">
-      {items.map((item) => (
-        <li key={item} className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
-          <span className="text-[#C9A84C] mt-1">•</span>
-          <span>{item}</span>
-        </li>
-      ))}
+      {items.map((item) => {
+        if (item.startsWith("#")) {
+          return (
+            <li
+              key={item}
+              className="pt-3 first:pt-0 text-sm font-bold text-foreground flex items-center gap-2"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
+              <span>{item.slice(1)}</span>
+            </li>
+          );
+        }
+        return (
+          <li key={item} className="flex gap-2 text-sm text-muted-foreground leading-relaxed pl-3.5">
+            <span className="text-[#C9A84C] mt-1">•</span>
+            <span>{item}</span>
+          </li>
+        );
+      })}
     </ul>
   </div>
 );
