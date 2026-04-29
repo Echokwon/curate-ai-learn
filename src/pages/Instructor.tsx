@@ -22,6 +22,7 @@ import {
   Bot,
 } from "lucide-react";
 import instructorPhoto from "@/assets/instructor-kwon-jaejin.jpg";
+import minguPhoto from "@/assets/instructor-mingu.png";
 
 type ProfileKey = "jaejin" | "mingu";
 
@@ -245,8 +246,12 @@ const Instructor = () => {
                   />
                 </div>
               ) : (
-                <div className="relative w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-gradient-to-br from-[#0A1628] to-[#1A2438] flex items-center justify-center">
-                  <User className="w-28 h-28 text-[#C9A84C]/40" />
+                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
+                  <img
+                    src={minguPhoto}
+                    alt="권민구 전임 연구원"
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
               )}
             </div>
