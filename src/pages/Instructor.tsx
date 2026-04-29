@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { ArrowLeft, MessageCircleQuestion, Cpu, User, GraduationCap, Award, Target, Mic, Building2, Users, Presentation, BookOpen } from "lucide-react";
 import instructorPhoto from "@/assets/instructor-kwon-jaejin.jpg";
 
@@ -60,6 +61,7 @@ const topics = [
 ];
 
 const Instructor = () => {
+  const [activeProfile, setActiveProfile] = useState<"jaejin" | "mingu">("jaejin");
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -89,151 +91,175 @@ const Instructor = () => {
       {/* Hero - Profile */}
       <section className="bg-gradient-to-b from-[#0A1628] to-[#1A2438] py-16 md:py-20">
         <div className="container-kaec">
-          <div className="grid md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start">
-            {/* Photo */}
-            <div className="mx-auto md:mx-0">
-              <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
-                <img
-                  src={instructorPhoto}
-                  alt="권재진 대표"
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-            </div>
-
-            {/* Profile Info */}
-            <div className="text-center md:text-left">
-              <p className="text-[#C9A84C] text-sm md:text-base mb-3 font-medium">
-                바른 질문으로 바른 미래를 만듭니다
-              </p>
-              <div className="flex items-baseline justify-center md:justify-start gap-3 mb-4">
-                <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
-                  권재진
-                </h1>
-                <span className="text-xl md:text-2xl text-white/80 font-medium">대표</span>
-              </div>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#C9A84C] font-semibold">
-                <span>바른질문연구소 대표</span>
-                <span className="text-white/30">|</span>
-                <span>한국AI에듀센터 대표</span>
-              </div>
-              <p className="text-white/80 leading-relaxed mb-3 text-base md:text-lg">
-                질문과 AI 교육을 융합하여 개인과 조직의 성장을 돕는
-                <br className="hidden md:block" />
-                교육 전문가이자 기업·공공기관의 교육혁신 파트너로 활동하고 있습니다.
-              </p>
-              <p className="text-white/70 leading-relaxed text-sm md:text-base">
-                생성형 AI 시대에 필요한 질문력, 사고력, 활용 역량을 키워
-                <br className="hidden md:block" />
-                더 나은 미래 교육을 만들어 갑니다.
-              </p>
+          {/* Profile Toggle */}
+          <div className="flex justify-center mb-10">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+              <button
+                onClick={() => setActiveProfile("jaejin")}
+                className={`px-5 md:px-7 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all ${
+                  activeProfile === "jaejin"
+                    ? "bg-[#C9A84C] text-[#0A1628] shadow-lg"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                권재진 대표
+              </button>
+              <button
+                onClick={() => setActiveProfile("mingu")}
+                className={`px-5 md:px-7 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all ${
+                  activeProfile === "mingu"
+                    ? "bg-[#C9A84C] text-[#0A1628] shadow-lg"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                권민구 연구원
+              </button>
             </div>
           </div>
 
-          {/* Two Brand Cards */}
-          <div className="grid md:grid-cols-2 gap-4 mt-12">
-            <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/15 flex items-center justify-center">
-                  <MessageCircleQuestion className="w-6 h-6 text-[#C9A84C]" />
-                </div>
-                <div>
-                  <h3 className="text-white font-bold text-lg">바른질문연구소</h3>
-                  <p className="text-white/50 text-xs">Barun Question Institute</p>
-                </div>
-              </div>
-              <ul className="space-y-1.5 text-sm text-white/70">
-                <li>• 바른질문® 프로그램 개발 및 보급</li>
-                <li>• 사고력·문제해결력·의사소통 교육</li>
-                <li>• 교사 및 강사 양성, 조직 교육 컨설팅</li>
-              </ul>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/15 flex items-center justify-center">
-                  <Cpu className="w-6 h-6 text-[#C9A84C]" />
-                </div>
-                <div>
-                  <h3 className="text-white font-bold text-lg">한국AI에듀센터</h3>
-                  <p className="text-white/50 text-xs">Korea AI Education Center</p>
+          {activeProfile === "jaejin" ? (
+            <div className="grid md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start animate-in fade-in duration-300">
+              {/* Photo */}
+              <div className="mx-auto md:mx-0">
+                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
+                  <img
+                    src={instructorPhoto}
+                    alt="권재진 대표"
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
               </div>
-              <ul className="space-y-1.5 text-sm text-white/70">
-                <li>• 생성형 AI 활용 교육 및 실무 적용 과정 운영</li>
-                <li>• 기업·공공기관·학교 대상 맞춤형 AI 교육</li>
-                <li>• AI 강사 양성 및 교육 콘텐츠 개발</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Associate Researcher */}
-      <section className="py-16 md:py-20 bg-background border-b border-border">
-        <div className="container-kaec">
-          <div className="grid md:grid-cols-[280px_1fr] gap-8 md:gap-12 items-start">
-            {/* Photo placeholder */}
-            <div className="mx-auto md:mx-0">
-              <div className="relative w-64 md:w-72 aspect-[3/4] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-xl bg-gradient-to-br from-[#0A1628] to-[#1A2438] flex items-center justify-center">
-                <User className="w-24 h-24 text-[#C9A84C]/40" />
+              {/* Profile Info */}
+              <div className="text-center md:text-left">
+                <p className="text-[#C9A84C] text-sm md:text-base mb-3 font-medium">
+                  바른 질문으로 바른 미래를 만듭니다
+                </p>
+                <div className="flex items-baseline justify-center md:justify-start gap-3 mb-4">
+                  <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
+                    권재진
+                  </h1>
+                  <span className="text-xl md:text-2xl text-white/80 font-medium">대표</span>
+                </div>
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#C9A84C] font-semibold">
+                  <span>바른질문연구소 대표</span>
+                  <span className="text-white/30">|</span>
+                  <span>한국AI에듀센터 대표</span>
+                </div>
+                <p className="text-white/80 leading-relaxed mb-3 text-base md:text-lg">
+                  질문과 AI 교육을 융합하여 개인과 조직의 성장을 돕는
+                  <br className="hidden md:block" />
+                  교육 전문가이자 기업·공공기관의 교육혁신 파트너로 활동하고 있습니다.
+                </p>
+                <p className="text-white/70 leading-relaxed text-sm md:text-base">
+                  생성형 AI 시대에 필요한 질문력, 사고력, 활용 역량을 키워
+                  <br className="hidden md:block" />
+                  더 나은 미래 교육을 만들어 갑니다.
+                </p>
               </div>
             </div>
-
-            {/* Profile Info */}
-            <div className="text-center md:text-left">
-              <p className="text-[#C9A84C] text-sm md:text-base mb-3 font-medium">
-                AI 기술과 교육의 다리를 놓습니다
-              </p>
-              <div className="flex items-baseline justify-center md:justify-start gap-3 mb-4 flex-wrap">
-                <h2 className="text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                  권민구
-                </h2>
-                <span className="text-lg md:text-xl text-muted-foreground font-medium">
-                  전임 연구원
-                </span>
+          ) : (
+            <div className="grid md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start animate-in fade-in duration-300">
+              {/* Photo placeholder */}
+              <div className="mx-auto md:mx-0">
+                <div className="relative w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-gradient-to-br from-[#0A1628] to-[#1A2438] flex items-center justify-center">
+                  <User className="w-28 h-28 text-[#C9A84C]/40" />
+                </div>
               </div>
-              <p className="text-sm text-muted-foreground/80 mb-4 italic">
-                Associate Research Engineer
-              </p>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#C9A84C] font-semibold">
-                <span>한국AI에듀센터 연구원</span>
-                <span className="text-muted-foreground/30">|</span>
-                <span>AI 교육 콘텐츠 개발</span>
-              </div>
-              <p className="text-foreground/80 leading-relaxed mb-3 text-base md:text-lg">
-                생성형 AI 기술 연구와 교육 콘텐츠 개발을 담당하며,
-                <br className="hidden md:block" />
-                실무 현장에 적용 가능한 AI 솔루션을 설계하고 있습니다.
-              </p>
-              <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                최신 AI 트렌드를 분석하고, 교육 프로그램과 플랫폼에
-                <br className="hidden md:block" />
-                기술적 깊이를 더하는 연구·개발 활동을 수행합니다.
-              </p>
 
-              {/* Mini info grid */}
-              <div className="grid sm:grid-cols-3 gap-3 mt-8">
-                <div className="rounded-lg border border-border bg-card p-4">
-                  <p className="text-xs text-muted-foreground mb-1">전문 분야</p>
-                  <p className="text-sm font-semibold text-foreground">
-                    생성형 AI / 프롬프트 엔지니어링
-                  </p>
+              {/* Profile Info */}
+              <div className="text-center md:text-left">
+                <p className="text-[#C9A84C] text-sm md:text-base mb-3 font-medium">
+                  AI 기술과 교육의 다리를 놓습니다
+                </p>
+                <div className="flex items-baseline justify-center md:justify-start gap-3 mb-2 flex-wrap">
+                  <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
+                    권민구
+                  </h1>
+                  <span className="text-xl md:text-2xl text-white/80 font-medium">
+                    전임 연구원
+                  </span>
                 </div>
-                <div className="rounded-lg border border-border bg-card p-4">
-                  <p className="text-xs text-muted-foreground mb-1">담당 업무</p>
-                  <p className="text-sm font-semibold text-foreground">
-                    AI 콘텐츠 R&D / 플랫폼 개발
-                  </p>
+                <p className="text-sm md:text-base text-white/50 mb-5 italic">
+                  Associate Research Engineer
+                </p>
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#C9A84C] font-semibold">
+                  <span>한국AI에듀센터 연구원</span>
+                  <span className="text-white/30">|</span>
+                  <span>AI 교육 콘텐츠 개발</span>
                 </div>
-                <div className="rounded-lg border border-border bg-card p-4">
-                  <p className="text-xs text-muted-foreground mb-1">관심 영역</p>
-                  <p className="text-sm font-semibold text-foreground">
-                    AI 교육 자동화 / LLM 활용
-                  </p>
-                </div>
+                <p className="text-white/80 leading-relaxed mb-3 text-base md:text-lg">
+                  생성형 AI 기술 연구와 교육 콘텐츠 개발을 담당하며,
+                  <br className="hidden md:block" />
+                  실무 현장에 적용 가능한 AI 솔루션을 설계하고 있습니다.
+                </p>
+                <p className="text-white/70 leading-relaxed text-sm md:text-base">
+                  최신 AI 트렌드를 분석하고, 교육 프로그램과 플랫폼에
+                  <br className="hidden md:block" />
+                  기술적 깊이를 더하는 연구·개발 활동을 수행합니다.
+                </p>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Context Cards (changes per profile) */}
+          {activeProfile === "jaejin" ? (
+            <div className="grid md:grid-cols-2 gap-4 mt-12">
+              <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/15 flex items-center justify-center">
+                    <MessageCircleQuestion className="w-6 h-6 text-[#C9A84C]" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-lg">바른질문연구소</h3>
+                    <p className="text-white/50 text-xs">Barun Question Institute</p>
+                  </div>
+                </div>
+                <ul className="space-y-1.5 text-sm text-white/70">
+                  <li>• 바른질문® 프로그램 개발 및 보급</li>
+                  <li>• 사고력·문제해결력·의사소통 교육</li>
+                  <li>• 교사 및 강사 양성, 조직 교육 컨설팅</li>
+                </ul>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/15 flex items-center justify-center">
+                    <Cpu className="w-6 h-6 text-[#C9A84C]" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-lg">한국AI에듀센터</h3>
+                    <p className="text-white/50 text-xs">Korea AI Education Center</p>
+                  </div>
+                </div>
+                <ul className="space-y-1.5 text-sm text-white/70">
+                  <li>• 생성형 AI 활용 교육 및 실무 적용 과정 운영</li>
+                  <li>• 기업·공공기관·학교 대상 맞춤형 AI 교육</li>
+                  <li>• AI 강사 양성 및 교육 콘텐츠 개발</li>
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-3 gap-4 mt-12">
+              <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
+                <p className="text-xs text-white/50 mb-1">전문 분야</p>
+                <p className="text-sm font-semibold text-white">
+                  생성형 AI / 프롬프트 엔지니어링
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
+                <p className="text-xs text-white/50 mb-1">담당 업무</p>
+                <p className="text-sm font-semibold text-white">
+                  AI 콘텐츠 R&D / 플랫폼 개발
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
+                <p className="text-xs text-white/50 mb-1">관심 영역</p>
+                <p className="text-sm font-semibold text-white">
+                  AI 교육 자동화 / LLM 활용
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
