@@ -136,18 +136,19 @@
   }
 
   .gradient-navy {
-    background: linear-gradient(135deg, hsl(var(--navy)) 0%, hsl(var(--navy-light)) 100%);
+    /* Legacy class name — now renders as warm ivory light gradient */
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8F6F1 100%);
   }
 
   .gradient-mint {
-    background: linear-gradient(135deg, hsl(var(--mint)) 0%, hsl(168 76% 55%) 100%);
+    background: linear-gradient(135deg, #B8923A 0%, #D4AF5C 100%);
   }
 
   .glass {
-    background: hsla(var(--card), 0.6);
+    background: hsla(var(--card), 0.7);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsla(var(--border), 0.3);
+    border: 1px solid hsla(var(--border), 0.5);
   }
 
   .glass-dark {
