@@ -13,18 +13,18 @@ export const HeroSection = () => {
       </div>
 
       {/* Subtle grid */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E")`
+      <div className="absolute inset-0 opacity-[0.04]" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40' fill='%23B8923A' fill-opacity='0.6'/%3E%3C/svg%3E")`
       }} />
 
       <div className="container-kaec relative text-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/30 bg-gold/5 text-gold mb-6 text-sm tracking-wide">
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/40 bg-gold/10 text-gold mb-6 text-sm tracking-wide">
           <GraduationCap className="w-4 h-4" />
           Ulsan AI Education Center
         </div>
 
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4 leading-tight">
           한국AI에듀센터
         </h1>
 
@@ -32,7 +32,7 @@ export const HeroSection = () => {
           울산에서 시작하는 AI 혁신
         </p>
 
-        <p className="text-base md:text-lg text-white/60 max-w-2xl mx-auto mb-10">
+        <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
           AI CEO 최고위과정부터 기업 맞춤 교육까지,
           <br className="hidden md:block" />
           실무 중심 AI 역량을 키워드립니다.
@@ -42,7 +42,7 @@ export const HeroSection = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button
             size="lg"
-            className="bg-gold text-primary-foreground hover:bg-gold/90 font-bold text-base px-8 py-6 shadow-[0_4px_24px_hsl(var(--gold)/0.4)]"
+            className="bg-gold text-white hover:bg-gold/90 font-bold text-base px-8 py-6 shadow-[0_4px_24px_hsl(var(--gold)/0.4)]"
             asChild
           >
             <Link to="/courses">
@@ -53,7 +53,7 @@ export const HeroSection = () => {
           <Button
             size="lg"
             variant="outline"
-            className="border-white/20 text-white hover:bg-white/10 font-bold text-base px-8 py-6"
+            className="border-gold/40 text-gold hover:bg-gold/10 font-bold text-base px-8 py-6"
             asChild
           >
             <Link to="/contact">

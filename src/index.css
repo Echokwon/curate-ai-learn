@@ -11,104 +11,105 @@
 
 @layer base {
   :root {
-    /* KAEC Primary Colors */
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    /* KAEC Light Palette: Warm Ivory + Gold */
+    --background: 40 33% 96%;          /* #F8F6F1 */
+    --foreground: 222 28% 14%;         /* #1A1F2E */
 
     /* Cards & Surfaces */
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 222 28% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 222 28% 14%;
 
-    /* Primary: Deep Navy Blue */
-    --primary: 222 47% 20%;
+    /* Primary: Gold */
+    --primary: 40 53% 47%;             /* #B8923A */
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Light Gray */
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
+    /* Secondary: Soft Ivory */
+    --secondary: 42 28% 92%;           /* #F0EBDC */
+    --secondary-foreground: 222 28% 14%;
 
-    /* Muted: Subtle Gray */
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    /* Muted */
+    --muted: 42 25% 94%;
+    --muted-foreground: 222 12% 42%;   /* #5A6478 */
 
-    /* Accent: Mint */
-    --accent: 168 76% 42%;
+    /* Accent: Gold (replaces mint) */
+    --accent: 40 53% 47%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 222 47% 20%;
+    --border: 38 25% 86%;              /* #E8E2D2 */
+    --input: 38 25% 86%;
+    --ring: 40 53% 47%;
 
     --radius: 0.75rem;
 
     /* Difficulty Colors */
-    --difficulty-beginner: 168 76% 42%;
-    --difficulty-basic: 199 89% 48%;
-    --difficulty-practical: 262 83% 58%;
-    --difficulty-advanced: 0 84% 60%;
+    --difficulty-beginner: 40 53% 47%;
+    --difficulty-basic: 199 70% 48%;
+    --difficulty-practical: 262 60% 58%;
+    --difficulty-advanced: 0 72% 51%;
 
-    /* Custom */
-    --navy: 222 47% 20%;
-    --navy-light: 222 47% 35%;
-    --mint: 168 76% 42%;
-    --mint-light: 168 76% 90%;
-    --gray-light: 220 14% 96%;
-    --gray-medium: 220 9% 46%;
-    --gold: 45 93% 58%;
+    /* Custom — kept for backward compatibility, retuned to warm light palette */
+    --navy: 40 33% 96%;                /* was deep navy, now ivory so .gradient-navy stays light */
+    --navy-light: 0 0% 100%;
+    --mint: 40 53% 47%;                /* gold */
+    --mint-light: 40 60% 92%;
+    --gray-light: 42 25% 94%;
+    --gray-medium: 222 12% 42%;
+    --gold: 40 53% 47%;                /* #B8923A */
 
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 168 76% 42%;
+    --sidebar-background: 40 33% 96%;
+    --sidebar-foreground: 222 28% 14%;
+    --sidebar-primary: 40 53% 47%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 222 47% 20%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 222 47% 25%;
-    --sidebar-ring: 168 76% 42%;
+    --sidebar-accent: 42 28% 92%;
+    --sidebar-accent-foreground: 222 28% 14%;
+    --sidebar-border: 38 25% 86%;
+    --sidebar-ring: 40 53% 47%;
   }
 
   .dark {
-    --background: 222 47% 7%;
-    --foreground: 0 0% 98%;
+    /* Dark mode kept aligned to light tokens — site is light-only */
+    --background: 40 33% 96%;
+    --foreground: 222 28% 14%;
 
-    --card: 222 47% 11%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 28% 14%;
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 28% 14%;
 
-    --primary: 168 76% 42%;
-    --primary-foreground: 222 47% 7%;
+    --primary: 40 53% 47%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 47% 15%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 42 28% 92%;
+    --secondary-foreground: 222 28% 14%;
 
-    --muted: 222 47% 15%;
-    --muted-foreground: 220 9% 65%;
+    --muted: 42 25% 94%;
+    --muted-foreground: 222 12% 42%;
 
-    --accent: 168 76% 42%;
-    --accent-foreground: 222 47% 7%;
+    --accent: 40 53% 47%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 222 47% 20%;
-    --input: 222 47% 20%;
-    --ring: 168 76% 42%;
+    --border: 38 25% 86%;
+    --input: 38 25% 86%;
+    --ring: 40 53% 47%;
 
-    --sidebar-background: 222 47% 7%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 168 76% 42%;
-    --sidebar-primary-foreground: 222 47% 7%;
-    --sidebar-accent: 222 47% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 222 47% 15%;
-    --sidebar-ring: 168 76% 42%;
+    --sidebar-background: 40 33% 96%;
+    --sidebar-foreground: 222 28% 14%;
+    --sidebar-primary: 40 53% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 42 28% 92%;
+    --sidebar-accent-foreground: 222 28% 14%;
+    --sidebar-border: 38 25% 86%;
+    --sidebar-ring: 40 53% 47%;
   }
 }
 
@@ -136,25 +137,27 @@
   }
 
   .gradient-navy {
-    background: linear-gradient(135deg, hsl(var(--navy)) 0%, hsl(var(--navy-light)) 100%);
+    /* Legacy class name — now renders as warm ivory light gradient */
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8F6F1 100%);
   }
 
   .gradient-mint {
-    background: linear-gradient(135deg, hsl(var(--mint)) 0%, hsl(168 76% 55%) 100%);
+    background: linear-gradient(135deg, #B8923A 0%, #D4AF5C 100%);
   }
 
   .glass {
-    background: hsla(var(--card), 0.6);
+    background: hsla(var(--card), 0.7);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsla(var(--border), 0.3);
+    border: 1px solid hsla(var(--border), 0.5);
   }
 
   .glass-dark {
-    background: hsla(var(--navy), 0.4);
+    /* Legacy class — re-mapped to light glass on warm ivory bg */
+    background: hsla(0, 0%, 100%, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid hsla(0, 0%, 100%, 0.1);
+    border: 1px solid hsla(var(--border), 0.5);
   }
 
   .gradient-border-card {
