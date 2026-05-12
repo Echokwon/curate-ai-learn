@@ -131,6 +131,48 @@
   }
 }
 
+/* Light theme override: legacy dark sections (.gradient-navy / .glass-dark)
+   are now light, so any white text/borders inside become invisible. Remap. */
+.gradient-navy .text-white,
+.gradient-navy [class*="text-white/"],
+.glass-dark .text-white,
+.glass-dark [class*="text-white/"] {
+  color: hsl(var(--foreground)) !important;
+}
+
+.gradient-navy .bg-white\/10,
+.gradient-navy .bg-white\/20,
+.glass-dark .bg-white\/10,
+.glass-dark .bg-white\/20 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.gradient-navy .border-white\/10,
+.gradient-navy .border-white\/20,
+.gradient-navy .border-white\/30,
+.gradient-navy .border-white\/40,
+.gradient-navy .border-white\/50,
+.glass-dark .border-white\/10,
+.glass-dark .border-white\/20,
+.glass-dark .border-white\/30 {
+  border-color: hsl(var(--border)) !important;
+}
+
+.gradient-navy .placeholder\:text-white\/30::placeholder,
+.gradient-navy input::placeholder,
+.gradient-navy textarea::placeholder {
+  color: hsl(var(--muted-foreground)) !important;
+  opacity: 0.7;
+}
+
+/* Icons inside gold/primary circular badges should stay white.
+   But icons sitting directly on light gradient-navy bg need foreground. */
+.gradient-navy > * .text-white,
+.glass-dark > * .text-white {
+  /* already handled above; this is a no-op safeguard */
+}
+
+
 @layer components {
   .container-kaec {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
