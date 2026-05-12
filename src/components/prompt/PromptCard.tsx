@@ -36,7 +36,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
 
   return (
     <div
-      className="bg-[#0b0c0e] p-6 flex flex-col gap-4 transition-colors hover:bg-[#111316]"
+      className="bg-white p-6 flex flex-col gap-4 transition-colors hover:bg-[#FBF8EF]"
       style={style}
     >
       {/* Header */}
@@ -54,7 +54,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
           onClick={() => onLike(prompt.id)}
           className={cn(
             "flex items-center gap-1 font-mono text-[0.65rem] cursor-pointer transition-colors",
-            prompt.userLiked ? "text-red-400" : "text-[#3d424d] hover:text-red-400"
+            prompt.userLiked ? "text-red-500" : "text-[#8896AB] hover:text-red-500"
           )}
         >
           <Heart className="h-3 w-3" fill={prompt.userLiked ? "currentColor" : "none"} />
@@ -64,10 +64,10 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
 
       {/* Title & Desc */}
       <div>
-        <h3 className="text-[1.05rem] font-semibold leading-snug mb-1 text-[#f0f0ee]">
+        <h3 className="text-[1.05rem] font-semibold leading-snug mb-1 text-[#1A1F2E]">
           {prompt.title}
         </h3>
-        <p className="text-[0.82rem] text-[#6b7280] leading-relaxed font-light">
+        <p className="text-[0.82rem] text-[#5A6478] leading-relaxed font-light">
           {prompt.desc}
         </p>
       </div>
@@ -76,13 +76,13 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
       <div
         onClick={() => setExpanded(!expanded)}
         className={cn(
-          "bg-[#1a1d22] border-l-2 border-[#e8ff47] px-4 py-3 font-mono text-[0.72rem] text-[#c9cdd6] leading-[1.7] whitespace-pre-wrap break-all cursor-pointer relative transition-all overflow-hidden",
+          "bg-[#F8F6F1] border-l-2 border-[#B8923A] px-4 py-3 font-mono text-[0.72rem] text-[#1A1F2E] leading-[1.7] whitespace-pre-wrap break-all cursor-pointer relative transition-all overflow-hidden rounded-r",
           expanded ? "max-h-[500px]" : "max-h-[100px]"
         )}
       >
         {prompt.prompt}
         {!expanded && (
-          <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#1a1d22] to-transparent pointer-events-none" />
+          <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#F8F6F1] to-transparent pointer-events-none" />
         )}
       </div>
 
@@ -92,7 +92,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
           {prompt.tags.map((tag) => (
             <span
               key={tag}
-              className="bg-[#1e2229] text-[#6b7280] text-[0.62rem] px-2 py-0.5 font-mono"
+              className="bg-[#F0EBDC] text-[#5A6478] text-[0.62rem] px-2 py-0.5 font-mono rounded"
             >
               #{tag}
             </span>
@@ -102,17 +102,17 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
           <button
             onClick={handleCopy}
             className={cn(
-              "w-8 h-8 flex items-center justify-center transition-colors",
+              "w-8 h-8 flex items-center justify-center transition-colors rounded",
               copied
-                ? "bg-cyan-400 text-[#0b0c0e]"
-                : "bg-[#1a1d22] text-[#6b7280] hover:bg-[#e8ff47] hover:text-[#0b0c0e]"
+                ? "bg-[#B8923A] text-white"
+                : "bg-[#F0EBDC] text-[#5A6478] hover:bg-[#B8923A] hover:text-white"
             )}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
           <button
             onClick={handleShare}
-            className="w-8 h-8 flex items-center justify-center bg-[#1a1d22] text-[#6b7280] hover:bg-[#e8ff47] hover:text-[#0b0c0e] transition-colors"
+            className="w-8 h-8 flex items-center justify-center bg-[#F0EBDC] text-[#5A6478] hover:bg-[#B8923A] hover:text-white transition-colors rounded"
           >
             <Share2 className="h-3.5 w-3.5" />
           </button>
