@@ -52,11 +52,11 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
       {/* Hero */}
       <section className="relative overflow-hidden gradient-navy py-12 md:py-20 flex items-center">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#C9A84C]/10 blur-[120px] animate-float" />
-          <div className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full bg-blue-500/8 blur-[140px] animate-float-delay" />
+          <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#B8923A]/12 blur-[120px] animate-float" />
+          <div className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full bg-[#B8923A]/8 blur-[140px] animate-float-delay" />
         </div>
         <div className="container-kaec relative text-center">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#C9A84C]/30 bg-[#C9A84C]/5 text-[#C9A84C] mb-6 text-sm">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#B8923A]/30 bg-[#B8923A]/10 text-[#B8923A] mb-6 text-sm font-semibold">
             <GraduationCap className="w-4 h-4" />
             Korea AI Education Center
           </div>
