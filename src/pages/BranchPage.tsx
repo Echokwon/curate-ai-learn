@@ -60,16 +60,16 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             <GraduationCap className="w-4 h-4" />
             Korea AI Education Center
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-            한국AI에듀센터 <span className="text-[#C9A84C]">{config.branchName}</span>
+          <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
+            한국AI에듀센터 <span className="text-[#B8923A]">{config.branchName}</span>
           </h1>
-          <p className="text-lg text-white/60 mb-8">
+          <p className="text-lg text-muted-foreground mb-8">
             AI 교육의 새로운 기준
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
               size="lg"
-              className="bg-[#C9A84C] text-[#0A1628] hover:bg-[#C9A84C]/90 font-bold px-8 py-6"
+              className="bg-[#B8923A] text-white hover:bg-[#B8923A]/90 font-bold px-8 py-6"
               onClick={() => document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" })}
             >
               과정 살펴보기
@@ -78,7 +78,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             <Button
               size="lg"
               variant="outline"
-              className="border-[#C9A84C]/40 text-[#C9A84C] hover:bg-[#C9A84C]/10 font-bold px-8 py-6"
+              className="border-[#B8923A]/40 text-[#B8923A] hover:bg-[#B8923A]/10 font-bold px-8 py-6"
               onClick={() => document.getElementById("enrollment")?.scrollIntoView({ behavior: "smooth" })}
             >
               교육 상담
@@ -86,7 +86,8 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             <Link to="/instructor">
               <Button
                 size="lg"
-                className="bg-white text-[#0A1628] hover:bg-white/90 font-bold px-8 py-6 shadow-lg"
+                variant="outline"
+                className="bg-white border-[#E8E2D2] text-[#1A1F2E] hover:bg-[#F8F6F1] font-bold px-8 py-6 shadow-sm"
               >
                 강사 소개
               </Button>
