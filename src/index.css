@@ -11,56 +11,56 @@
 
 @layer base {
   :root {
-    /* KAEC Primary Colors */
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    /* KAEC Light Palette: Warm Ivory + Gold */
+    --background: 40 33% 96%;          /* #F8F6F1 */
+    --foreground: 222 28% 14%;         /* #1A1F2E */
 
     /* Cards & Surfaces */
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 222 28% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 222 28% 14%;
 
-    /* Primary: Deep Navy Blue */
-    --primary: 222 47% 20%;
+    /* Primary: Gold */
+    --primary: 40 53% 47%;             /* #B8923A */
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Light Gray */
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
+    /* Secondary: Soft Ivory */
+    --secondary: 42 28% 92%;           /* #F0EBDC */
+    --secondary-foreground: 222 28% 14%;
 
-    /* Muted: Subtle Gray */
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    /* Muted */
+    --muted: 42 25% 94%;
+    --muted-foreground: 222 12% 42%;   /* #5A6478 */
 
-    /* Accent: Mint */
-    --accent: 168 76% 42%;
+    /* Accent: Gold (replaces mint) */
+    --accent: 40 53% 47%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 222 47% 20%;
+    --border: 38 25% 86%;              /* #E8E2D2 */
+    --input: 38 25% 86%;
+    --ring: 40 53% 47%;
 
     --radius: 0.75rem;
 
     /* Difficulty Colors */
-    --difficulty-beginner: 168 76% 42%;
-    --difficulty-basic: 199 89% 48%;
-    --difficulty-practical: 262 83% 58%;
-    --difficulty-advanced: 0 84% 60%;
+    --difficulty-beginner: 40 53% 47%;
+    --difficulty-basic: 199 70% 48%;
+    --difficulty-practical: 262 60% 58%;
+    --difficulty-advanced: 0 72% 51%;
 
-    /* Custom */
-    --navy: 222 47% 20%;
-    --navy-light: 222 47% 35%;
-    --mint: 168 76% 42%;
-    --mint-light: 168 76% 90%;
-    --gray-light: 220 14% 96%;
-    --gray-medium: 220 9% 46%;
-    --gold: 45 93% 58%;
+    /* Custom — kept for backward compatibility, retuned to warm light palette */
+    --navy: 40 33% 96%;                /* was deep navy, now ivory so .gradient-navy stays light */
+    --navy-light: 0 0% 100%;
+    --mint: 40 53% 47%;                /* gold */
+    --mint-light: 40 60% 92%;
+    --gray-light: 42 25% 94%;
+    --gray-medium: 222 12% 42%;
+    --gold: 40 53% 47%;                /* #B8923A */
 
     --sidebar-background: 222 47% 11%;
     --sidebar-foreground: 0 0% 98%;
