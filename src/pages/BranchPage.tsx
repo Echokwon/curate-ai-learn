@@ -110,14 +110,14 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
               <Link
                 key={course.title}
                 to={`/${branch}/course/${course.slug}`}
-                className="group rounded-xl border border-border bg-card p-6 hover:border-[#C9A84C]/40 hover:shadow-lg transition-all"
+                className="group rounded-xl border border-border bg-card p-6 hover:border-[#B8923A]/40 hover:shadow-lg transition-all"
               >
-                <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/10 flex items-center justify-center mb-4 group-hover:bg-[#C9A84C]/20 transition-colors">
-                  <course.icon className="w-6 h-6 text-[#C9A84C]" />
+                <div className="w-12 h-12 rounded-lg bg-[#B8923A]/10 flex items-center justify-center mb-4 group-hover:bg-[#B8923A]/20 transition-colors">
+                  <course.icon className="w-6 h-6 text-[#B8923A]" />
                 </div>
                 <h3 className="text-lg font-bold text-foreground mb-2">{course.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">{course.desc}</p>
-                <span className="text-sm font-semibold text-[#C9A84C] group-hover:underline">자세히 보기 →</span>
+                <span className="text-sm font-semibold text-[#B8923A] group-hover:underline">자세히 보기 →</span>
               </Link>
             ))}
           </div>
