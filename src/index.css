@@ -152,10 +152,11 @@
   }
 
   .glass-dark {
-    background: hsla(var(--navy), 0.4);
+    /* Legacy class — re-mapped to light glass on warm ivory bg */
+    background: hsla(0, 0%, 100%, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid hsla(0, 0%, 100%, 0.1);
+    border: 1px solid hsla(var(--border), 0.5);
   }
 
   .gradient-border-card {
