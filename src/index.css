@@ -62,14 +62,14 @@
     --gray-medium: 222 12% 42%;
     --gold: 40 53% 47%;                /* #B8923A */
 
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 168 76% 42%;
+    --sidebar-background: 40 33% 96%;
+    --sidebar-foreground: 222 28% 14%;
+    --sidebar-primary: 40 53% 47%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 222 47% 20%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 222 47% 25%;
-    --sidebar-ring: 168 76% 42%;
+    --sidebar-accent: 42 28% 92%;
+    --sidebar-accent-foreground: 222 28% 14%;
+    --sidebar-border: 38 25% 86%;
+    --sidebar-ring: 40 53% 47%;
   }
 
   .dark {
