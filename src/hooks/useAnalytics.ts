@@ -113,7 +113,36 @@ export const trackServiceClick = async (serviceHref: string, serviceName: string
   }
 };
 
-// Hook for automatic page view tracking
+// Track service hub search
+export const trackServiceSearch = async (query: string) => {
+  if (!query.trim()) return;
+  const sessionId = getSessionId();
+  try {
+    await supabase.from('page_views').insert({
+      session_id: sessionId,
+      page_path: `/_event/service_search`,
+      page_title: `service_search: ${query}`,
+      referrer: typeof window !== 'undefined' ? window.location.pathname : null,
+    });
+  } catch (error) {
+    console.error('Failed to track service search:', error);
+  }
+};
+
+// Track service hub category filter change
+export const trackServiceFilter = async (category: string, sort?: string) => {
+  const sessionId = getSessionId();
+  try {
+    await supabase.from('page_views').insert({
+      session_id: sessionId,
+      page_path: `/_event/service_filter`,
+      page_title: `service_filter: ${category}${sort ? ` | sort:${sort}` : ''}`,
+      referrer: typeof window !== 'undefined' ? window.location.pathname : null,
+    });
+  } catch (error) {
+    console.error('Failed to track service filter:', error);
+  }
+};
 export const usePageTracking = () => {
   const location = useLocation();
   
