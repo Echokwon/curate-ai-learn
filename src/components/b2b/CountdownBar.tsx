@@ -24,10 +24,10 @@ export const CountdownBar = ({ targetDate, couponCode = "B2B_KAEC_30" }: Countdo
 
   const Cell = ({ v, label }: { v: number; label: string }) => (
     <div className="flex items-center gap-1">
-      <span className="inline-flex items-center justify-center min-w-[36px] h-9 px-2 rounded-md bg-white/15 font-bold tabular-nums text-white text-base">
+      <span className="inline-flex items-center justify-center min-w-[36px] h-9 px-2 rounded-md bg-background/25 font-bold tabular-nums text-primary-foreground text-base">
         {String(v).padStart(2, "0")}
       </span>
-      <span className="text-xs text-white/80">{label}</span>
+      <span className="text-xs text-primary-foreground/80">{label}</span>
     </div>
   );
 
