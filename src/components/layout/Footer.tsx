@@ -29,7 +29,7 @@ export const Footer = () => {
             <ul className="space-y-2">
               <li>
                 <Link to="/suji" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  수지점
+                  용인점
                 </Link>
               </li>
               <li>
@@ -68,7 +68,7 @@ export const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                031-000-0000 (수지)
+                031-000-0000 (용인)
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4" />

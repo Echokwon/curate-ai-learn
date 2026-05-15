@@ -45,7 +45,7 @@ const profiles: Record<ProfileKey, ProfileData> = {
     name: "권재진",
     role: "대표",
     tagline: "바른 질문으로 바른 미래를 만듭니다",
-    affiliations: ["바른질문연구소 대표", "한국AI에듀센터 대표"],
+    affiliations: ["바른질문연구소 대표", "한국AI에듀센터 대표", "한국AI 창업·창직연구소 대표"],
     bio: [
       "질문과 AI 교육을 융합하여 개인과 조직의 성장을 돕는 교육 전문가이자 기업·공공기관의 교육혁신 파트너로 활동하고 있습니다.",
       "생성형 AI 시대에 필요한 질문력, 사고력, 활용 역량을 키워 더 나은 미래 교육을 만들어 갑니다.",
@@ -300,7 +300,7 @@ const Instructor = () => {
           {/* Context Cards */}
           <div key={`context-${activeProfile}`} className="animate-profile-in">
             {activeProfile === "jaejin" ? (
-              <div className="grid md:grid-cols-2 gap-4 mt-12">
+              <div className="grid md:grid-cols-3 gap-4 mt-12">
                 <div className="rounded-xl border border-border bg-white/70 backdrop-blur-md p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-12 h-12 rounded-lg bg-primary/15 flex items-center justify-center">
@@ -331,6 +331,22 @@ const Instructor = () => {
                     <li>• 생성형 AI 활용 교육 및 실무 적용 과정 운영</li>
                     <li>• 기업·공공기관·학교 대상 맞춤형 AI 교육</li>
                     <li>• AI 강사 양성 및 교육 콘텐츠 개발</li>
+                  </ul>
+                </div>
+                <div className="rounded-xl border border-border bg-white/70 backdrop-blur-md p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-lg bg-primary/15 flex items-center justify-center">
+                      <Sparkles className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-foreground font-bold text-lg">한국AI 창업·창직연구소</h3>
+                      <p className="text-foreground/50 text-xs">Korea AI Startup & Job Creation Lab</p>
+                    </div>
+                  </div>
+                  <ul className="space-y-1.5 text-sm text-foreground/75">
+                    <li>• AI 기반 창업·창직 모델 발굴 및 컨설팅</li>
+                    <li>• 1인 기업·프리랜서를 위한 AI 활용 코칭</li>
+                    <li>• 지역사회·청년·중장년 AI 창직 교육 운영</li>
                   </ul>
                 </div>
               </div>

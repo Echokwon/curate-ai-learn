@@ -14,7 +14,7 @@ const TAGS = ["#기업교육", "#임원과정", "#실무AI", "#보고서", "#기
 
 const INFO_ROWS: { icon: React.ElementType; label: string; value: string }[] = [
   { icon: Calendar, label: "강의 일정", value: "2026.06.20 (토) · 오전 10시 ~ 오후 5시 (총 6시간)" },
-  { icon: MapPin, label: "강의 장소", value: "한국AI에듀센터 수지·울산 캠퍼스 / 출장 교육 가능" },
+  { icon: MapPin, label: "강의 장소", value: "한국AI에듀센터 용인·울산 캠퍼스 / 출장 교육 가능" },
   { icon: Users, label: "교육 대상", value: "임원·중간관리자·실무자 (10인 이상 단체)" },
   { icon: GraduationCap, label: "정원", value: "회당 최대 30명 (기업 단독반 운영 가능)" },
   { icon: Wallet, label: "수강료", value: "1인 350,000원 → 단체 할인 별도 협의" },

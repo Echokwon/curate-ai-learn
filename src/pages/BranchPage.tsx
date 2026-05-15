@@ -19,9 +19,9 @@ interface BranchConfig {
 
 const branchConfigs: Record<string, BranchConfig> = {
   suji: {
-    branchName: "수지점",
+    branchName: "용인점",
     branchKey: "suji",
-    location: "경기 용인시 수지구",
+    location: "경기 용인시",
     courses: [
       { title: "AI CEO 최고위과정", desc: "경영진을 위한 AI 전략 리더십 과정", icon: Crown, slug: "ai-ceo" },
       { title: "AI 실무 활용과정", desc: "현업에 바로 적용하는 AI 실무 교육", icon: Briefcase, slug: "ai-practical" },
