@@ -25,7 +25,7 @@ const Radio_Page = () => {
         <meta name="description" content="AI 트렌드, 코딩 튜토리얼, 활용팁, 집중 음악, 힐링 사운드를 한곳에서. 울산AI 라디오로 AI 학습을 더 풍요롭게." />
       </Helmet>
 
-      <div className="min-h-screen" style={{ background: "#0f1117" }}>
+      <div className="min-h-screen bg-background">
         {/* Hero */}
         <div className="relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-transparent to-blue-600/20" />
