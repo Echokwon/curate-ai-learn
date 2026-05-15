@@ -36,7 +36,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
 
   return (
     <div
-      className="bg-white p-6 flex flex-col gap-4 transition-colors hover:bg-[#FBF8EF]"
+      className="bg-white p-6 flex flex-col gap-4 transition-colors hover:bg-secondary"
       style={style}
     >
       {/* Header */}
@@ -54,7 +54,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
           onClick={() => onLike(prompt.id)}
           className={cn(
             "flex items-center gap-1 font-mono text-[0.65rem] cursor-pointer transition-colors",
-            prompt.userLiked ? "text-red-500" : "text-[#8896AB] hover:text-red-500"
+            prompt.userLiked ? "text-red-500" : "text-muted-foreground hover:text-red-500"
           )}
         >
           <Heart className="h-3 w-3" fill={prompt.userLiked ? "currentColor" : "none"} />
@@ -64,10 +64,10 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
 
       {/* Title & Desc */}
       <div>
-        <h3 className="text-[1.05rem] font-semibold leading-snug mb-1 text-[#1A1F2E]">
+        <h3 className="text-[1.05rem] font-semibold leading-snug mb-1 text-foreground">
           {prompt.title}
         </h3>
-        <p className="text-[0.82rem] text-[#5A6478] leading-relaxed font-light">
+        <p className="text-[0.82rem] text-muted-foreground leading-relaxed font-light">
           {prompt.desc}
         </p>
       </div>
@@ -76,7 +76,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
       <div
         onClick={() => setExpanded(!expanded)}
         className={cn(
-          "bg-[#F8F6F1] border-l-2 border-[#B8923A] px-4 py-3 font-mono text-[0.72rem] text-[#1A1F2E] leading-[1.7] whitespace-pre-wrap break-all cursor-pointer relative transition-all overflow-hidden rounded-r",
+          "bg-background border-l-2 border-primary px-4 py-3 font-mono text-[0.72rem] text-foreground leading-[1.7] whitespace-pre-wrap break-all cursor-pointer relative transition-all overflow-hidden rounded-r",
           expanded ? "max-h-[500px]" : "max-h-[100px]"
         )}
       >
@@ -92,7 +92,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
           {prompt.tags.map((tag) => (
             <span
               key={tag}
-              className="bg-[#F0EBDC] text-[#5A6478] text-[0.62rem] px-2 py-0.5 font-mono rounded"
+              className="bg-[#F0EBDC] text-muted-foreground text-[0.62rem] px-2 py-0.5 font-mono rounded"
             >
               #{tag}
             </span>
@@ -104,15 +104,15 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
             className={cn(
               "w-8 h-8 flex items-center justify-center transition-colors rounded",
               copied
-                ? "bg-[#B8923A] text-white"
-                : "bg-[#F0EBDC] text-[#5A6478] hover:bg-[#B8923A] hover:text-white"
+                ? "bg-primary text-white"
+                : "bg-[#F0EBDC] text-muted-foreground hover:bg-primary hover:text-white"
             )}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
           <button
             onClick={handleShare}
-            className="w-8 h-8 flex items-center justify-center bg-[#F0EBDC] text-[#5A6478] hover:bg-[#B8923A] hover:text-white transition-colors rounded"
+            className="w-8 h-8 flex items-center justify-center bg-[#F0EBDC] text-muted-foreground hover:bg-primary hover:text-white transition-colors rounded"
           >
             <Share2 className="h-3.5 w-3.5" />
           </button>

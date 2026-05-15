@@ -221,11 +221,11 @@ const CourseDetail = () => {
       {/* Hero */}
       <section className="relative overflow-hidden gradient-navy py-16 md:py-24">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#C9A84C]/10 blur-[120px]" />
+          <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-primary/10 blur-[120px]" />
           <div className="absolute top-20 right-0 w-[400px] h-[400px] rounded-full bg-blue-500/8 blur-[140px]" />
         </div>
         <div className="container-kaec relative text-center max-w-3xl mx-auto">
-          <Badge className="bg-[#C9A84C]/10 text-[#C9A84C] border-[#C9A84C]/30 mb-6 text-sm px-4 py-1.5">
+          <Badge className="bg-primary/10 text-primary border-primary/30 mb-6 text-sm px-4 py-1.5">
             모집중
           </Badge>
           <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
@@ -234,13 +234,13 @@ const CourseDetail = () => {
           <p className="text-sm text-white/40 mb-3">
             한국AI에듀센터 {branchName} · {course.subtitle.split("\n")[0]}
           </p>
-          <p className="text-lg md:text-xl font-bold text-[#C9A84C] mb-8">
+          <p className="text-lg md:text-xl font-bold text-primary mb-8">
             {course.openDate}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
               size="lg"
-              className="bg-[#C9A84C] text-[#0A1628] hover:bg-[#C9A84C]/90 font-bold px-8"
+              className="bg-primary text-foreground hover:bg-primary/90 font-bold px-8"
               onClick={() => document.getElementById("curriculum")?.scrollIntoView({ behavior: "smooth" })}
             >
               커리큘럼 보기
@@ -248,7 +248,7 @@ const CourseDetail = () => {
             <Button
               size="lg"
               variant="outline"
-              className="border-[#C9A84C]/40 text-[#C9A84C] hover:bg-[#C9A84C]/10 font-bold px-8"
+              className="border-primary/40 text-primary hover:bg-primary/10 font-bold px-8"
               onClick={() => document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth" })}
             >
               수강 문의
@@ -262,24 +262,24 @@ const CourseDetail = () => {
         <div className="container-kaec">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             <div className="text-center p-5 rounded-xl bg-card border border-border">
-              <Calendar className="w-5 h-5 mx-auto mb-2 text-[#C9A84C]" />
+              <Calendar className="w-5 h-5 mx-auto mb-2 text-primary" />
               <p className="text-xs text-muted-foreground mb-1">교육기간</p>
               <p className="font-bold text-foreground text-sm">{course.period}</p>
               <p className="text-xs text-muted-foreground">{course.schedule}</p>
             </div>
             <div className="text-center p-5 rounded-xl bg-card border border-border">
-              <Users className="w-5 h-5 mx-auto mb-2 text-[#C9A84C]" />
+              <Users className="w-5 h-5 mx-auto mb-2 text-primary" />
               <p className="text-xs text-muted-foreground mb-1">모집인원</p>
               <p className="font-bold text-foreground text-sm">{course.seats}</p>
             </div>
             <div className="text-center p-5 rounded-xl bg-card border border-border">
-              <Clock className="w-5 h-5 mx-auto mb-2 text-[#C9A84C]" />
+              <Clock className="w-5 h-5 mx-auto mb-2 text-primary" />
               <p className="text-xs text-muted-foreground mb-1">교육시간</p>
               <p className="font-bold text-foreground text-sm">{course.time}</p>
               <p className="text-xs text-muted-foreground">{course.totalHours}</p>
             </div>
             <div className="text-center p-5 rounded-xl bg-card border border-border">
-              <MapPin className="w-5 h-5 mx-auto mb-2 text-[#C9A84C]" />
+              <MapPin className="w-5 h-5 mx-auto mb-2 text-primary" />
               <p className="text-xs text-muted-foreground mb-1">교육장소</p>
               <p className="font-bold text-foreground text-sm">{course.location}</p>
               <p className="text-xs text-muted-foreground">{branchName}</p>
@@ -292,7 +292,7 @@ const CourseDetail = () => {
       <section className="py-16 md:py-20 bg-background">
         <div className="container-kaec">
           <div className="text-center mb-12">
-            <p className="text-xs font-bold text-[#C9A84C] tracking-[0.12em] uppercase mb-2">Core Features</p>
+            <p className="text-xs font-bold text-primary tracking-[0.12em] uppercase mb-2">Core Features</p>
             <h2 className="text-2xl md:text-3xl font-bold text-foreground">과정 핵심 특징</h2>
             <p className="text-muted-foreground mt-2 text-sm">체계적이고 실전적인 교육 프로그램을 소개합니다.</p>
           </div>
@@ -300,13 +300,13 @@ const CourseDetail = () => {
             {course.features.map((f, i) => {
               const Icon = f.icon;
               return (
-                <div key={i} className="group flex gap-5 p-6 rounded-xl border border-border bg-card hover:border-[#C9A84C]/30 hover:shadow-md transition-all">
-                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-[#C9A84C]/10 flex items-center justify-center group-hover:bg-[#C9A84C]/20 transition-colors">
-                    <Icon className="w-7 h-7 text-[#C9A84C]" />
+                <div key={i} className="group flex gap-5 p-6 rounded-xl border border-border bg-card hover:border-primary/30 hover:shadow-md transition-all">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Icon className="w-7 h-7 text-primary" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-xs font-bold text-[#C9A84C]">0{i + 1}</span>
+                      <span className="text-xs font-bold text-primary">0{i + 1}</span>
                       <h3 className="font-bold text-foreground">{f.title}</h3>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
@@ -323,7 +323,7 @@ const CourseDetail = () => {
         <section id="curriculum" className="py-16 md:py-20 bg-muted/30">
           <div className="container-kaec">
             <div className="text-center mb-12">
-              <p className="text-xs font-bold text-[#C9A84C] tracking-[0.12em] uppercase mb-2">Curriculum</p>
+              <p className="text-xs font-bold text-primary tracking-[0.12em] uppercase mb-2">Curriculum</p>
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">상세 커리큘럼</h2>
               <p className="text-muted-foreground mt-2 text-sm">
                 총 {course.totalWeeks}주 과정 · {course.totalHours}
@@ -343,7 +343,7 @@ const CourseDetail = () => {
                     {course.curriculum.map((item) => (
                       <tr key={item.week} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
                         <td className="py-3 px-4">
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#C9A84C]/10 text-[#C9A84C] text-xs font-bold">
+                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary text-xs font-bold">
                             {item.week}
                           </span>
                         </td>
@@ -373,13 +373,13 @@ const CourseDetail = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/contact">
-              <Button size="lg" className="bg-[#C9A84C] text-[#0A1628] hover:bg-[#C9A84C]/90 font-bold px-8">
+              <Button size="lg" className="bg-primary text-foreground hover:bg-primary/90 font-bold px-8">
                 <Phone className="w-4 h-4 mr-2" />
                 문의하기
               </Button>
             </Link>
             <Link to={`/${branch}`}>
-              <Button size="lg" variant="outline" className="border-[#C9A84C]/40 text-[#C9A84C] hover:bg-[#C9A84C]/10 font-bold px-8">
+              <Button size="lg" variant="outline" className="border-primary/40 text-primary hover:bg-primary/10 font-bold px-8">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 지점 페이지로
               </Button>

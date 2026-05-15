@@ -35,7 +35,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
         {/* Left: Back button */}
         <Link
           to="/"
-          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-[#B8923A] transition-colors"
+          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span className="hidden sm:inline">지점 선택</span>
@@ -45,7 +45,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
         <Link to="/" className="flex items-center gap-2">
           <img src={kaecLogo} alt="한국AI에듀센터" className="h-8 w-auto" />
           <span className="text-foreground font-bold text-sm md:text-base">
-            한국AI에듀센터 <span className="text-[#B8923A]">{branchName}</span>
+            한국AI에듀센터 <span className="text-primary">{branchName}</span>
           </span>
         </Link>
 
@@ -56,7 +56,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item.href)}
-                className="text-sm text-muted-foreground hover:text-[#B8923A] transition-colors"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
               >
                 {item.label}
               </button>
@@ -64,7 +64,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
               <Link
                 key={item.label}
                 to={item.href}
-                className="text-sm text-muted-foreground hover:text-[#B8923A] transition-colors"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
               >
                 {item.label}
               </Link>
@@ -91,7 +91,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item.href)}
-                className="block w-full text-left text-sm text-muted-foreground hover:text-[#B8923A] py-2"
+                className="block w-full text-left text-sm text-muted-foreground hover:text-primary py-2"
               >
                 {item.label}
               </button>
@@ -100,7 +100,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
                 key={item.label}
                 to={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm text-muted-foreground hover:text-[#B8923A] py-2"
+                className="block text-sm text-muted-foreground hover:text-primary py-2"
               >
                 {item.label}
               </Link>
