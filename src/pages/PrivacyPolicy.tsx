@@ -58,7 +58,7 @@ const PrivacyPolicy = () => {
             </div>
 
             {/* Detailed Policy */}
-            <div className="prose prose-gray dark:prose-invert max-w-none">
+            <div className="prose prose-gray max-w-none">
               <div className="mt-8">
                 <h2>1. 수집하는 데이터</h2>
               </div>

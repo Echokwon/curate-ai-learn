@@ -1,25 +1,27 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 
-type Theme = "light" | "dark";
+/**
+ * KAEC is a light-only site. This hook hard-locks the theme to "light".
+ * The "dark" toggle is intentionally disabled — see mem://style/kaec-palette-unified.
+ */
+type Theme = "light";
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("kaec-theme") as Theme | null;
-      if (stored) return stored;
-      return "light";
-    }
-    return "light";
-  });
-
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove("light", "dark");
-    root.classList.add(theme);
-    localStorage.setItem("kaec-theme", theme);
-  }, [theme]);
+    root.classList.remove("dark");
+    root.classList.add("light");
+    // Clear any legacy stored preference so it can never re-apply dark.
+    try {
+      localStorage.setItem("kaec-theme", "light");
+    } catch {
+      /* noop */
+    }
+  }, []);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  const theme: Theme = "light";
+  const setTheme = (_: Theme) => {};
+  const toggleTheme = () => {};
 
   return { theme, setTheme, toggleTheme };
 }

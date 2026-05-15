@@ -538,7 +538,7 @@ function AnalyticsTab() {
                 </h4>
                 {optResult.improvement_areas.map((a: any, i: number) => (
                   <div key={i} className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-2.5 mb-2">
-                    <div className="text-xs font-semibold text-amber-600 dark:text-amber-400">{a.issue}</div>
+                    <div className="text-xs font-semibold text-amber-600">{a.issue}</div>
                     <div className="text-xs text-muted-foreground mt-0.5">{a.detail}</div>
                   </div>
                 ))}

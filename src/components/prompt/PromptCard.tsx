@@ -92,7 +92,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
           {prompt.tags.map((tag) => (
             <span
               key={tag}
-              className="bg-[#F0EBDC] text-muted-foreground text-[0.62rem] px-2 py-0.5 font-mono rounded"
+              className="bg-secondary text-muted-foreground text-[0.62rem] px-2 py-0.5 font-mono rounded"
             >
               #{tag}
             </span>
@@ -105,14 +105,14 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
               "w-8 h-8 flex items-center justify-center transition-colors rounded",
               copied
                 ? "bg-primary text-white"
-                : "bg-[#F0EBDC] text-muted-foreground hover:bg-primary hover:text-white"
+                : "bg-secondary text-muted-foreground hover:bg-primary hover:text-white"
             )}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
           <button
             onClick={handleShare}
-            className="w-8 h-8 flex items-center justify-center bg-[#F0EBDC] text-muted-foreground hover:bg-primary hover:text-white transition-colors rounded"
+            className="w-8 h-8 flex items-center justify-center bg-secondary text-muted-foreground hover:bg-primary hover:text-white transition-colors rounded"
           >
             <Share2 className="h-3.5 w-3.5" />
           </button>
