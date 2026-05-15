@@ -795,6 +795,10 @@ const CmsDashboard = () => {
               <ReviewsManager />
             </TabsContent>
 
+            <TabsContent value="glossary">
+              <GlossaryManager />
+            </TabsContent>
+
             <TabsContent value="users">
               <UserManagement />
             </TabsContent>
