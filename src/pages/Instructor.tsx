@@ -207,13 +207,13 @@ const Instructor = () => {
         <div className="container-kaec">
           {/* Profile Toggle */}
           <div className="flex justify-center mb-10">
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/70 border border-[#E8E2D2] backdrop-blur-md shadow-sm">
               <button
                 onClick={() => setActiveProfile("jaejin")}
                 className={`px-5 md:px-7 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all ${
                   activeProfile === "jaejin"
-                    ? "bg-[#C9A84C] text-[#0A1628] shadow-lg"
-                    : "text-white/70 hover:text-white"
+                    ? "bg-[#B8923A] text-white shadow-lg"
+                    : "text-[#1A1F2E]/60 hover:text-[#1A1F2E]"
                 }`}
               >
                 권재진 대표
@@ -222,8 +222,8 @@ const Instructor = () => {
                 onClick={() => setActiveProfile("mingu")}
                 className={`px-5 md:px-7 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all ${
                   activeProfile === "mingu"
-                    ? "bg-[#C9A84C] text-[#0A1628] shadow-lg"
-                    : "text-white/70 hover:text-white"
+                    ? "bg-[#B8923A] text-white shadow-lg"
+                    : "text-[#1A1F2E]/60 hover:text-[#1A1F2E]"
                 }`}
               >
                 권민구 연구원
