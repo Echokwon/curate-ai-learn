@@ -36,17 +36,17 @@ const Radio_Page = () => {
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
                 <Radio className="h-5 w-5 text-white" />
               </div>
-              <h1 className="text-2xl md:text-3xl font-bold text-white">울산AI 라디오</h1>
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground">울산AI 라디오</h1>
             </div>
-            <p className="text-gray-400 text-sm md:text-base">AI 학습과 함께하는 오디오 콘텐츠 허브</p>
+            <p className="text-muted-foreground text-sm md:text-base">AI 학습과 함께하는 오디오 콘텐츠 허브</p>
 
             {/* Time-based banner */}
             <button
               onClick={() => setActiveChannel(banner.channel)}
-              className="mt-6 w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600/30 to-blue-500/30 border border-violet-500/30 backdrop-blur-sm flex items-center gap-3 hover:from-violet-600/40 hover:to-blue-500/40 transition-all group"
+              className="mt-6 w-full md:w-auto px-6 py-3 rounded-xl bg-primary/10 border border-primary/30 backdrop-blur-sm flex items-center gap-3 hover:bg-primary/15 transition-all group"
             >
-              <Sparkles className="h-5 w-5 text-violet-400 group-hover:text-violet-300" />
-              <span className="text-sm md:text-base text-gray-200 group-hover:text-white">{banner.text}</span>
+              <Sparkles className="h-5 w-5 text-primary" />
+              <span className="text-sm md:text-base text-foreground/80 group-hover:text-foreground">{banner.text}</span>
             </button>
           </div>
         </div>
