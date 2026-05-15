@@ -433,7 +433,7 @@ const Instructor = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-[#0A1628]">
+      <section className="py-16 bg-[#1B3A5C]">
         <div className="container-kaec text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
             교육 문의 및 강의 요청
