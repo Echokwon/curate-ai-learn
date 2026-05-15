@@ -84,7 +84,7 @@ function BlogContentRenderer({ content }: { content: string }) {
   return (
     <div 
       ref={ref}
-      className="blog-content prose prose-lg max-w-none dark:prose-invert prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary"
+      className="blog-content prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary"
     />
   );
 }

@@ -133,7 +133,7 @@ export default function AiToolsRecommend() {
                     <div className="flex items-center justify-between gap-2 bg-muted/50 rounded-lg px-3 py-2.5">
                       <Badge
                         variant="secondary"
-                        className="shrink-0 text-xs bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300 border-0"
+                        className="shrink-0 text-xs bg-green-100 text-green-700 border-0"
                       >
                         무료
                       </Badge>
@@ -144,7 +144,7 @@ export default function AiToolsRecommend() {
                     <div className="flex items-center justify-between gap-2 bg-muted/50 rounded-lg px-3 py-2.5">
                       <Badge
                         variant="secondary"
-                        className="shrink-0 text-xs bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border-0"
+                        className="shrink-0 text-xs bg-amber-100 text-amber-700 border-0"
                       >
                         유료
                       </Badge>
@@ -158,10 +158,10 @@ export default function AiToolsRecommend() {
 
           {/* Tips */}
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-            <div className="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-full px-5 py-2.5 text-sm font-medium">
+            <div className="bg-green-100 text-green-800 rounded-full px-5 py-2.5 text-sm font-medium">
               💡 처음엔 무료 툴로 시작하세요!
             </div>
-            <div className="bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 rounded-full px-5 py-2.5 text-sm font-medium">
+            <div className="bg-amber-100 text-amber-800 rounded-full px-5 py-2.5 text-sm font-medium">
               🚀 기능 익숙해지면 유료 전환 추천!
             </div>
           </div>
