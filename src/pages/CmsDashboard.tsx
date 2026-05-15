@@ -327,10 +327,14 @@ const CmsDashboard = () => {
         <div className="container-kaec py-8">
           {/* Main Tabs */}
           <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as typeof mainTab)} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-10 max-w-6xl">
+            <TabsList className="grid w-full grid-cols-11 max-w-6xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
                 영상
+              </TabsTrigger>
+              <TabsTrigger value="courses" className="gap-2">
+                <GraduationCap className="h-4 w-4" />
+                교육과정
               </TabsTrigger>
               <TabsTrigger value="news" className="gap-2">
                 <Newspaper className="h-4 w-4" />
