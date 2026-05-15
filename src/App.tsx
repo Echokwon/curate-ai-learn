@@ -61,6 +61,8 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/yongin" element={<BranchPage branch="yongin" />} />
+            <Route path="/suji" element={<Navigate to="/yongin" replace />} />
+            <Route path="/suji/course/:courseSlug" element={<RedirectSuji />} />
             <Route path="/ulsan" element={<BranchPage branch="ulsan" />} />
             <Route path="/:branch/course/:courseSlug" element={<CourseDetail />} />
             <Route path="/video/:id" element={<VideoDetail />} />
