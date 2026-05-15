@@ -257,6 +257,69 @@ export type Database = {
         }
         Relationships: []
       }
+      courses: {
+        Row: {
+          created_at: string
+          curriculum: Json
+          display_order: number
+          features: Json
+          id: string
+          is_visible: boolean
+          location: string
+          open_date: string
+          period: string
+          schedule: string
+          seats: string
+          slug: string
+          subtitle: string
+          time: string
+          title: string
+          total_hours: string
+          total_weeks: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          curriculum?: Json
+          display_order?: number
+          features?: Json
+          id?: string
+          is_visible?: boolean
+          location?: string
+          open_date?: string
+          period?: string
+          schedule?: string
+          seats?: string
+          slug: string
+          subtitle?: string
+          time?: string
+          title: string
+          total_hours?: string
+          total_weeks?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          curriculum?: Json
+          display_order?: number
+          features?: Json
+          id?: string
+          is_visible?: boolean
+          location?: string
+          open_date?: string
+          period?: string
+          schedule?: string
+          seats?: string
+          slug?: string
+          subtitle?: string
+          time?: string
+          title?: string
+          total_hours?: string
+          total_weeks?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       education_records: {
         Row: {
           created_at: string
