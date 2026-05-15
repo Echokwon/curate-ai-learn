@@ -1,29 +1,28 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
-  Video, Newspaper, BookOpen, Compass, Radio, Brain,
-  Lightbulb, Grid3X3, PenTool, Megaphone, MessageSquare,
-  ArrowRight, LayoutGrid, ChevronDown, ChevronUp,
+  ArrowRight, LayoutGrid,
 } from "lucide-react";
+import { allServices } from "@/data/services";
+import { trackServiceClick } from "@/hooks/useAnalytics";
 
-const items = [
-  { name: "영상 콘텐츠", href: "/categories", icon: Video },
-  { name: "AI 로드맵", href: "/roadmap", icon: Compass },
-  { name: "AI 추천", href: "/ai-recommendations", icon: Brain },
-  { name: "AI 체험관", href: "/ai-playground", icon: Lightbulb },
-  { name: "AI 도구 가이드", href: "/ai-tools-guide", icon: Grid3X3 },
-  { name: "프롬프트 라이브러리", href: "/prompt-library", icon: PenTool },
-  { name: "AI 뉴스", href: "/news", icon: Newspaper },
-  { name: "블로그", href: "/blog", icon: BookOpen },
-  { name: "AI 라디오", href: "/radio", icon: Radio },
-  { name: "AI 마케팅", href: "/ai-marketing", icon: Megaphone },
-  { name: "컨설팅", href: "/consulting", icon: MessageSquare },
-  { name: "전체 서비스", href: "/services", icon: LayoutGrid },
+// Curate 12 highlight items for branch pages
+const HIGHLIGHT_HREFS = [
+  "/categories", "/roadmap", "/ai-recommendations",
+  "/ai-playground", "/ai-tools-guide", "/prompt-library",
+  "/news", "/blog", "/radio",
+  "/ai-marketing", "/consulting",
 ];
+const items = HIGHLIGHT_HREFS
+  .map((href) => allServices.find((s) => s.href === href)!)
+  .filter(Boolean);
 
 export const ServicesPreviewSection = () => {
-  const [expanded, setExpanded] = useState(false);
-  const MOBILE_VISIBLE = 8;
+  const [_expanded] = useState(false);
+
+  const handleClick = (href: string, name: string) => {
+    trackServiceClick(href, name);
+  };
 
   return (
     <section id="services" className="py-16 md:py-24 bg-background">
@@ -41,6 +40,7 @@ export const ServicesPreviewSection = () => {
           </div>
           <Link
             to="/services"
+            onClick={() => handleClick("/services", "전체 서비스")}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline shrink-0"
           >
             전체 보기
@@ -50,11 +50,12 @@ export const ServicesPreviewSection = () => {
 
         {/* Mobile: horizontal snap carousel */}
         <div className="sm:hidden -mx-4 px-4">
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {items.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
+                onClick={() => handleClick(item.href, item.name)}
                 className="snap-start shrink-0 w-[28%] min-w-[104px] flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-3 aspect-square hover:border-primary/40 transition-all"
               >
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -72,13 +73,12 @@ export const ServicesPreviewSection = () => {
         {/* Tablet/Desktop: grid */}
         <div className="hidden sm:block">
           <div className="grid grid-cols-4 md:grid-cols-6 gap-3">
-            {items.map((item, idx) => (
+            {items.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className={`group flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-4 aspect-square hover:border-primary/40 hover:shadow-md transition-all ${
-                  !expanded && idx >= MOBILE_VISIBLE ? "sm:flex md:flex" : ""
-                }`}
+                onClick={() => handleClick(item.href, item.name)}
+                className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-4 aspect-square hover:border-primary/40 hover:shadow-md transition-all"
               >
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <item.icon className="w-5 h-5 text-primary" />
