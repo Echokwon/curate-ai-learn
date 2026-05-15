@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Newspaper, ChevronLeft, ChevronRight, PenLine, Plus, Archive } from "lucide-react";
+import { Newspaper, ChevronLeft, ChevronRight, PenLine, Plus, Archive, Award } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
