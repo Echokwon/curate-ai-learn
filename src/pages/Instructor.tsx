@@ -203,7 +203,7 @@ const Instructor = () => {
       </header>
 
       {/* Hero - Profile */}
-      <section className="bg-gradient-to-b from-[#0A1628] to-[#1A2438] py-16 md:py-20">
+      <section className="bg-gradient-to-b from-[#1B3A5C] to-[#2B5A8C] py-16 md:py-20">
         <div className="container-kaec">
           {/* Profile Toggle */}
           <div className="flex justify-center mb-10">
