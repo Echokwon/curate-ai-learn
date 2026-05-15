@@ -75,7 +75,7 @@ const difficultyOrder = ["입문", "기초", "실전", "심화"];
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users" | "newsletter" | "infographics">("videos");
+  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users" | "newsletter" | "infographics" | "reviews">("videos");
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
