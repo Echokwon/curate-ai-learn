@@ -238,7 +238,7 @@ const Instructor = () => {
             {/* Photo */}
             <div className="mx-auto md:mx-0">
               {activeProfile === "jaejin" ? (
-                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#153050]">
+                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#B8923A]/30 shadow-2xl bg-white">
                   <img
                     src={instructorPhoto}
                     alt="권재진 대표"
@@ -246,7 +246,7 @@ const Instructor = () => {
                   />
                 </div>
               ) : (
-                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#153050]">
+                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-[#B8923A]/30 shadow-2xl bg-white">
                   <img
                     src={minguPhoto}
                     alt="권민구 전임 연구원"
@@ -258,26 +258,26 @@ const Instructor = () => {
 
             {/* Profile Info */}
             <div className="text-center md:text-left">
-              <p className="text-[#C9A84C] text-sm md:text-base mb-3 font-medium">
+              <p className="text-[#B8923A] text-sm md:text-base mb-3 font-medium">
                 {data.tagline}
               </p>
               <div className="flex items-baseline justify-center md:justify-start gap-3 mb-2 flex-wrap">
-                <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
+                <h1 className="text-5xl md:text-7xl font-bold text-[#1A1F2E] tracking-tight">
                   {data.name}
                 </h1>
-                <span className="text-xl md:text-2xl text-white/80 font-medium">
+                <span className="text-xl md:text-2xl text-[#1A1F2E]/70 font-medium">
                   {data.role}
                 </span>
               </div>
               {data.roleEn && (
-                <p className="text-sm md:text-base text-white/50 mb-5 italic">
+                <p className="text-sm md:text-base text-[#1A1F2E]/50 mb-5 italic">
                   {data.roleEn}
                 </p>
               )}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#C9A84C] font-semibold">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#B8923A] font-semibold">
                 {data.affiliations.map((a, i) => (
                   <span key={a} className="flex items-center gap-3">
-                    {i > 0 && <span className="text-white/30">|</span>}
+                    {i > 0 && <span className="text-[#1A1F2E]/30">|</span>}
                     <span>{a}</span>
                   </span>
                 ))}
@@ -287,8 +287,8 @@ const Instructor = () => {
                   key={i}
                   className={`leading-relaxed mb-3 ${
                     i === 0
-                      ? "text-white/80 text-base md:text-lg"
-                      : "text-white/70 text-sm md:text-base"
+                      ? "text-[#1A1F2E]/80 text-base md:text-lg"
+                      : "text-[#1A1F2E]/65 text-sm md:text-base"
                   }`}
                 >
                   {line}
