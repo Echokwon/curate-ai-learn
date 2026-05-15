@@ -98,6 +98,21 @@ export const trackSponsorImpression = async (
   }
 };
 
+// Track service icon click on hub/branch pages
+export const trackServiceClick = async (serviceHref: string, serviceName: string) => {
+  const sessionId = getSessionId();
+  try {
+    await supabase.from('page_views').insert({
+      session_id: sessionId,
+      page_path: `/_event/service_click${serviceHref}`,
+      page_title: `service_click: ${serviceName}`,
+      referrer: typeof window !== 'undefined' ? window.location.pathname : null,
+    });
+  } catch (error) {
+    console.error('Failed to track service click:', error);
+  }
+};
+
 // Hook for automatic page view tracking
 export const usePageTracking = () => {
   const location = useLocation();
