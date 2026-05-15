@@ -57,7 +57,7 @@ export const HeroSection = () => {
             asChild
           >
             <Link to="/contact">
-              입학 상담
+              문의하기
             </Link>
           </Button>
         </div>
