@@ -28,7 +28,7 @@ export const Footer = () => {
             <h3 className="font-semibold text-foreground mb-4">지점 안내</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/suji" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/yongin" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   용인점
                 </Link>
               </li>

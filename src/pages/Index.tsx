@@ -54,11 +54,11 @@ const branches = [
     review: "AI를 이렇게 쉽게 배울 수 있다니 놀랍습니다.",
   },
   {
-    key: "suji",
+    key: "yongin",
     name: "용인점",
     region: "경기 용인시",
     courses: ["AI CEO과정", "AI실무과정", "기업교육", "강사양성"],
-    path: "/suji",
+    path: "/yongin",
     nextOpen: "2026년 5월 개강 예정",
     review: "실무에 바로 적용할 수 있어서 정말 좋았습니다.",
   },
