@@ -301,33 +301,33 @@ const Instructor = () => {
           <div key={`context-${activeProfile}`} className="animate-profile-in">
             {activeProfile === "jaejin" ? (
               <div className="grid md:grid-cols-2 gap-4 mt-12">
-                <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
+                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/15 flex items-center justify-center">
-                      <MessageCircleQuestion className="w-6 h-6 text-[#C9A84C]" />
+                    <div className="w-12 h-12 rounded-lg bg-[#B8923A]/15 flex items-center justify-center">
+                      <MessageCircleQuestion className="w-6 h-6 text-[#B8923A]" />
                     </div>
                     <div>
-                      <h3 className="text-white font-bold text-lg">바른질문연구소</h3>
-                      <p className="text-white/50 text-xs">Barun Question Institute</p>
+                      <h3 className="text-[#1A1F2E] font-bold text-lg">바른질문연구소</h3>
+                      <p className="text-[#1A1F2E]/50 text-xs">Barun Question Institute</p>
                     </div>
                   </div>
-                  <ul className="space-y-1.5 text-sm text-white/70">
+                  <ul className="space-y-1.5 text-sm text-[#1A1F2E]/75">
                     <li>• 바른질문® 프로그램 개발 및 보급</li>
                     <li>• 사고력·문제해결력·의사소통 교육</li>
                     <li>• 교사 및 강사 양성, 조직 교육 컨설팅</li>
                   </ul>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
+                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-[#C9A84C]/15 flex items-center justify-center">
-                      <Cpu className="w-6 h-6 text-[#C9A84C]" />
+                    <div className="w-12 h-12 rounded-lg bg-[#B8923A]/15 flex items-center justify-center">
+                      <Cpu className="w-6 h-6 text-[#B8923A]" />
                     </div>
                     <div>
-                      <h3 className="text-white font-bold text-lg">한국AI에듀센터</h3>
-                      <p className="text-white/50 text-xs">Korea AI Education Center</p>
+                      <h3 className="text-[#1A1F2E] font-bold text-lg">한국AI에듀센터</h3>
+                      <p className="text-[#1A1F2E]/50 text-xs">Korea AI Education Center</p>
                     </div>
                   </div>
-                  <ul className="space-y-1.5 text-sm text-white/70">
+                  <ul className="space-y-1.5 text-sm text-[#1A1F2E]/75">
                     <li>• 생성형 AI 활용 교육 및 실무 적용 과정 운영</li>
                     <li>• 기업·공공기관·학교 대상 맞춤형 AI 교육</li>
                     <li>• AI 강사 양성 및 교육 콘텐츠 개발</li>
@@ -336,30 +336,30 @@ const Instructor = () => {
               </div>
             ) : (
               <div className="grid sm:grid-cols-3 gap-4 mt-12">
-                <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
-                  <div className="flex items-center gap-2 mb-2 text-[#C9A84C]">
+                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-5">
+                  <div className="flex items-center gap-2 mb-2 text-[#B8923A]">
                     <Sparkles className="w-4 h-4" />
-                    <p className="text-xs text-white/50">전문 분야</p>
+                    <p className="text-xs text-[#1A1F2E]/50">전문 분야</p>
                   </div>
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-semibold text-[#1A1F2E]">
                     생성형 AI / 프롬프트 엔지니어링
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
-                  <div className="flex items-center gap-2 mb-2 text-[#C9A84C]">
+                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-5">
+                  <div className="flex items-center gap-2 mb-2 text-[#B8923A]">
                     <Database className="w-4 h-4" />
-                    <p className="text-xs text-white/50">담당 업무</p>
+                    <p className="text-xs text-[#1A1F2E]/50">담당 업무</p>
                   </div>
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-semibold text-[#1A1F2E]">
                     AI 콘텐츠 R&D / 플랫폼 개발
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
-                  <div className="flex items-center gap-2 mb-2 text-[#C9A84C]">
+                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-5">
+                  <div className="flex items-center gap-2 mb-2 text-[#B8923A]">
                     <Bot className="w-4 h-4" />
-                    <p className="text-xs text-white/50">관심 영역</p>
+                    <p className="text-xs text-[#1A1F2E]/50">관심 영역</p>
                   </div>
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-semibold text-[#1A1F2E]">
                     AI 교육 자동화 / LLM 활용
                   </p>
                 </div>
