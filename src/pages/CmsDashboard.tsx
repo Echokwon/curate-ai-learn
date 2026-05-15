@@ -807,6 +807,10 @@ const CmsDashboard = () => {
             <TabsContent value="users">
               <UserManagement />
             </TabsContent>
+
+            <TabsContent value="courses">
+              <CourseManager />
+            </TabsContent>
           </Tabs>
         </div>
       </div>
