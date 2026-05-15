@@ -192,7 +192,7 @@ const Instructor = () => {
         <div className="container-kaec flex items-center justify-between h-16">
           <Link
             to="/"
-            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-[#C9A84C] transition-colors"
+            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>돌아가기</span>
@@ -203,17 +203,17 @@ const Instructor = () => {
       </header>
 
       {/* Hero - Profile */}
-      <section className="bg-gradient-to-b from-[#F8F6F1] to-[#EFE8D8] py-16 md:py-20 border-b border-[#E8E2D2]">
+      <section className="bg-gradient-to-b from-background to-secondary py-16 md:py-20 border-b border-border">
         <div className="container-kaec">
           {/* Profile Toggle */}
           <div className="flex justify-center mb-10">
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/70 border border-[#E8E2D2] backdrop-blur-md shadow-sm">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/70 border border-border backdrop-blur-md shadow-sm">
               <button
                 onClick={() => setActiveProfile("jaejin")}
                 className={`px-5 md:px-7 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all ${
                   activeProfile === "jaejin"
-                    ? "bg-[#B8923A] text-white shadow-lg"
-                    : "text-[#1A1F2E]/60 hover:text-[#1A1F2E]"
+                    ? "bg-primary text-white shadow-lg"
+                    : "text-foreground/60 hover:text-foreground"
                 }`}
               >
                 권재진 대표
@@ -222,8 +222,8 @@ const Instructor = () => {
                 onClick={() => setActiveProfile("mingu")}
                 className={`px-5 md:px-7 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all ${
                   activeProfile === "mingu"
-                    ? "bg-[#B8923A] text-white shadow-lg"
-                    : "text-[#1A1F2E]/60 hover:text-[#1A1F2E]"
+                    ? "bg-primary text-white shadow-lg"
+                    : "text-foreground/60 hover:text-foreground"
                 }`}
               >
                 권민구 연구원
@@ -238,7 +238,7 @@ const Instructor = () => {
             {/* Photo */}
             <div className="mx-auto md:mx-0">
               {activeProfile === "jaejin" ? (
-                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#B8923A]/30 shadow-2xl bg-white">
+                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-primary/30 shadow-2xl bg-white">
                   <img
                     src={instructorPhoto}
                     alt="권재진 대표"
@@ -246,7 +246,7 @@ const Instructor = () => {
                   />
                 </div>
               ) : (
-                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-[#B8923A]/30 shadow-2xl bg-white">
+                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-primary/30 shadow-2xl bg-white">
                   <img
                     src={minguPhoto}
                     alt="권민구 전임 연구원"
@@ -258,26 +258,26 @@ const Instructor = () => {
 
             {/* Profile Info */}
             <div className="text-center md:text-left">
-              <p className="text-[#B8923A] text-sm md:text-base mb-3 font-medium">
+              <p className="text-primary text-sm md:text-base mb-3 font-medium">
                 {data.tagline}
               </p>
               <div className="flex items-baseline justify-center md:justify-start gap-3 mb-2 flex-wrap">
-                <h1 className="text-5xl md:text-7xl font-bold text-[#1A1F2E] tracking-tight">
+                <h1 className="text-5xl md:text-7xl font-bold text-foreground tracking-tight">
                   {data.name}
                 </h1>
-                <span className="text-xl md:text-2xl text-[#1A1F2E]/70 font-medium">
+                <span className="text-xl md:text-2xl text-foreground/70 font-medium">
                   {data.role}
                 </span>
               </div>
               {data.roleEn && (
-                <p className="text-sm md:text-base text-[#1A1F2E]/50 mb-5 italic">
+                <p className="text-sm md:text-base text-foreground/50 mb-5 italic">
                   {data.roleEn}
                 </p>
               )}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-[#B8923A] font-semibold">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mb-6 text-primary font-semibold">
                 {data.affiliations.map((a, i) => (
                   <span key={a} className="flex items-center gap-3">
-                    {i > 0 && <span className="text-[#1A1F2E]/30">|</span>}
+                    {i > 0 && <span className="text-foreground/30">|</span>}
                     <span>{a}</span>
                   </span>
                 ))}
@@ -287,8 +287,8 @@ const Instructor = () => {
                   key={i}
                   className={`leading-relaxed mb-3 ${
                     i === 0
-                      ? "text-[#1A1F2E]/80 text-base md:text-lg"
-                      : "text-[#1A1F2E]/65 text-sm md:text-base"
+                      ? "text-foreground/80 text-base md:text-lg"
+                      : "text-foreground/65 text-sm md:text-base"
                   }`}
                 >
                   {line}
@@ -301,33 +301,33 @@ const Instructor = () => {
           <div key={`context-${activeProfile}`} className="animate-profile-in">
             {activeProfile === "jaejin" ? (
               <div className="grid md:grid-cols-2 gap-4 mt-12">
-                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-6">
+                <div className="rounded-xl border border-border bg-white/70 backdrop-blur-md p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-[#B8923A]/15 flex items-center justify-center">
-                      <MessageCircleQuestion className="w-6 h-6 text-[#B8923A]" />
+                    <div className="w-12 h-12 rounded-lg bg-primary/15 flex items-center justify-center">
+                      <MessageCircleQuestion className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-[#1A1F2E] font-bold text-lg">바른질문연구소</h3>
-                      <p className="text-[#1A1F2E]/50 text-xs">Barun Question Institute</p>
+                      <h3 className="text-foreground font-bold text-lg">바른질문연구소</h3>
+                      <p className="text-foreground/50 text-xs">Barun Question Institute</p>
                     </div>
                   </div>
-                  <ul className="space-y-1.5 text-sm text-[#1A1F2E]/75">
+                  <ul className="space-y-1.5 text-sm text-foreground/75">
                     <li>• 바른질문® 프로그램 개발 및 보급</li>
                     <li>• 사고력·문제해결력·의사소통 교육</li>
                     <li>• 교사 및 강사 양성, 조직 교육 컨설팅</li>
                   </ul>
                 </div>
-                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-6">
+                <div className="rounded-xl border border-border bg-white/70 backdrop-blur-md p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-[#B8923A]/15 flex items-center justify-center">
-                      <Cpu className="w-6 h-6 text-[#B8923A]" />
+                    <div className="w-12 h-12 rounded-lg bg-primary/15 flex items-center justify-center">
+                      <Cpu className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-[#1A1F2E] font-bold text-lg">한국AI에듀센터</h3>
-                      <p className="text-[#1A1F2E]/50 text-xs">Korea AI Education Center</p>
+                      <h3 className="text-foreground font-bold text-lg">한국AI에듀센터</h3>
+                      <p className="text-foreground/50 text-xs">Korea AI Education Center</p>
                     </div>
                   </div>
-                  <ul className="space-y-1.5 text-sm text-[#1A1F2E]/75">
+                  <ul className="space-y-1.5 text-sm text-foreground/75">
                     <li>• 생성형 AI 활용 교육 및 실무 적용 과정 운영</li>
                     <li>• 기업·공공기관·학교 대상 맞춤형 AI 교육</li>
                     <li>• AI 강사 양성 및 교육 콘텐츠 개발</li>
@@ -336,30 +336,30 @@ const Instructor = () => {
               </div>
             ) : (
               <div className="grid sm:grid-cols-3 gap-4 mt-12">
-                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-5">
-                  <div className="flex items-center gap-2 mb-2 text-[#B8923A]">
+                <div className="rounded-xl border border-border bg-white/70 backdrop-blur-md p-5">
+                  <div className="flex items-center gap-2 mb-2 text-primary">
                     <Sparkles className="w-4 h-4" />
-                    <p className="text-xs text-[#1A1F2E]/50">전문 분야</p>
+                    <p className="text-xs text-foreground/50">전문 분야</p>
                   </div>
-                  <p className="text-sm font-semibold text-[#1A1F2E]">
+                  <p className="text-sm font-semibold text-foreground">
                     생성형 AI / 프롬프트 엔지니어링
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-5">
-                  <div className="flex items-center gap-2 mb-2 text-[#B8923A]">
+                <div className="rounded-xl border border-border bg-white/70 backdrop-blur-md p-5">
+                  <div className="flex items-center gap-2 mb-2 text-primary">
                     <Database className="w-4 h-4" />
-                    <p className="text-xs text-[#1A1F2E]/50">담당 업무</p>
+                    <p className="text-xs text-foreground/50">담당 업무</p>
                   </div>
-                  <p className="text-sm font-semibold text-[#1A1F2E]">
+                  <p className="text-sm font-semibold text-foreground">
                     AI 콘텐츠 R&D / 플랫폼 개발
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E8E2D2] bg-white/70 backdrop-blur-md p-5">
-                  <div className="flex items-center gap-2 mb-2 text-[#B8923A]">
+                <div className="rounded-xl border border-border bg-white/70 backdrop-blur-md p-5">
+                  <div className="flex items-center gap-2 mb-2 text-primary">
                     <Bot className="w-4 h-4" />
-                    <p className="text-xs text-[#1A1F2E]/50">관심 영역</p>
+                    <p className="text-xs text-foreground/50">관심 영역</p>
                   </div>
-                  <p className="text-sm font-semibold text-[#1A1F2E]">
+                  <p className="text-sm font-semibold text-foreground">
                     AI 교육 자동화 / LLM 활용
                   </p>
                 </div>
@@ -385,7 +385,7 @@ const Instructor = () => {
       <section className="py-16 md:py-20 bg-muted/30">
         <div className="container-kaec">
           <div className="flex items-center gap-3 mb-8">
-            <Target className="w-6 h-6 text-[#C9A84C]" />
+            <Target className="w-6 h-6 text-primary" />
             <h2 className="text-2xl md:text-3xl font-bold text-foreground">주요 활동 및 성과</h2>
           </div>
           <div
@@ -395,10 +395,10 @@ const Instructor = () => {
             {data.activities.map((a) => (
               <div
                 key={a.title}
-                className="rounded-xl border border-border bg-card p-6 hover:border-[#C9A84C]/40 hover:shadow-lg transition-all"
+                className="rounded-xl border border-border bg-card p-6 hover:border-primary/40 hover:shadow-lg transition-all"
               >
-                <div className="w-11 h-11 rounded-lg bg-[#C9A84C]/10 flex items-center justify-center mb-4">
-                  <a.icon className="w-5 h-5 text-[#C9A84C]" />
+                <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                  <a.icon className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-bold text-foreground mb-2">{a.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{a.desc}</p>
@@ -412,7 +412,7 @@ const Instructor = () => {
       <section className="py-16 md:py-20 bg-background">
         <div className="container-kaec">
           <div className="flex items-center gap-3 mb-8">
-            <Mic className="w-6 h-6 text-[#C9A84C]" />
+            <Mic className="w-6 h-6 text-primary" />
             <h2 className="text-2xl md:text-3xl font-bold text-foreground">대표 강의/교육 주제</h2>
           </div>
           <div
@@ -422,7 +422,7 @@ const Instructor = () => {
             {data.topics.map((t) => (
               <div
                 key={t.title}
-                className="rounded-xl border border-border bg-card p-5 text-center hover:border-[#C9A84C]/40 hover:shadow-md transition-all"
+                className="rounded-xl border border-border bg-card p-5 text-center hover:border-primary/40 hover:shadow-md transition-all"
               >
                 <h3 className="font-bold text-foreground mb-2 text-sm">{t.title}</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">{t.desc}</p>
@@ -433,17 +433,17 @@ const Instructor = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-b from-[#EFE8D8] to-[#F8F6F1] border-t border-[#E8E2D2]">
+      <section className="py-16 bg-gradient-to-b from-secondary to-background border-t border-border">
         <div className="container-kaec text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#1A1F2E] mb-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
             교육 문의 및 강의 요청
           </h2>
-          <p className="text-[#1A1F2E]/60 mb-8">
+          <p className="text-foreground/60 mb-8">
             기업·공공기관 맞춤형 AI 교육과 강의가 필요하신가요?
           </p>
           <Link
             to="/contact-select"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#B8923A] text-white font-bold px-8 py-4 hover:bg-[#B8923A]/90 transition-colors shadow-lg"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary text-white font-bold px-8 py-4 hover:bg-primary/90 transition-colors shadow-lg"
           >
             상담 문의하기
           </Link>
@@ -464,8 +464,8 @@ const ProfileCard = ({
 }) => (
   <div className="rounded-xl border border-border bg-card p-6">
     <div className="flex items-center gap-3 mb-5 pb-4 border-b border-border">
-      <div className="w-10 h-10 rounded-lg bg-[#C9A84C]/10 flex items-center justify-center">
-        <Icon className="w-5 h-5 text-[#C9A84C]" />
+      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+        <Icon className="w-5 h-5 text-primary" />
       </div>
       <h3 className="text-xl font-bold text-foreground">{title}</h3>
     </div>
@@ -477,14 +477,14 @@ const ProfileCard = ({
               key={item}
               className="pt-3 first:pt-0 text-sm font-bold text-foreground flex items-center gap-2"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               <span>{item.slice(1)}</span>
             </li>
           );
         }
         return (
           <li key={item} className="flex gap-2 text-sm text-muted-foreground leading-relaxed pl-3.5">
-            <span className="text-[#C9A84C] mt-1">•</span>
+            <span className="text-primary mt-1">•</span>
             <span>{item}</span>
           </li>
         );

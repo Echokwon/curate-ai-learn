@@ -52,16 +52,16 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
       {/* Hero */}
       <section className="relative overflow-hidden gradient-navy py-12 md:py-20 flex items-center">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#B8923A]/12 blur-[120px] animate-float" />
-          <div className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full bg-[#B8923A]/8 blur-[140px] animate-float-delay" />
+          <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-primary/12 blur-[120px] animate-float" />
+          <div className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full bg-primary/8 blur-[140px] animate-float-delay" />
         </div>
         <div className="container-kaec relative text-center">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#B8923A]/30 bg-[#B8923A]/10 text-[#B8923A] mb-6 text-sm font-semibold">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary mb-6 text-sm font-semibold">
             <GraduationCap className="w-4 h-4" />
             Korea AI Education Center
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
-            한국AI에듀센터 <span className="text-[#B8923A]">{config.branchName}</span>
+            한국AI에듀센터 <span className="text-primary">{config.branchName}</span>
           </h1>
           <p className="text-lg text-muted-foreground mb-8">
             AI 교육의 새로운 기준
@@ -69,7 +69,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
               size="lg"
-              className="bg-[#B8923A] text-white hover:bg-[#B8923A]/90 font-bold px-8 py-6"
+              className="bg-primary text-white hover:bg-primary/90 font-bold px-8 py-6"
               onClick={() => document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" })}
             >
               과정 살펴보기
@@ -78,7 +78,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             <Button
               size="lg"
               variant="outline"
-              className="border-[#B8923A]/40 text-[#B8923A] hover:bg-[#B8923A]/10 font-bold px-8 py-6"
+              className="border-primary/40 text-primary hover:bg-primary/10 font-bold px-8 py-6"
               onClick={() => document.getElementById("enrollment")?.scrollIntoView({ behavior: "smooth" })}
             >
               교육 상담
@@ -87,7 +87,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
               <Button
                 size="lg"
                 variant="outline"
-                className="bg-white border-[#E8E2D2] text-[#1A1F2E] hover:bg-[#F8F6F1] font-bold px-8 py-6 shadow-sm"
+                className="bg-white border-border text-foreground hover:bg-background font-bold px-8 py-6 shadow-sm"
               >
                 강사 소개
               </Button>
@@ -110,14 +110,14 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
               <Link
                 key={course.title}
                 to={`/${branch}/course/${course.slug}`}
-                className="group rounded-xl border border-border bg-card p-6 hover:border-[#B8923A]/40 hover:shadow-lg transition-all"
+                className="group rounded-xl border border-border bg-card p-6 hover:border-primary/40 hover:shadow-lg transition-all"
               >
-                <div className="w-12 h-12 rounded-lg bg-[#B8923A]/10 flex items-center justify-center mb-4 group-hover:bg-[#B8923A]/20 transition-colors">
-                  <course.icon className="w-6 h-6 text-[#B8923A]" />
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <course.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-lg font-bold text-foreground mb-2">{course.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">{course.desc}</p>
-                <span className="text-sm font-semibold text-[#B8923A] group-hover:underline">자세히 보기 →</span>
+                <span className="text-sm font-semibold text-primary group-hover:underline">자세히 보기 →</span>
               </Link>
             ))}
           </div>

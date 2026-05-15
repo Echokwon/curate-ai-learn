@@ -25,28 +25,28 @@ const Radio_Page = () => {
         <meta name="description" content="AI 트렌드, 코딩 튜토리얼, 활용팁, 집중 음악, 힐링 사운드를 한곳에서. 울산AI 라디오로 AI 학습을 더 풍요롭게." />
       </Helmet>
 
-      <div className="min-h-screen" style={{ background: "#0f1117" }}>
+      <div className="min-h-screen bg-background">
         {/* Hero */}
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-transparent to-blue-600/20" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[120px]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/40" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]" />
 
           <div className="container-kaec relative pt-10 pb-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
-                <Radio className="h-5 w-5 text-white" />
+              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                <Radio className="h-5 w-5 text-primary-foreground" />
               </div>
-              <h1 className="text-2xl md:text-3xl font-bold text-white">울산AI 라디오</h1>
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground">울산AI 라디오</h1>
             </div>
-            <p className="text-gray-400 text-sm md:text-base">AI 학습과 함께하는 오디오 콘텐츠 허브</p>
+            <p className="text-muted-foreground text-sm md:text-base">AI 학습과 함께하는 오디오 콘텐츠 허브</p>
 
             {/* Time-based banner */}
             <button
               onClick={() => setActiveChannel(banner.channel)}
-              className="mt-6 w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600/30 to-blue-500/30 border border-violet-500/30 backdrop-blur-sm flex items-center gap-3 hover:from-violet-600/40 hover:to-blue-500/40 transition-all group"
+              className="mt-6 w-full md:w-auto px-6 py-3 rounded-xl bg-primary/10 border border-primary/30 backdrop-blur-sm flex items-center gap-3 hover:bg-primary/15 transition-all group"
             >
-              <Sparkles className="h-5 w-5 text-violet-400 group-hover:text-violet-300" />
-              <span className="text-sm md:text-base text-gray-200 group-hover:text-white">{banner.text}</span>
+              <Sparkles className="h-5 w-5 text-primary" />
+              <span className="text-sm md:text-base text-foreground/80 group-hover:text-foreground">{banner.text}</span>
             </button>
           </div>
         </div>

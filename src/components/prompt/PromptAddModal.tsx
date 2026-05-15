@@ -47,29 +47,29 @@ export function PromptAddModal({ open, onOpenChange, onAdd }: PromptAddModalProp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-[#111316] border-[#252830] text-[#f0f0ee] max-w-lg">
+      <DialogContent className="bg-card border-border text-foreground max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xl">새 프롬프트 등록</DialogTitle>
-          <DialogDescription className="text-[#6b7280]">
+          <DialogDescription className="text-muted-foreground">
             나만의 실전 프롬프트를 공유해보세요.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 mt-2">
           <div>
-            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-[#6b7280] mb-1.5">제목</label>
+            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-muted-foreground mb-1.5">제목</label>
             <Input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="예: 전문적인 이메일 작성"
-              className="bg-[#0b0c0e] border-[#252830] text-[#f0f0ee] focus:border-[#e8ff47]"
+              className="bg-background border-border text-foreground focus:border-primary"
             />
           </div>
           <div>
-            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-[#6b7280] mb-1.5">카테고리</label>
+            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-muted-foreground mb-1.5">카테고리</label>
             <select
               value={cat}
               onChange={(e) => setCat(e.target.value)}
-              className="w-full bg-[#0b0c0e] border border-[#252830] text-[#f0f0ee] px-3 py-2 text-sm rounded-md focus:border-[#e8ff47] outline-none"
+              className="w-full bg-background border border-border text-foreground px-3 py-2 text-sm rounded-md focus:border-primary outline-none"
             >
               {categories.map(([k, v]) => (
                 <option key={k} value={k}>{v}</option>
@@ -77,36 +77,36 @@ export function PromptAddModal({ open, onOpenChange, onAdd }: PromptAddModalProp
             </select>
           </div>
           <div>
-            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-[#6b7280] mb-1.5">설명</label>
+            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-muted-foreground mb-1.5">설명</label>
             <Input
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
               placeholder="어떤 상황에서 유용한 프롬프트인가요?"
-              className="bg-[#0b0c0e] border-[#252830] text-[#f0f0ee] focus:border-[#e8ff47]"
+              className="bg-background border-border text-foreground focus:border-primary"
             />
           </div>
           <div>
-            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-[#6b7280] mb-1.5">프롬프트 본문</label>
+            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-muted-foreground mb-1.5">프롬프트 본문</label>
             <textarea
               value={promptText}
               onChange={(e) => setPromptText(e.target.value)}
               rows={5}
               placeholder="실제 프롬프트를 입력하세요. [변수]는 대괄호로 표시하세요."
-              className="w-full bg-[#0b0c0e] border border-[#252830] text-[#f0f0ee] px-3 py-2 text-sm rounded-md focus:border-[#e8ff47] outline-none resize-y"
+              className="w-full bg-background border border-border text-foreground px-3 py-2 text-sm rounded-md focus:border-primary outline-none resize-y"
             />
           </div>
           <div>
-            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-[#6b7280] mb-1.5">태그 (쉼표로 구분)</label>
+            <label className="block font-mono text-[0.65rem] tracking-[0.15em] uppercase text-muted-foreground mb-1.5">태그 (쉼표로 구분)</label>
             <Input
               value={tagsStr}
               onChange={(e) => setTagsStr(e.target.value)}
               placeholder="예: 이메일, 비즈니스, 공식"
-              className="bg-[#0b0c0e] border-[#252830] text-[#f0f0ee] focus:border-[#e8ff47]"
+              className="bg-background border-border text-foreground focus:border-primary"
             />
           </div>
           <Button
             onClick={handleSubmit}
-            className="w-full bg-[#e8ff47] text-[#0b0c0e] hover:bg-[#f5ff6e] font-mono font-bold tracking-wider uppercase"
+            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-mono font-bold tracking-wider uppercase"
           >
             라이브러리에 등록 →
           </Button>

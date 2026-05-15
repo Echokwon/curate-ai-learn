@@ -75,7 +75,7 @@ const Index = () => {
   usePageTracking();
 
   return (
-    <div className="min-h-screen bg-[#F8F6F1] text-[#1A1F2E] overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Ambient glow */}
       <div className="fixed top-[-30%] left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-[radial-gradient(circle,rgba(184,146,58,0.10)_0%,transparent_70%)] pointer-events-none z-0" />
 
@@ -86,16 +86,16 @@ const Index = () => {
             <div className="flex items-center justify-center gap-3 mb-4">
               <img src={kaecLogo} alt="한국AI에듀센터" className="h-32 w-auto object-contain" />
             </div>
-            <h1 className="text-[clamp(40px,6vw,64px)] font-black tracking-tight mb-4 leading-[1.1] text-[#1A1F2E]">
+            <h1 className="text-[clamp(40px,6vw,64px)] font-black tracking-tight mb-4 leading-[1.1] text-foreground">
               한국AI에듀센터
             </h1>
-            <div className="inline-flex items-center rounded-full border-2 border-[#B8923A] px-7 py-2 mb-6">
-              <span className="text-sm md:text-base tracking-[0.10em] text-[#B8923A] font-bold">
+            <div className="inline-flex items-center rounded-full border-2 border-primary px-7 py-2 mb-6">
+              <span className="text-sm md:text-base tracking-[0.10em] text-primary font-bold">
                 Korea AI Education Center
               </span>
             </div>
-            <p className="text-[clamp(20px,2.2vw,26px)] font-semibold text-[#1A1F2E] mb-3">AI 교육의 새로운 기준</p>
-            <p className="text-[clamp(16px,1.6vw,18px)] text-[#5A6478] max-w-[560px] mx-auto leading-loose">
+            <p className="text-[clamp(20px,2.2vw,26px)] font-semibold text-foreground mb-3">AI 교육의 새로운 기준</p>
+            <p className="text-[clamp(16px,1.6vw,18px)] text-muted-foreground max-w-[560px] mx-auto leading-loose">
               AI 공부, 여기서부터 시작하세요.
               <br />
               실무 중심 AI 교육으로 당신의 경쟁력을 높이세요.
@@ -111,11 +111,11 @@ const Index = () => {
               return (
                 <div
                   key={s.label}
-                  className="text-center py-7 px-3 bg-white rounded-2xl border border-[#E8E2D2] shadow-[0_4px_16px_rgba(184,146,58,0.06)]"
+                  className="text-center py-7 px-3 bg-white rounded-2xl border border-border shadow-[0_4px_16px_rgba(184,146,58,0.06)]"
                 >
-                  <Icon className="w-6 h-6 mx-auto mb-2 text-[#B8923A]" />
-                  <div className="text-[clamp(28px,3.5vw,36px)] font-extrabold text-[#B8923A] mb-1">{s.number}</div>
-                  <div className="text-[13px] font-medium text-[#5A6478]">{s.label}</div>
+                  <Icon className="w-6 h-6 mx-auto mb-2 text-primary" />
+                  <div className="text-[clamp(28px,3.5vw,36px)] font-extrabold text-primary mb-1">{s.number}</div>
+                  <div className="text-[13px] font-medium text-muted-foreground">{s.label}</div>
                 </div>
               );
             })}
@@ -129,40 +129,40 @@ const Index = () => {
               <Link
                 key={branch.key}
                 to={branch.path}
-                className="group relative overflow-hidden rounded-[20px] border border-[#E8E2D2] bg-white shadow-[0_4px_20px_rgba(184,146,58,0.08)] transition-all duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(184,146,58,0.18)] hover:border-[#B8923A]/50"
+                className="group relative overflow-hidden rounded-[20px] border border-border bg-white shadow-[0_4px_20px_rgba(184,146,58,0.08)] transition-all duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(184,146,58,0.18)] hover:border-primary/50"
               >
                 {/* Image area */}
-                <div className="h-[110px] flex items-center justify-center border-b border-[#E8E2D2] relative overflow-hidden bg-[#FBF8EF]">
-                  <div className="absolute w-[140px] h-[140px] rounded-full -top-6 -right-6 bg-[#B8923A]/[0.08]" />
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#B8923A]/15 border border-[#B8923A]/30">
-                    <MapPin className="w-6 h-6 text-[#B8923A]" />
+                <div className="h-[110px] flex items-center justify-center border-b border-border relative overflow-hidden bg-secondary">
+                  <div className="absolute w-[140px] h-[140px] rounded-full -top-6 -right-6 bg-primary/[0.08]" />
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-primary/15 border border-primary/30">
+                    <MapPin className="w-6 h-6 text-primary" />
                   </div>
                 </div>
 
                 {/* Content */}
                 <div className="p-7">
-                  <h3 className="text-[28px] font-bold mb-1.5 text-[#1A1F2E]">{branch.name}</h3>
-                  <p className="text-[15px] font-semibold text-[#B8923A] mb-5">{branch.region}</p>
+                  <h3 className="text-[28px] font-bold mb-1.5 text-foreground">{branch.name}</h3>
+                  <p className="text-[15px] font-semibold text-primary mb-5">{branch.region}</p>
 
                   <div className="flex flex-wrap gap-2 mb-5">
                     {branch.courses.map((course) => (
                       <span
                         key={course}
-                        className="text-[13px] px-3 py-1.5 rounded-full bg-[#F4EFE0] border border-[#E8E2D2] text-[#5A6478] font-medium"
+                        className="text-[13px] px-3 py-1.5 rounded-full bg-secondary border border-border text-muted-foreground font-medium"
                       >
                         {course}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium mb-2">
-                    <span className="text-[#B8923A]">▸</span>
+                  <div className="flex items-center gap-2 text-[14px] text-muted-foreground font-medium mb-2">
+                    <span className="text-primary">▸</span>
                     {branch.nextOpen}
                   </div>
 
-                  <p className="text-[14px] text-[#6B7A90] italic mb-6 leading-relaxed">"{branch.review}"</p>
+                  <p className="text-[14px] text-muted-foreground italic mb-6 leading-relaxed">"{branch.review}"</p>
 
-                  <div className="w-full py-3.5 rounded-xl text-center text-base font-bold transition-all duration-300 bg-[#B8923A]/10 text-[#B8923A] group-hover:bg-[#B8923A] group-hover:text-white">
+                  <div className="w-full py-3.5 rounded-xl text-center text-base font-bold transition-all duration-300 bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white">
                     입장하기 →
                   </div>
                 </div>
@@ -175,8 +175,8 @@ const Index = () => {
         <FadeIn delay={700}>
           <div className="max-w-[840px] mx-auto mt-20 px-6">
             <div className="text-center mb-9">
-              <p className="text-[13px] font-bold text-[#B8923A] tracking-[0.14em] uppercase mb-3">Our Services</p>
-              <h2 className="text-[28px] md:text-[32px] font-bold text-[#1A1F2E]">KAEC에서 할 수 있는 것들</h2>
+              <p className="text-[13px] font-bold text-primary tracking-[0.14em] uppercase mb-3">Our Services</p>
+              <h2 className="text-[28px] md:text-[32px] font-bold text-foreground">KAEC에서 할 수 있는 것들</h2>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {services.map((s) => {
@@ -184,11 +184,11 @@ const Index = () => {
                 return (
                   <div
                     key={s.title}
-                    className="bg-white rounded-2xl p-6 text-center border border-[#E8E2D2] shadow-[0_4px_16px_rgba(184,146,58,0.06)] hover:border-[#B8923A]/40 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(184,146,58,0.14)] transition-all duration-300"
+                    className="bg-white rounded-2xl p-6 text-center border border-border shadow-[0_4px_16px_rgba(184,146,58,0.06)] hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(184,146,58,0.14)] transition-all duration-300"
                   >
-                    <Icon className="w-8 h-8 mx-auto mb-3 text-[#B8923A]" />
-                    <h4 className="text-base font-bold mb-2 text-[#1A1F2E]">{s.title}</h4>
-                    <p className="text-[13px] text-[#5A6478] leading-relaxed">{s.desc}</p>
+                    <Icon className="w-8 h-8 mx-auto mb-3 text-primary" />
+                    <h4 className="text-base font-bold mb-2 text-foreground">{s.title}</h4>
+                    <p className="text-[13px] text-muted-foreground leading-relaxed">{s.desc}</p>
                   </div>
                 );
               })}
@@ -198,22 +198,22 @@ const Index = () => {
 
         {/* ── Footer ── */}
         <FadeIn delay={900}>
-          <div className="mt-20 py-9 px-5 border-t border-[#E8E2D2] text-center">
+          <div className="mt-20 py-9 px-5 border-t border-border text-center">
             <Link
               to="/services"
-              className="inline-block px-8 py-3 rounded-full border-2 border-[#B8923A]/50 text-[#B8923A] text-[14px] font-bold hover:bg-[#B8923A]/10 transition-colors mb-5"
+              className="inline-block px-8 py-3 rounded-full border-2 border-primary/50 text-primary text-[14px] font-bold hover:bg-primary/10 transition-colors mb-5"
             >
               전체 서비스 보기 →
             </Link>
             <div className="flex justify-center gap-7 mb-4 flex-wrap">
-              <span className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium">
+              <span className="flex items-center gap-2 text-[14px] text-muted-foreground font-medium">
                 <Mail className="w-4 h-4" /> jjk2469@naver.com
               </span>
-              <span className="flex items-center gap-2 text-[14px] text-[#5A6478] font-medium">
+              <span className="flex items-center gap-2 text-[14px] text-muted-foreground font-medium">
                 <MessageCircle className="w-4 h-4" /> 카카오톡 문의
               </span>
             </div>
-            <p className="text-[13px] text-[#8896AB]">© 2026 한국AI에듀센터. All rights reserved.</p>
+            <p className="text-[13px] text-muted-foreground">© 2026 한국AI에듀센터. All rights reserved.</p>
           </div>
         </FadeIn>
       </div>
