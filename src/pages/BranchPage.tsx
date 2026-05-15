@@ -248,6 +248,9 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
         </div>
       </section>
 
+      {/* Reviews */}
+      <ReviewsSection branch={config.branchKey} branchLabel={config.branchName} />
+
       {/* Enrollment */}
       <EnrollmentSection />
     </BranchLayout>
