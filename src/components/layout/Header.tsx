@@ -158,6 +158,23 @@ export const Header = () => {
                       저장한 영상
                     </Link>
                   </DropdownMenuItem>
+                  {isAdmin && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem asChild className="cursor-pointer">
+                        <Link to="/cms" onClick={() => window.scrollTo(0, 0)}>
+                          <Settings className="mr-2 h-4 w-4" />
+                          관리자 설정
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild className="cursor-pointer">
+                        <Link to="/ai-recommendations" onClick={() => window.scrollTo(0, 0)}>
+                          <Sparkles className="mr-2 h-4 w-4" />
+                          AI 추천 영상
+                        </Link>
+                      </DropdownMenuItem>
+                    </>
+                  )}
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
                     로그아웃
