@@ -246,7 +246,7 @@ const Instructor = () => {
                   />
                 </div>
               ) : (
-                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
+                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#153050]">
                   <img
                     src={minguPhoto}
                     alt="권민구 전임 연구원"
