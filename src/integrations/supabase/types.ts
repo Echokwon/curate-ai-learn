@@ -218,6 +218,42 @@ export type Database = {
         }
         Relationships: []
       }
+      course_reviews: {
+        Row: {
+          author_name: string
+          branch: string
+          content: string
+          course_slug: string | null
+          created_at: string
+          id: string
+          is_approved: boolean
+          rating: number
+          updated_at: string
+        }
+        Insert: {
+          author_name: string
+          branch: string
+          content: string
+          course_slug?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          rating: number
+          updated_at?: string
+        }
+        Update: {
+          author_name?: string
+          branch?: string
+          content?: string
+          course_slug?: string | null
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          rating?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       education_records: {
         Row: {
           created_at: string

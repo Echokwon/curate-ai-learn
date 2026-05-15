@@ -43,8 +43,9 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users, Mail, Image as ImageIcon } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users, Mail, Image as ImageIcon, MessageSquare } from "lucide-react";
 import { InfographicsManager } from "@/components/cms/InfographicsManager";
+import { ReviewsManager } from "@/components/cms/ReviewsManager";
 import { UserManagement } from "@/components/admin/UserManagement";
 import { useKaecPickVideos, useAiRecommendedVideos } from "@/hooks/useAiRecommendations";
 import { getDifficultyColor, Video } from "@/hooks/useVideos";
@@ -74,7 +75,7 @@ const difficultyOrder = ["입문", "기초", "실전", "심화"];
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users" | "newsletter" | "infographics">("videos");
+  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users" | "newsletter" | "infographics" | "reviews">("videos");
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
@@ -324,7 +325,7 @@ const CmsDashboard = () => {
         <div className="container-kaec py-8">
           {/* Main Tabs */}
           <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as typeof mainTab)} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-8 max-w-5xl">
+            <TabsList className="grid w-full grid-cols-9 max-w-5xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
                 영상
@@ -344,6 +345,10 @@ const CmsDashboard = () => {
               <TabsTrigger value="infographics" className="gap-2">
                 <ImageIcon className="h-4 w-4" />
                 인포그래픽
+              </TabsTrigger>
+              <TabsTrigger value="reviews" className="gap-2">
+                <MessageSquare className="h-4 w-4" />
+                후기
               </TabsTrigger>
               <TabsTrigger value="sponsors" className="gap-2">
                 <Megaphone className="h-4 w-4" />
@@ -779,6 +784,10 @@ const CmsDashboard = () => {
 
             <TabsContent value="newsletter">
               <NewsletterManager />
+            </TabsContent>
+
+            <TabsContent value="reviews">
+              <ReviewsManager />
             </TabsContent>
 
             <TabsContent value="users">
