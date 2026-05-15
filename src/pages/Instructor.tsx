@@ -36,6 +36,8 @@ interface ProfileData {
   careers: string[];
   expertise: string[];
   certifications: string[];
+  certificationsTitle?: string;
+  certificationsIcon?: typeof User;
   activities: { icon: typeof User; title: string; desc: string }[];
   topics: { title: string; desc: string }[];
 }
@@ -115,17 +117,23 @@ const profiles: Record<ProfileKey, ProfileData> = {
     careers: [
       "(현) 한국AI에듀센터 전임 연구원",
       "(현) AI 교육 콘텐츠 R&D 총괄",
-      "#AI 기반 콘텐츠 기획 및 문제 해결",
-      "ChatGPT 교육 플랫폼 기획 (한국AI에듀센터)",
-      "AI 도서관 좌석 예약 시스템 제안",
-      "생성형 AI 활용 아이디어 제안",
-      "프롬프트 엔지니어링 분야별 설계",
-      "#디지털 도구 개발 및 프로토타입 구현",
-      "영어 단어 학습 프로그램 개발 (Python)",
-      "도서관 좌석 관리 시스템 구조 설계",
-      "#영상디자인 및 3D 콘텐츠 제작 실습",
-      "디지털 드로잉 → 콘셉트 기획 → 포트폴리오 영상 실습 수행",
-      "Cinema 4D, After Effects 중심의 3D 콘텐츠 및 모션그래픽 제작",
+      "#주요 프로젝트 경험",
+      "● 태권도장 AI 웹플랫폼 개발 총괄 (진행 중)",
+      "- 태권도장 운영 통합 AI 웹플랫폼 기획 및 개발 총괄",
+      "- 수련생 관리·출결·학부모 소통 시스템 구축",
+      "- AI 기반 문서·성장리포트 자동 생성 기능 개발",
+      "- 카카오 알림톡 기반 자동 입·퇴실 알림 시스템 구축",
+      "- 구독형 SaaS 구조 및 관리자 시스템 설계",
+      "- PWA 기반 모바일 출결·셔틀관리 기능 개발",
+      "● AI 기반 콘텐츠 기획 및 문제 해결",
+      "- ChatGPT 교육 플랫폼 기획 (한국AI에듀센터)",
+      "- AI 도서관 좌석 예약 시스템 제안",
+      "- 생성형 AI 활용 아이디어 제안",
+      "- 프롬프트 엔지니어링 분야별 설계",
+      "● 서울예술가곡제 AI를 활용한 영상 제작",
+      "● 영상디자인 및 3D 콘텐츠 제작 실습",
+      "- 디지털 드로잉 → 콘셉트 기획 → 포트폴리오 영상 실습 수행",
+      "- Cinema 4D, After Effects 중심의 3D 콘텐츠 및 모션그래픽 제작",
     ],
     expertise: [
       "생성형 AI / LLM 활용 연구",
@@ -134,11 +142,14 @@ const profiles: Record<ProfileKey, ProfileData> = {
       "AI 에이전트 및 자동화 시스템 구축",
       "교육용 AI 플랫폼 기획 및 개발 지원",
     ],
+    certificationsTitle: "강의 경험",
+    certificationsIcon: Mic,
     certifications: [
-      "프롬프트 엔지니어 (Prompt Engineering)",
-      "생성형 AI 활용 전문가 과정 이수",
-      "데이터 분석 및 AI 활용 관련 인증",
-      "AI 교육 콘텐츠 개발 실무 경험 다수",
+      "● 울산 종가집 도서관 특강 - AI 활용법 보조강사 참여",
+      "● 인덕대 평생교육원 특강 - AI 활용법 보조강사 참여",
+      "● 인덕대 방송메이크업학과 특강 - AI를 활용한 \"창의적 메이크업\" 보조강사 참여",
+      "● 태권도장 AI 웹플랫폼 기능 강의",
+      "● 청소년을 위한 AI 교육 강의",
     ],
     activities: [
       {
@@ -393,7 +404,11 @@ const Instructor = () => {
         >
           <ProfileCard icon={User} title="주요 경력" items={data.careers} />
           <ProfileCard icon={GraduationCap} title="전문 분야" items={data.expertise} />
-          <ProfileCard icon={Award} title="자격 및 인증" items={data.certifications} />
+          <ProfileCard
+            icon={data.certificationsIcon ?? Award}
+            title={data.certificationsTitle ?? "자격 및 인증"}
+            items={data.certifications}
+          />
         </div>
       </section>
 
