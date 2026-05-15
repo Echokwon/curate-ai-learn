@@ -203,7 +203,7 @@ const Instructor = () => {
       </header>
 
       {/* Hero - Profile */}
-      <section className="bg-gradient-to-b from-[#0A1628] to-[#1A2438] py-16 md:py-20">
+      <section className="bg-gradient-to-b from-[#1B3A5C] to-[#2B5A8C] py-16 md:py-20">
         <div className="container-kaec">
           {/* Profile Toggle */}
           <div className="flex justify-center mb-10">
@@ -238,7 +238,7 @@ const Instructor = () => {
             {/* Photo */}
             <div className="mx-auto md:mx-0">
               {activeProfile === "jaejin" ? (
-                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
+                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#153050]">
                   <img
                     src={instructorPhoto}
                     alt="권재진 대표"
@@ -246,7 +246,7 @@ const Instructor = () => {
                   />
                 </div>
               ) : (
-                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
+                <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#153050]">
                   <img
                     src={minguPhoto}
                     alt="권민구 전임 연구원"
@@ -433,7 +433,7 @@ const Instructor = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-[#0A1628]">
+      <section className="py-16 bg-[#1B3A5C]">
         <div className="container-kaec text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
             교육 문의 및 강의 요청
