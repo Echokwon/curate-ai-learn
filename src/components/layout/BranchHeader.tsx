@@ -10,7 +10,7 @@ interface BranchHeaderProps {
 
 const navItems = [
   { label: "홈", href: "/" },
-  { label: "과정소개", href: "#courses" },
+  
   { label: "AI뉴스", href: "/news" },
   { label: "교육실적", href: "#records" },
   { label: "문의하기", href: "#enrollment" },

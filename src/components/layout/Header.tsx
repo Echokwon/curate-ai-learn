@@ -19,7 +19,7 @@ import { SearchDialog } from "./SearchDialog";
 
 const navItems = [
   { label: "홈", href: "/" },
-  { label: "과정소개", href: "/courses" },
+  
   { label: "AI뉴스", href: "/news" },
   
   { label: "문의", href: "/contact" },
