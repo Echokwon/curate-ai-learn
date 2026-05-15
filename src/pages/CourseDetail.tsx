@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { ReviewsList } from "@/components/reviews/ReviewsList";
 
 interface CourseConfig {
   slug: string;
@@ -361,6 +362,17 @@ const CourseDetail = () => {
           </div>
         </section>
       )}
+
+      {/* Course Reviews */}
+      <section className="py-16 md:py-20 bg-secondary/30 border-t border-border">
+        <div className="container-kaec">
+          <ReviewsList
+            branch={(branch as "yongin" | "ulsan") ?? "yongin"}
+            courseSlug={course.slug}
+            courseLabel={course.title}
+          />
+        </div>
+      </section>
 
       {/* Inquiry CTA */}
       <section id="inquiry" className="py-16 md:py-20 gradient-navy">

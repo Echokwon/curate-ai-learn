@@ -1,15 +1,21 @@
-import { Star, Check, Trash2, Loader2, MessageSquare } from "lucide-react";
+import { Star, Check, Trash2, Loader2, MessageSquare, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useAllReviews } from "@/hooks/useReviews";
+import { useAllReviews, useReviewReports } from "@/hooks/useReviews";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 export const ReviewsManager = () => {
   const { data: reviews = [], isLoading } = useAllReviews();
+  const { data: reports = [] } = useReviewReports();
+  const reportsByReview = useMemo(() => {
+    const map = new Map<string, number>();
+    reports.forEach((r) => map.set(r.review_id, (map.get(r.review_id) ?? 0) + 1));
+    return map;
+  }, [reports]);
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -66,6 +72,15 @@ export const ReviewsManager = () => {
             <Badge variant="outline" className="text-[10px]">
               {r.branch === "yongin" ? "용인점" : "울산점"}
             </Badge>
+            {r.course_slug && (
+              <Badge variant="outline" className="text-[10px]">{r.course_slug}</Badge>
+            )}
+            {(reportsByReview.get(r.id) ?? 0) > 0 && (
+              <Badge variant="destructive" className="text-[10px] gap-1">
+                <Flag className="w-3 h-3" />
+                신고 {reportsByReview.get(r.id)}
+              </Badge>
+            )}
             <div className="flex items-center gap-0.5">
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star

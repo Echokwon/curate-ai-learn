@@ -228,6 +228,7 @@ export type Database = {
           id: string
           is_approved: boolean
           rating: number
+          session_id: string | null
           updated_at: string
         }
         Insert: {
@@ -239,6 +240,7 @@ export type Database = {
           id?: string
           is_approved?: boolean
           rating: number
+          session_id?: string | null
           updated_at?: string
         }
         Update: {
@@ -250,6 +252,7 @@ export type Database = {
           id?: string
           is_approved?: boolean
           rating?: number
+          session_id?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -292,6 +295,48 @@ export type Database = {
           thumbnail_url?: string | null
           title?: string
           topic?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      glossary_terms: {
+        Row: {
+          category: string
+          created_at: string
+          display_order: number
+          id: string
+          is_published: boolean
+          long_definition: string | null
+          related_terms: string[]
+          short_definition: string
+          slug: string
+          term: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_published?: boolean
+          long_definition?: string | null
+          related_terms?: string[]
+          short_definition: string
+          slug: string
+          term: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_published?: boolean
+          long_definition?: string | null
+          related_terms?: string[]
+          short_definition?: string
+          slug?: string
+          term?: string
           updated_at?: string
         }
         Relationships: []
@@ -568,6 +613,38 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      review_reports: {
+        Row: {
+          created_at: string
+          id: string
+          reason: string
+          reporter_session: string
+          review_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reason: string
+          reporter_session: string
+          review_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reason?: string
+          reporter_session?: string
+          review_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_reports_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "course_reviews"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sponsor_impressions: {
         Row: {
