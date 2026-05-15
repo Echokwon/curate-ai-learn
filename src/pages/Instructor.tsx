@@ -433,17 +433,17 @@ const Instructor = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-[#1B3A5C]">
+      <section className="py-16 bg-gradient-to-b from-[#EFE8D8] to-[#F8F6F1] border-t border-[#E8E2D2]">
         <div className="container-kaec text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#1A1F2E] mb-4">
             교육 문의 및 강의 요청
           </h2>
-          <p className="text-white/60 mb-8">
+          <p className="text-[#1A1F2E]/60 mb-8">
             기업·공공기관 맞춤형 AI 교육과 강의가 필요하신가요?
           </p>
           <Link
             to="/contact-select"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#C9A84C] text-[#0A1628] font-bold px-8 py-4 hover:bg-[#C9A84C]/90 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#B8923A] text-white font-bold px-8 py-4 hover:bg-[#B8923A]/90 transition-colors shadow-lg"
           >
             상담 문의하기
           </Link>
