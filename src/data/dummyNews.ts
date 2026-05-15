@@ -1,5 +1,5 @@
 export type NewsTopic = 'generative_ai' | 'work_automation' | 'policy' | 'tools' | 'prompt' | 'video_ai' | 'education' | 'research';
-export type NewsDbTab = 'today' | 'weekly' | 'tools' | 'ceo_column';
+export type NewsDbTab = 'today' | 'weekly' | 'tools' | 'ceo_column' | 'featured';
 export type NewsTab = NewsDbTab | 'archive';
 export type DifficultyLevel = '입문' | '기초' | '실전' | '심화';
 export type NewsSourceType = 'kaec_pick' | 'ai_auto';
