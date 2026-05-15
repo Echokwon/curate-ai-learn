@@ -82,7 +82,7 @@ export function PromptCard({ prompt, onLike, style }: PromptCardProps) {
       >
         {prompt.prompt}
         {!expanded && (
-          <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#F8F6F1] to-transparent pointer-events-none" />
+          <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-background to-transparent pointer-events-none" />
         )}
       </div>
 
