@@ -32,16 +32,16 @@ export const CountdownBar = ({ targetDate, couponCode = "B2B_KAEC_30" }: Countdo
   );
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-50" style={{ background: "linear-gradient(90deg, #FF6B5B 0%, #FF8B5B 100%)" }}>
+    <div className="fixed bottom-0 inset-x-0 z-50 bg-gradient-to-r from-primary to-[hsl(40_60%_55%)]">
       <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-        <div className="flex items-center gap-2 text-white text-sm">
+        <div className="flex items-center gap-2 text-primary-foreground text-sm">
           <span className="text-base">🔥</span>
           <span className="hidden sm:inline opacity-90">결제 시 쿠폰 코드</span>
           <code className="px-2 py-0.5 rounded bg-black/25 font-mono text-xs md:text-sm tracking-wider">{couponCode}</code>
           <span className="opacity-90 hidden md:inline">입력 시 30% 할인</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-white/85 hidden sm:inline">혜택 종료까지</span>
+          <span className="text-xs text-primary-foreground/85 hidden sm:inline">혜택 종료까지</span>
           <div className="flex items-center gap-2">
             <Cell v={t.d} label="일" />
             <Cell v={t.h} label="시" />
@@ -50,7 +50,7 @@ export const CountdownBar = ({ targetDate, couponCode = "B2B_KAEC_30" }: Countdo
           </div>
           <a
             href="#contact"
-            className="ml-2 hidden sm:inline-flex items-center px-4 py-2 rounded-md bg-white text-[#FF6B5B] font-bold text-sm hover:bg-white/90 transition"
+            className="ml-2 hidden sm:inline-flex items-center px-4 py-2 rounded-md bg-background text-primary font-bold text-sm hover:bg-background/90 transition"
           >
             문의하기
           </a>
