@@ -2,6 +2,7 @@ import { BranchLayout } from "@/components/layout/BranchLayout";
 import { NewsSummarySection } from "@/components/home/NewsSummarySection";
 import { CeoColumnSection } from "@/components/home/CeoColumnSection";
 import { EnrollmentSection } from "@/components/home/EnrollmentSection";
+import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { useVisibleEducationRecords } from "@/hooks/useRecords";
 import { useVisibleInfographics } from "@/hooks/useInfographics";
 import { usePageTracking } from "@/hooks/useAnalytics";
