@@ -52,6 +52,7 @@ const tabs: { value: NewsDbTab; label: string }[] = [
   { value: "weekly", label: "주간 정리" },
   { value: "tools", label: "툴/업데이트" },
   { value: "ceo_column", label: "CEO 칼럼" },
+  { value: "featured", label: "참여 기사" },
 ];
 
 const tabColors: Record<NewsDbTab, string> = {
@@ -59,6 +60,7 @@ const tabColors: Record<NewsDbTab, string> = {
   weekly: "bg-amber-500/10 text-amber-600",
   tools: "bg-emerald-500/10 text-emerald-600",
   ceo_column: "bg-violet-500/10 text-violet-600",
+  featured: "bg-rose-500/10 text-rose-600",
 };
 
 export function NewsManager() {
