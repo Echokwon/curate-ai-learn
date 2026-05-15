@@ -238,7 +238,7 @@ const Instructor = () => {
             {/* Photo */}
             <div className="mx-auto md:mx-0">
               {activeProfile === "jaejin" ? (
-                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#0A1628]">
+                <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-[#C9A84C]/30 shadow-2xl bg-[#153050]">
                   <img
                     src={instructorPhoto}
                     alt="권재진 대표"
