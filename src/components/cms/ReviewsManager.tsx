@@ -72,6 +72,15 @@ export const ReviewsManager = () => {
             <Badge variant="outline" className="text-[10px]">
               {r.branch === "yongin" ? "용인점" : "울산점"}
             </Badge>
+            {r.course_slug && (
+              <Badge variant="outline" className="text-[10px]">{r.course_slug}</Badge>
+            )}
+            {(reportsByReview.get(r.id) ?? 0) > 0 && (
+              <Badge variant="destructive" className="text-[10px] gap-1">
+                <Flag className="w-3 h-3" />
+                신고 {reportsByReview.get(r.id)}
+              </Badge>
+            )}
             <div className="flex items-center gap-0.5">
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star
