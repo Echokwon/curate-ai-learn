@@ -53,7 +53,10 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
   return (
     <BranchLayout branchName={config.branchName}>
       {/* Hero */}
-      <section className="relative overflow-hidden gradient-navy py-12 md:py-20 flex items-center bg-[hsl(var(--muted))]">
+      <section
+        className="relative overflow-hidden py-12 md:py-20 flex items-center"
+        style={{ background: "linear-gradient(135deg, #EFEAE0 0%, #DCD3BF 100%)" }}
+      >
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-primary/12 blur-[120px] animate-float" />
           <div className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full bg-primary/8 blur-[140px] animate-float-delay" />
