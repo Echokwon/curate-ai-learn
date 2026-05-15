@@ -363,6 +363,17 @@ const CourseDetail = () => {
         </section>
       )}
 
+      {/* Course Reviews */}
+      <section className="py-16 md:py-20 bg-secondary/30 border-t border-border">
+        <div className="container-kaec">
+          <ReviewsList
+            branch={(branch as "yongin" | "ulsan") ?? "yongin"}
+            courseSlug={course.slug}
+            courseLabel={course.title}
+          />
+        </div>
+      </section>
+
       {/* Inquiry CTA */}
       <section id="inquiry" className="py-16 md:py-20 gradient-navy">
         <div className="container-kaec text-center max-w-2xl mx-auto">
