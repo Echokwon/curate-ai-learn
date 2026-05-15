@@ -153,11 +153,15 @@ export default function News() {
 
             {/* Content Category Tabs */}
             <Tabs value={contentTab} onValueChange={(v) => handleContentTabChange(v as NewsTab)} className="space-y-6">
-              <TabsList className="grid w-full grid-cols-5 max-w-2xl">
+              <TabsList className="grid w-full grid-cols-6 max-w-3xl">
                 <TabsTrigger value="today">오늘의 핵심</TabsTrigger>
                 <TabsTrigger value="weekly">주간 정리</TabsTrigger>
                 <TabsTrigger value="tools">툴/업데이트</TabsTrigger>
                 <TabsTrigger value="ceo_column">CEO 칼럼</TabsTrigger>
+                <TabsTrigger value="featured" className="flex items-center gap-1">
+                  <Award className="h-3.5 w-3.5" />
+                  참여 기사
+                </TabsTrigger>
                 <TabsTrigger value="archive" className="flex items-center gap-1">
                   <Archive className="h-3.5 w-3.5" />
                   아카이브
