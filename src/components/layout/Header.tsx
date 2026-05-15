@@ -22,7 +22,7 @@ const navItems = [
   { label: "과정소개", href: "/courses" },
   { label: "AI뉴스", href: "/news" },
   
-  { label: "입학신청", href: "/contact" },
+  { label: "문의", href: "/contact" },
   { label: "전체 서비스", href: "/services" },
 ];
 

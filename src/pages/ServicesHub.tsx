@@ -46,7 +46,7 @@ const sections = [
     title: "안내",
     items: [
       { name: "기관 소개", desc: "한국AI에듀센터 소개", href: "/about", icon: GraduationCap },
-      { name: "문의하기", desc: "입학 상담 및 문의", href: "/contact", icon: Phone },
+      { name: "문의하기", desc: "교육 문의 및 상담", href: "/contact", icon: Phone },
       { name: "문의 게시판", desc: "질문 및 답변", href: "/inquiry-board", icon: HelpCircle },
       { name: "개인정보처리방침", desc: "개인정보 보호 안내", href: "/privacy", icon: Shield },
     ],
