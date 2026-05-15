@@ -316,8 +316,8 @@ const CmsDashboard = () => {
         {/* Header */}
         <div className="gradient-navy py-8">
           <div className="container-kaec">
-            <h1 className="text-3xl font-bold text-white mb-2">CMS 대시보드</h1>
-            <p className="text-white/80">울산AI 콘텐츠를 관리합니다.</p>
+            <h1 className="text-3xl font-bold text-white mb-2">관리자 대시보드</h1>
+            <p className="text-white/80">교육과정·AI 소식·CEO 칼럼·교육실적·인포그래픽 등 모든 콘텐츠를 한곳에서 관리합니다.</p>
           </div>
         </div>
 
