@@ -3,8 +3,9 @@ import { NewsSummarySection } from "@/components/home/NewsSummarySection";
 import { CeoColumnSection } from "@/components/home/CeoColumnSection";
 import { EnrollmentSection } from "@/components/home/EnrollmentSection";
 import { useVisibleEducationRecords } from "@/hooks/useRecords";
+import { useVisibleInfographics } from "@/hooks/useInfographics";
 import { usePageTracking } from "@/hooks/useAnalytics";
-import { ArrowRight, Crown, Briefcase, Building2, GraduationCap, Users, Award } from "lucide-react";
+import { ArrowRight, Crown, Briefcase, Building2, GraduationCap, Users, Award, Image as ImageIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,9 +20,9 @@ interface BranchConfig {
 
 const branchConfigs: Record<string, BranchConfig> = {
   suji: {
-    branchName: "수지점",
+    branchName: "용인점",
     branchKey: "suji",
-    location: "경기 용인시 수지구",
+    location: "경기 용인시",
     courses: [
       { title: "AI CEO 최고위과정", desc: "경영진을 위한 AI 전략 리더십 과정", icon: Crown, slug: "ai-ceo" },
       { title: "AI 실무 활용과정", desc: "현업에 바로 적용하는 AI 실무 교육", icon: Briefcase, slug: "ai-practical" },
@@ -46,6 +47,7 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
   usePageTracking();
   const config = branchConfigs[branch];
   const { data: records = [], isLoading: recordsLoading } = useVisibleEducationRecords();
+  const { data: infographics = [], isLoading: infoLoading } = useVisibleInfographics();
 
   return (
     <BranchLayout branchName={config.branchName}>
@@ -181,6 +183,65 @@ const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
             <div className="text-center py-12">
               <Award className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
               <p className="text-muted-foreground">교육 실적이 준비 중입니다.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+
+      {/* AI Infographics Gallery */}
+      <section id="infographics" className="py-16 md:py-24 bg-secondary/30">
+        <div className="container-kaec">
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <ImageIcon className="w-5 h-5 text-primary" />
+            <span className="text-sm font-bold text-primary tracking-wider uppercase">AI Infographics</span>
+          </div>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">
+            AI 인포그래픽스 갤러리
+          </h2>
+          <p className="text-muted-foreground text-center mb-12">
+            AI를 활용해 직접 제작한 인포그래픽 모음
+          </p>
+
+          {infoLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(3)].map((_, i) => (
+                <Skeleton key={i} className="h-64 rounded-xl" />
+              ))}
+            </div>
+          ) : infographics.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {infographics.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.image_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-lg hover:border-primary/40 transition-all"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-muted">
+                    <img
+                      src={item.image_url}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-bold text-foreground mb-1 line-clamp-1">{item.title}</h3>
+                    {item.description && (
+                      <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <ImageIcon className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
+              <p className="text-muted-foreground">인포그래픽이 곧 업데이트될 예정입니다.</p>
             </div>
           )}
         </div>

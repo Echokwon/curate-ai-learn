@@ -55,8 +55,8 @@ const branches = [
   },
   {
     key: "suji",
-    name: "수지점",
-    region: "경기 용인시 수지구",
+    name: "용인점",
+    region: "경기 용인시",
     courses: ["AI CEO과정", "AI실무과정", "기업교육", "강사양성"],
     path: "/suji",
     nextOpen: "2026년 5월 개강 예정",
