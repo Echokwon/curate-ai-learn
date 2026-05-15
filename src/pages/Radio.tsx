@@ -28,13 +28,13 @@ const Radio_Page = () => {
       <div className="min-h-screen bg-background">
         {/* Hero */}
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-transparent to-blue-600/20" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[120px]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/40" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]" />
 
           <div className="container-kaec relative pt-10 pb-6">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
-                <Radio className="h-5 w-5 text-white" />
+              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                <Radio className="h-5 w-5 text-primary-foreground" />
               </div>
               <h1 className="text-2xl md:text-3xl font-bold text-foreground">울산AI 라디오</h1>
             </div>
