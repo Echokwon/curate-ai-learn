@@ -43,8 +43,9 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users, Mail, Image as ImageIcon, MessageSquare, BookMarked } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users, Mail, Image as ImageIcon, MessageSquare, BookMarked, GraduationCap } from "lucide-react";
 import { InfographicsManager } from "@/components/cms/InfographicsManager";
+import { CourseManager } from "@/components/cms/CourseManager";
 import { ReviewsManager } from "@/components/cms/ReviewsManager";
 import { GlossaryManager } from "@/components/cms/GlossaryManager";
 import { UserManagement } from "@/components/admin/UserManagement";
