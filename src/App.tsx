@@ -60,7 +60,7 @@ const App = () => (
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/suji" element={<BranchPage branch="suji" />} />
+            <Route path="/yongin" element={<BranchPage branch="yongin" />} />
             <Route path="/ulsan" element={<BranchPage branch="ulsan" />} />
             <Route path="/:branch/course/:courseSlug" element={<CourseDetail />} />
             <Route path="/video/:id" element={<VideoDetail />} />

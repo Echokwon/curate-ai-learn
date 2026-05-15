@@ -13,15 +13,15 @@ import { Badge } from "@/components/ui/badge";
 
 interface BranchConfig {
   branchName: string;
-  branchKey: "suji" | "ulsan";
+  branchKey: "yongin" | "ulsan";
   location: string;
   courses: { title: string; desc: string; icon: React.ElementType; slug: string }[];
 }
 
 const branchConfigs: Record<string, BranchConfig> = {
-  suji: {
+  yongin: {
     branchName: "용인점",
-    branchKey: "suji",
+    branchKey: "yongin",
     location: "경기 용인시",
     courses: [
       { title: "AI CEO 최고위과정", desc: "경영진을 위한 AI 전략 리더십 과정", icon: Crown, slug: "ai-ceo" },
@@ -43,7 +43,7 @@ const branchConfigs: Record<string, BranchConfig> = {
   },
 };
 
-const BranchPage = ({ branch }: { branch: "suji" | "ulsan" }) => {
+const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
   usePageTracking();
   const config = branchConfigs[branch];
   const { data: records = [], isLoading: recordsLoading } = useVisibleEducationRecords();

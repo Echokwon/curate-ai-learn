@@ -199,7 +199,7 @@ const CourseDetail = () => {
   usePageTracking();
   const { branch, courseSlug } = useParams<{ branch: string; courseSlug: string }>();
   const course = courseSlug ? courseConfigs[courseSlug] : null;
-  const branchName = branch === "suji" ? "용인점" : "울산점";
+  const branchName = branch === "yongin" ? "용인점" : "울산점";
 
   if (!course) {
     return (
