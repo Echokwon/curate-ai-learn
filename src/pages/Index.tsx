@@ -148,7 +148,7 @@ const Index = () => {
                     {branch.courses.map((course) => (
                       <span
                         key={course}
-                        className="text-[13px] px-3 py-1.5 rounded-full bg-[#F4EFE0] border border-border text-muted-foreground font-medium"
+                        className="text-[13px] px-3 py-1.5 rounded-full bg-secondary border border-border text-muted-foreground font-medium"
                       >
                         {course}
                       </span>
