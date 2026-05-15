@@ -73,8 +73,8 @@ export const CourseManager = () => {
         total_hours: editing.total_hours,
         time: editing.time,
         location: editing.location,
-        features: editing.features,
-        curriculum: editing.curriculum,
+        features: editing.features as any,
+        curriculum: editing.curriculum as any,
         is_visible: editing.is_visible,
         display_order: Number(editing.display_order) || 0,
       };
