@@ -41,6 +41,7 @@ import NotFound from "./pages/NotFound";
 import PromptLibrary from "./pages/PromptLibrary";
 import AiToolsGuide from "./pages/AiToolsGuide";
 import AiToolsRecommend from "./pages/AiToolsRecommend";
+import Glossary from "./pages/Glossary";
 import { RequireAdmin } from "./components/auth/RequireAdmin";
 import { Suspense } from "react";
 import { RadioPlayerProvider } from "./contexts/RadioPlayerContext";
