@@ -13,6 +13,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
+import { useLiveSettings } from "@/hooks/useLiveSettings";
 import kaecLogo from "@/assets/kaec-logo.png";
 import { useTheme } from "@/hooks/useTheme";
 import { SearchDialog } from "./SearchDialog";
@@ -21,7 +22,7 @@ const navItems = [
   { label: "홈", href: "/" },
   
   { label: "AI뉴스", href: "/news" },
-  
+  { label: "라이브 강의", href: "/live-class" },
   { label: "문의", href: "/contact" },
   { label: "전체 서비스", href: "/services" },
 ];
@@ -37,6 +38,8 @@ export const Header = () => {
   const location = useLocation();
   const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { data: live } = useLiveSettings();
+  const isLive = !!live?.is_live;
 
   const handleSignOut = async () => {
     await signOut();
@@ -74,13 +77,19 @@ export const Header = () => {
                 to={item.href}
                 onClick={() => window.scrollTo(0, 0)}
                 className={cn(
-                  "px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  "px-3 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1.5",
                   location.pathname === item.href
                     ? "text-primary bg-primary/5"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 )}
               >
                 {item.label}
+                {item.href === "/live-class" && isLive && (
+                  <span className="relative flex h-2 w-2" aria-label="라이브 진행중">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
+                  </span>
+                )}
               </Link>
             ))}
             {isAdmin && (

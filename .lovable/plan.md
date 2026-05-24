@@ -1,72 +1,75 @@
-# 기업교육 랜딩 페이지 신설 (`/b2b`)
 
-기존 사이트는 그대로 두고, 패스트캠퍼스 B2B 스타일의 **딥 틴 다크 테마 단일 랜딩 페이지**를 별도로 만들어 먼저 디자인을 보여드립니다. 마음에 들면 본 사이트에 반영하거나 단독 페이지로 활용 가능합니다.
+# 라이브 강의 기능 구현 계획 (YouTube Live 기반)
 
-## 1. 라우트 & 진입
+## 1. 데이터베이스 (Supabase)
 
-- `src/App.tsx` 에 `/b2b` 라우트 추가
-- 헤더/푸터 없는 풀블리드 1페이지 (자체 상단 네비 + 하단 sticky 띠)
-- 기존 라이트 테마(`kaec-theme`)에 영향 없도록, 페이지 자체 컨테이너에서 `style`/Tailwind 다크 토큰만 적용. 글로벌 CSS 변수 변경 없음.
+`live_settings` 테이블 신규 생성 (단일 행 운영)
+- `is_live` (boolean) — 라이브 ON/OFF
+- `title` (text) — 라이브 제목
+- `embed_url` (text) — YouTube Live 임베드 URL
+- `notice` (text) — 공지 문구
+- `started_at`, `ended_at` (timestamptz)
+- `vod_video_id` (uuid, nullable) — 종료 후 기존 `videos` 레코드 연결
 
-## 2. 페이지 구조 (위에서 아래로)
+**RLS 정책**:
+- SELECT: 로그인 회원(`auth.uid() IS NOT NULL`)
+- INSERT/UPDATE/DELETE: admin만
 
-```text
-┌─ Top Nav (투명 → 스크롤 시 딥틴 배경)
-│  로고 / 서비스 소개 · 커리큘럼 · 강사 · 후기 · FAQ / [기업교육 문의하기]
-├─ HERO  (딥 틴 #0F2E2A 배경 + 도트 그리드)
-│  · 좌측: 카테고리 칩 + H1 + 부제 + 2개 CTA
-│  · 우측: 일러스트 (placeholder → 추후 imagegen)
-├─ TAG STRIP  #업무생산성  #보고서  #기획서  #제안서  #AI활용
-├─ INFO TABLE 섹션 (다크 카드)
-│  강의 일정 · 강의장 · 대상 · 인원 · 수강료  (좌 라벨 / 우 값)
-├─ "이런 분께 추천합니다" 3-컬럼 카드
-├─ 커리큘럼 아코디언 (5~6개 모듈)
-├─ 강사 소개 카드
-├─ 수강 후기 캐러셀
-├─ FAQ 아코디언
-├─ 하단 풀폭 CTA 섹션 (그라데이션)
-└─ STICKY 하단 띠 (항시 노출)
-   좌: 🔥 쿠폰코드 안내 + 한정 할인 문구
-   우: D-2 · 03시 · 15분 · 26초 카운트다운 + [문의하기] 버튼
-```
+## 2. 인증 가드
 
-## 3. 비주얼 시스템 (이 페이지 한정)
+`src/components/auth/RequireAuth.tsx` 신규 (RequireAdmin 패턴 차용)
+- 비로그인 시 `/auth`로 리다이렉트
+- 로딩 중 스켈레톤 표시
 
-- **Background**: `#0B1F1D` (딥 틴) → `#0F2E2A` 그라데이션
-- **Surface**: `#13302C` 카드, 1px `rgba(255,255,255,0.06)` 보더
-- **Accent**: 민트 `#3DDC97` (CTA, 강조 텍스트, 카운트다운 숫자)
-- **Sub Accent**: 코랄 `#FF6B5B` (sticky 띠, 긴급성 영역)
-- **Text**: 본문 `rgba(255,255,255,0.86)`, 보조 `rgba(255,255,255,0.55)`
-- **Dot grid**: SVG radial-gradient `2px` 점, `28px` 간격, 히어로에만
-- **Typography**: 본문 Noto Sans KR / 숫자 강조 Inter 700
-- **Radius**: 카드 `16px`, 칩 `999px`, 버튼 `10px`
+## 3. `/live-class` 페이지
 
-## 4. 인터랙션
+`src/pages/LiveClass.tsx`
+- **라이브 ON**: 빨간 LIVE 배너 + 제목 + 공지 + 16:9 iframe + 회원 전용 안내
+- **라이브 OFF + VOD 있음**: VOD 카드 노출 (또는 `/video/:id` 자동 이동 옵션)
+- **라이브 OFF + VOD 없음**: "예정된 라이브가 없습니다" 안내
 
-- 히어로 일러스트: 부드러운 float 애니메이션(8s)
-- Sticky 하단 띠: `position: fixed; bottom:0`, 모바일은 카운트다운 한 줄로 축약
-- 카운트다운: 클라이언트 타이머 (목표일 = 가짜 D-2 데모, 추후 props 화)
-- 아코디언: 기존 `@/components/ui/accordion` 재사용 (다크 컬러로 오버라이드)
+App.tsx에 `<Route path="/live-class" element={<RequireAuth><LiveClass /></RequireAuth>} />` 추가
 
-## 5. 새로 만들 파일
+## 4. 관리자 CMS
 
-- `src/pages/B2BLanding.tsx` — 페이지 컴포넌트 (모든 섹션 포함, 1파일)
-- `src/components/b2b/CountdownBar.tsx` — sticky 카운트다운 띠
-- (선택) 일러스트는 placeholder 박스 → 승인 후 `imagegen` 으로 생성
+`src/components/cms/LiveManager.tsx` 신규
+- ON/OFF 스위치
+- 제목, YouTube URL, 공지 입력
+- "VOD로 전환" — 기존 videos 선택 모달
+- `CmsDashboard.tsx`에 "라이브 강의" 탭 추가
 
-수정 파일: `src/App.tsx` (라우트 1줄 추가)
+## 5. 전역 라이브 알림 팝업
 
-## 6. 데모 콘텐츠 (수정 가능)
+`src/components/live/LiveNotificationDialog.tsx`
+- `useAuth`로 로그인 회원만 표시
+- `useLiveSettings` 훅 + Supabase Realtime 구독
+- "시청하기" → `/live-class` 이동
+- "오늘 그만 보기" → localStorage `live-dismissed-{YYYY-MM-DD}` 저장
+- `Layout.tsx` + `BranchLayout.tsx`에 마운트
 
-- 헤드라인: "**기업의 AI 도입, 한국AI에듀센터가 함께합니다**"
-- 부제: "임원·실무자 대상 맞춤형 AI 교육 — 보고서·기획·마케팅을 한 번에"
-- 칩: `#기업교육` `#임원과정` `#실무AI` `#맞춤커리큘럼`
-- 일정/장소/대상/인원/수강료는 더미값으로 채워넣고, 마음에 들면 실데이터로 교체
+## 6. 네비게이션 메뉴 추가
 
-## 7. 작업 순서
+- `Header.tsx`, `BranchHeader.tsx`, `BottomDock.tsx`에 "라이브 강의" 메뉴 추가
+- `is_live=true`일 때 빨간 점 뱃지 표시
 
-1. `B2BLanding.tsx` 풀 페이지 작성 + 라우트 등록
-2. `CountdownBar.tsx` 분리
-3. 미리보기 확인 → 톤/문구/일러스트 피드백 받고 보강
+## 7. 분석 트래킹
 
-전체 사이트는 건드리지 않습니다. 우선 `/b2b` 만 새로 만들고, 보신 후 "본 사이트에도 적용" 결정 시 별도 작업으로 진행합니다.
+`useAnalytics`에 `trackLiveView()` 추가 — `/live-class` 진입 시 기록
+
+## 작업 순서
+
+1. `live_settings` 마이그레이션 (RLS 포함)
+2. `RequireAuth` 가드 + `useLiveSettings` 훅
+3. `/live-class` 페이지
+4. CMS LiveManager + 탭 등록
+5. LiveNotificationDialog + Layout 마운트
+6. 헤더/도크 메뉴 + LIVE 뱃지
+
+## 운영 가이드 (참고)
+
+- YouTube Studio에서 라이브 시작 → "일부 공개"로 설정
+- 임베드 URL 형식: `https://www.youtube.com/embed/{VIDEO_ID}`
+- 라이브 종료 후 동일 영상이 자동 VOD화 → 기존 영상 등록 플로우로 추가하여 `vod_video_id` 연결
+- 추후 보안 강화 필요 시 `embed_url`만 Cloudflare Stream/Mux URL로 교체
+
+승인 후 구현 시작합니다.

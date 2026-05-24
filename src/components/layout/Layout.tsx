@@ -4,6 +4,7 @@ import { Footer } from "./Footer";
 import { BottomDock } from "./BottomDock";
 import { ScrollToTopButton } from "./ScrollToTopButton";
 import { MiniPlayer } from "../radio/MiniPlayer";
+import { LiveNotificationDialog } from "../live/LiveNotificationDialog";
 
 interface LayoutProps {
   children: ReactNode;
@@ -18,6 +19,7 @@ export const Layout = ({ children }: LayoutProps) => {
       <MiniPlayer />
       <BottomDock />
       <ScrollToTopButton />
+      <LiveNotificationDialog />
     </div>
   );
 };

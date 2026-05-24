@@ -52,6 +52,8 @@ import BranchPage from "./pages/BranchPage";
 import CourseDetail from "./pages/CourseDetail";
 import Instructor from "./pages/Instructor";
 import B2BLanding from "./pages/B2BLanding";
+import LiveClass from "./pages/LiveClass";
+import { RequireAuth } from "./components/auth/RequireAuth";
 
 const queryClient = new QueryClient();
 
@@ -109,6 +111,7 @@ const App = () => (
             <Route path="/services" element={<ServicesHub />} />
             <Route path="/instructor" element={<Instructor />} />
             <Route path="/b2b" element={<B2BLanding />} />
+            <Route path="/live-class" element={<RequireAuth><LiveClass /></RequireAuth>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

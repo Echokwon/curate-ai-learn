@@ -524,6 +524,48 @@ export type Database = {
           },
         ]
       }
+      live_settings: {
+        Row: {
+          created_at: string
+          embed_url: string
+          ended_at: string | null
+          id: string
+          is_live: boolean
+          notice: string
+          started_at: string | null
+          title: string
+          updated_at: string
+          vod_url: string | null
+          vod_video_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          embed_url?: string
+          ended_at?: string | null
+          id?: string
+          is_live?: boolean
+          notice?: string
+          started_at?: string | null
+          title?: string
+          updated_at?: string
+          vod_url?: string | null
+          vod_video_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          embed_url?: string
+          ended_at?: string | null
+          id?: string
+          is_live?: boolean
+          notice?: string
+          started_at?: string | null
+          title?: string
+          updated_at?: string
+          vod_url?: string | null
+          vod_video_id?: string | null
+        }
+        Relationships: []
+      }
       news: {
         Row: {
           content: string | null
