@@ -43,9 +43,10 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users, Mail, Image as ImageIcon, MessageSquare, BookMarked, GraduationCap } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Sparkles, Bot, Loader2, Newspaper, Video as VideoIcon, Search, ArrowUpDown, ArrowUp, ArrowDown, Award, Megaphone, BookOpen, Users, Mail, Image as ImageIcon, MessageSquare, BookMarked, GraduationCap, Radio } from "lucide-react";
 import { InfographicsManager } from "@/components/cms/InfographicsManager";
 import { CourseManager } from "@/components/cms/CourseManager";
+import { LiveManager } from "@/components/cms/LiveManager";
 import { ReviewsManager } from "@/components/cms/ReviewsManager";
 import { GlossaryManager } from "@/components/cms/GlossaryManager";
 import { UserManagement } from "@/components/admin/UserManagement";
@@ -77,7 +78,7 @@ const difficultyOrder = ["입문", "기초", "실전", "심화"];
 const CmsDashboard = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users" | "newsletter" | "infographics" | "reviews" | "glossary" | "courses">("videos");
+  const [mainTab, setMainTab] = useState<"videos" | "news" | "records" | "sponsors" | "blog" | "users" | "newsletter" | "infographics" | "reviews" | "glossary" | "courses" | "live">("videos");
   const [activeVideoTab, setActiveVideoTab] = useState<"kaec" | "ai">("kaec");
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
@@ -327,7 +328,7 @@ const CmsDashboard = () => {
         <div className="container-kaec py-8">
           {/* Main Tabs */}
           <Tabs value={mainTab} onValueChange={(v) => setMainTab(v as typeof mainTab)} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-11 max-w-6xl">
+            <TabsList className="grid w-full grid-cols-12 max-w-6xl">
               <TabsTrigger value="videos" className="gap-2">
                 <VideoIcon className="h-4 w-4" />
                 영상
@@ -335,6 +336,10 @@ const CmsDashboard = () => {
               <TabsTrigger value="courses" className="gap-2">
                 <GraduationCap className="h-4 w-4" />
                 교육과정
+              </TabsTrigger>
+              <TabsTrigger value="live" className="gap-2">
+                <Radio className="h-4 w-4" />
+                라이브
               </TabsTrigger>
               <TabsTrigger value="news" className="gap-2">
                 <Newspaper className="h-4 w-4" />
@@ -810,6 +815,10 @@ const CmsDashboard = () => {
 
             <TabsContent value="courses">
               <CourseManager />
+            </TabsContent>
+
+            <TabsContent value="live">
+              <LiveManager />
             </TabsContent>
           </Tabs>
         </div>
