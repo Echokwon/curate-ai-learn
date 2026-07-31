@@ -1,0 +1,247 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+};
+
+// SSRF Protection: Validate URL is safe to scrape
+function isValidUrl(url: string): { valid: boolean; error?: string } {
+  try {
+    const parsed = new URL(url);
+    
+    // Only allow https
+    if (parsed.protocol !== 'https:') {
+      return { valid: false, error: 'Only HTTPS URLs are allowed' };
+    }
+    
+    const hostname = parsed.hostname.toLowerCase();
+    
+    // Block localhost and private IP ranges
+    if (
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname.startsWith('127.') ||
+      hostname.startsWith('10.') ||
+      hostname.startsWith('192.168.') ||
+      hostname.startsWith('169.254.') ||
+      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(hostname) ||
+      hostname.endsWith('.local') ||
+      hostname.endsWith('.internal') ||
+      hostname === '0.0.0.0'
+    ) {
+      return { valid: false, error: 'Private/internal URLs are not allowed' };
+    }
+    
+    // Block cloud metadata endpoints
+    if (
+      hostname === '169.254.169.254' ||
+      hostname === 'metadata.google.internal' ||
+      hostname.includes('metadata.azure')
+    ) {
+      return { valid: false, error: 'Cloud metadata endpoints are blocked' };
+    }
+    
+    return { valid: true };
+  } catch {
+    return { valid: false, error: 'Invalid URL format' };
+  }
+}
+
+serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    // Authentication temporarily disabled for public CMS access
+    // TODO: Re-enable when admin authentication is implemented
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+    const { url } = await req.json();
+
+    if (!url) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'URL is required' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Format URL
+    let formattedUrl = url.trim();
+    if (!formattedUrl.startsWith('http://') && !formattedUrl.startsWith('https://')) {
+      formattedUrl = `https://${formattedUrl}`;
+    }
+
+    // Validate URL for SSRF
+    const urlValidation = isValidUrl(formattedUrl);
+    if (!urlValidation.valid) {
+      return new Response(
+        JSON.stringify({ success: false, error: urlValidation.error }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const firecrawlKey = Deno.env.get('FIRECRAWL_API_KEY');
+    if (!firecrawlKey) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Firecrawl not configured' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    console.log('Scraping URL:', formattedUrl);
+
+    // Scrape the URL with Firecrawl (with timeout)
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30s timeout
+
+    const scrapeResponse = await fetch('https://api.firecrawl.dev/v1/scrape', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${firecrawlKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        url: formattedUrl,
+        formats: ['markdown'],
+        onlyMainContent: true,
+      }),
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+
+    const scrapeData = await scrapeResponse.json();
+
+    if (!scrapeResponse.ok || !scrapeData.success) {
+      console.error('Firecrawl error:', scrapeData);
+      return new Response(
+        JSON.stringify({ success: false, error: 'Failed to scrape URL' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const markdown = scrapeData.data?.markdown || '';
+    const metadata = scrapeData.data?.metadata || {};
+
+    console.log('Scraped content length:', markdown.length);
+
+    // Use Lovable AI to generate news data
+    const lovableKey = Deno.env.get('LOVABLE_API_KEY');
+    if (!lovableKey) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'AI not configured' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${lovableKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'openai/gpt-5-mini',
+        messages: [
+          {
+            role: 'system',
+            content: `You are a news analyst for an AI education platform. Analyze the given news article and extract structured data in Korean.
+
+Return ONLY a valid JSON object with these exact fields (no markdown, no code blocks):
+{
+  "title": "Korean title (max 60 chars, engaging)",
+  "summary": "1-2 sentence summary in Korean",
+  "content_points": ["key point 1 in Korean", "key point 2 in Korean", "key point 3 in Korean"],
+  "topic": "one of: generative_ai, work_automation, policy, tools, prompt, video_ai, education, research",
+  "difficulty": "one of: 입문, 기초, 실전, 심화",
+  "read_time_minutes": 3,
+  "source_name": "name of the original source",
+  "kaec_comment_importance": "why this news matters (Korean, 1-2 sentences)",
+  "kaec_comment_impact": "who is affected by this (Korean, 1-2 sentences)",
+  "kaec_comment_action": "one actionable step readers can take (Korean, 1 sentence)"
+}`
+          },
+          {
+            role: 'user',
+            content: `Article URL: ${formattedUrl}\n\nOriginal Title: ${metadata.title || 'Unknown'}\n\nContent:\n${markdown.slice(0, 8000)}`
+          }
+        ],
+      }),
+    });
+
+    if (!aiResponse.ok) {
+      const errText = await aiResponse.text();
+      console.error('AI error:', aiResponse.status, errText);
+      
+      if (aiResponse.status === 429) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Rate limit exceeded. Please try again later.' }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      if (aiResponse.status === 402) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'AI credits exhausted. Please add credits.' }),
+          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      
+      return new Response(
+        JSON.stringify({ success: false, error: `AI processing failed: ${aiResponse.status}` }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const aiData = await aiResponse.json();
+    console.log('AI response received');
+
+    // Extract content from the response
+    const content = aiData.choices?.[0]?.message?.content;
+    if (!content) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'AI did not return expected data' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Parse JSON (strip markdown code blocks if present)
+    let newsData;
+    try {
+      const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      newsData = JSON.parse(cleaned);
+    } catch {
+      console.error('Failed to parse AI JSON:', content);
+      return new Response(
+        JSON.stringify({ success: false, error: 'AI returned invalid JSON' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    return new Response(
+      JSON.stringify({
+        success: true,
+        data: {
+          ...newsData,
+          source_url: formattedUrl,
+          thumbnail_url: metadata.ogImage || metadata.image || '',
+          published_at: new Date().toISOString().split('T')[0],
+          display_tab: 'today',
+          source_type: 'ai_auto'
+        }
+      }),
+      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
+
+  } catch (error) {
+    console.error('Error:', error);
+    return new Response(
+      JSON.stringify({ success: false, error: error instanceof Error ? error.message : 'Unknown error' }),
+      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
+  }
+});
