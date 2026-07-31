@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  MapPin,
   Users,
   Building2,
   Star,
@@ -43,26 +42,7 @@ const stats = [
   { icon: BookOpen, number: "15+", label: "교육 과정" },
 ];
 
-const branches = [
-  {
-    key: "ulsan",
-    name: "울산점",
-    region: "울산광역시",
-    courses: ["AI CEO과정", "AI실무과정", "차세대리더", "기업교육"],
-    path: "/ulsan",
-    nextOpen: "2026년 5월 개강 예정",
-    review: "AI를 이렇게 쉽게 배울 수 있다니 놀랍습니다.",
-  },
-  {
-    key: "yongin",
-    name: "용인점",
-    region: "경기 용인시",
-    courses: ["AI CEO과정", "AI실무과정", "기업교육", "강사양성"],
-    path: "/yongin",
-    nextOpen: "2026년 5월 개강 예정",
-    review: "실무에 바로 적용할 수 있어서 정말 좋았습니다.",
-  },
-];
+const unifiedCourses = ["AI CEO과정", "AI실무과정", "차세대리더", "기업교육", "강사양성"];
 
 const services = [
   { icon: Target, title: "AI CEO 과정", desc: "경영자를 위한 AI 전략 수립과 의사결정 교육" },
@@ -122,52 +102,47 @@ const Index = () => {
           </div>
         </FadeIn>
 
-        {/* ── Branch Cards ── */}
+        {/* ── Unified Center ── */}
         <FadeIn delay={500}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[840px] mx-auto mt-14 px-6">
-            {branches.map((branch) => (
-              <Link
-                key={branch.key}
-                to={branch.path}
-                className="group relative overflow-hidden rounded-[20px] border border-border bg-white shadow-[0_4px_20px_rgba(184,146,58,0.08)] transition-all duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(184,146,58,0.18)] hover:border-primary/50"
-              >
-                {/* Image area */}
-                <div className="h-[110px] flex items-center justify-center border-b border-border relative overflow-hidden bg-secondary">
-                  <div className="absolute w-[140px] h-[140px] rounded-full -top-6 -right-6 bg-primary/[0.08]" />
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-primary/15 border border-primary/30">
-                    <MapPin className="w-6 h-6 text-primary" />
-                  </div>
+          <div className="max-w-[840px] mx-auto mt-14 px-6">
+            <div className="relative overflow-hidden rounded-[24px] border border-primary/30 bg-white p-8 md:p-12 text-center shadow-[0_12px_36px_rgba(184,146,58,0.12)]">
+              <div className="absolute w-[220px] h-[220px] rounded-full -top-24 -right-20 bg-primary/[0.08]" />
+              <div className="absolute w-[180px] h-[180px] rounded-full -bottom-24 -left-16 bg-primary/[0.06]" />
+
+              <div className="relative">
+                <p className="text-[13px] font-bold text-primary tracking-[0.14em] uppercase mb-3">One KAEC</p>
+                <h2 className="text-[28px] md:text-[36px] font-bold text-foreground mb-4">하나로 연결된 AI 교육</h2>
+                <p className="text-[15px] md:text-[17px] text-muted-foreground leading-relaxed max-w-[600px] mx-auto mb-7">
+                  지점 구분 없이 한국AI에듀센터의 모든 교육 과정과 서비스를 한곳에서 확인하세요.
+                </p>
+
+                <div className="flex flex-wrap justify-center gap-2 mb-8">
+                  {unifiedCourses.map((course) => (
+                    <span
+                      key={course}
+                      className="text-[13px] px-3 py-1.5 rounded-full bg-secondary border border-border text-muted-foreground font-medium"
+                    >
+                      {course}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Content */}
-                <div className="p-7">
-                  <h3 className="text-[28px] font-bold mb-1.5 text-foreground">{branch.name}</h3>
-                  <p className="text-[15px] font-semibold text-primary mb-5">{branch.region}</p>
-
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {branch.courses.map((course) => (
-                      <span
-                        key={course}
-                        className="text-[13px] px-3 py-1.5 rounded-full bg-secondary border border-border text-muted-foreground font-medium"
-                      >
-                        {course}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-2 text-[14px] text-muted-foreground font-medium mb-2">
-                    <span className="text-primary">▸</span>
-                    {branch.nextOpen}
-                  </div>
-
-                  <p className="text-[14px] text-muted-foreground italic mb-6 leading-relaxed">"{branch.review}"</p>
-
-                  <div className="w-full py-3.5 rounded-xl text-center text-base font-bold transition-all duration-300 bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white">
-                    입장하기 →
-                  </div>
+                <div className="flex flex-col sm:flex-row justify-center gap-3">
+                  <Link
+                    to="/services"
+                    className="px-7 py-3.5 rounded-xl bg-primary text-white text-base font-bold hover:bg-primary/90 transition-colors"
+                  >
+                    교육 과정 확인하기 →
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="px-7 py-3.5 rounded-xl border border-primary/40 text-primary text-base font-bold hover:bg-primary/10 transition-colors"
+                  >
+                    교육 상담
+                  </Link>
                 </div>
-              </Link>
-            ))}
+              </div>
+            </div>
           </div>
         </FadeIn>
 
