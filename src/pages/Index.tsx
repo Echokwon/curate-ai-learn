@@ -129,7 +129,7 @@ const Index = () => {
 
                 <div className="flex flex-col sm:flex-row justify-center gap-3">
                   <Link
-                    to="/services"
+                    to="/ulsan"
                     className="px-7 py-3.5 rounded-xl bg-primary text-white text-base font-bold hover:bg-primary/90 transition-colors"
                   >
                     교육 과정 확인하기 →
