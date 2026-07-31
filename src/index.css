@@ -1,20 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* 울산AI에듀센터 Design System
+   Colors: Deep Navy/Blue + Gold Accent + White + Light Gray
+   Tone: Premium, Trust, AI Education
+*/
+
 @layer base {
   :root {
-    --background: 42 33% 96%;
-    --foreground: 222 26% 14%;
-    --card: 40 30% 99%;
-    --muted: 42 22% 90%;
-    --muted-foreground: 222 10% 40%;
-    --primary: 43 53% 47%;
-    --primary-foreground: 40 40% 98%;
-    --border: 42 26% 86%;
+    /* KAEC Light Palette: Warm Ivory + Gold */
+    --background: 40 33% 96%;          /* #F8F6F1 */
+    --foreground: 222 28% 14%;         /* #1A1F2E */
+
+    /* Cards & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 28% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 28% 14%;
+
+    /* Primary: Gold */
+    --primary: 40 53% 47%;             /* #B8923A */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Soft Ivory */
+    --secondary: 42 28% 92%;           /* #F0EBDC */
+    --secondary-foreground: 222 28% 14%;
+
+    /* Muted */
+    --muted: 42 25% 94%;
+    --muted-foreground: 222 12% 42%;   /* #5A6478 */
+
+    /* Accent: Gold (replaces mint) */
+    --accent: 40 53% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 25% 86%;              /* #E8E2D2 */
+    --input: 38 25% 86%;
+    --ring: 40 53% 47%;
+
+    --radius: 0.75rem;
+
+    /* Difficulty Colors */
+    --difficulty-beginner: 40 53% 47%;
+    --difficulty-basic: 199 70% 48%;
+    --difficulty-practical: 262 60% 58%;
+    --difficulty-advanced: 0 72% 51%;
+
+    /* Custom — kept for backward compatibility, retuned to warm light palette */
+    --navy: 40 33% 96%;                /* was deep navy, now ivory so .gradient-navy stays light */
+    --navy-light: 0 0% 100%;
+    --mint: 40 53% 47%;                /* gold */
+    --mint-light: 40 60% 92%;
+    --gray-light: 42 25% 94%;
+    --gray-medium: 222 12% 42%;
+    --gold: 40 53% 47%;                /* #B8923A */
+
+    --sidebar-background: 40 33% 96%;
+    --sidebar-foreground: 222 28% 14%;
+    --sidebar-primary: 40 53% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 42 28% 92%;
+    --sidebar-accent-foreground: 222 28% 14%;
+    --sidebar-border: 38 25% 86%;
+    --sidebar-ring: 40 53% 47%;
+  }
+
+  .dark {
+    /* Dark mode kept aligned to light tokens — site is light-only */
+    --background: 40 33% 96%;
+    --foreground: 222 28% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 28% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 28% 14%;
+
+    --primary: 40 53% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 42 28% 92%;
+    --secondary-foreground: 222 28% 14%;
+
+    --muted: 42 25% 94%;
+    --muted-foreground: 222 12% 42%;
+
+    --accent: 40 53% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 25% 86%;
+    --input: 38 25% 86%;
+    --ring: 40 53% 47%;
+
+    --sidebar-background: 40 33% 96%;
+    --sidebar-foreground: 222 28% 14%;
+    --sidebar-primary: 40 53% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 42 28% 92%;
+    --sidebar-accent-foreground: 222 28% 14%;
+    --sidebar-border: 38 25% 86%;
+    --sidebar-ring: 40 53% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+/* Light theme override: legacy dark sections (.gradient-navy / .glass-dark)
+   are now light, so any white text/borders inside become invisible. Remap. */
+.gradient-navy .text-white,
+.gradient-navy [class*="text-white/"],
+.glass-dark .text-white,
+.glass-dark [class*="text-white/"] {
+  color: hsl(var(--foreground)) !important;
+}
+
+.gradient-navy .bg-white\/10,
+.gradient-navy .bg-white\/20,
+.glass-dark .bg-white\/10,
+.glass-dark .bg-white\/20 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.gradient-navy .border-white\/10,
+.gradient-navy .border-white\/20,
+.gradient-navy .border-white\/30,
+.gradient-navy .border-white\/40,
+.gradient-navy .border-white\/50,
+.glass-dark .border-white\/10,
+.glass-dark .border-white\/20,
+.glass-dark .border-white\/30 {
+  border-color: hsl(var(--border)) !important;
+}
+
+.gradient-navy .placeholder\:text-white\/30::placeholder,
+.gradient-navy input::placeholder,
+.gradient-navy textarea::placeholder {
+  color: hsl(var(--muted-foreground)) !important;
+  opacity: 0.7;
+}
+
+/* Icons inside gold/primary circular badges should stay white.
+   But icons sitting directly on light gradient-navy bg need foreground. */
+.gradient-navy > * .text-white,
+.glass-dark > * .text-white {
+  /* already handled above; this is a no-op safeguard */
+}
+
+
+@layer components {
+  .container-kaec {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .gradient-navy {
+    /* Legacy class name — now renders as warm ivory light gradient */
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8F6F1 100%);
+  }
+
+  .gradient-mint {
+    background: linear-gradient(135deg, #B8923A 0%, #D4AF5C 100%);
+  }
+
+  .glass {
+    background: hsla(var(--card), 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsla(var(--border), 0.5);
+  }
+
+  .glass-dark {
+    /* Legacy class — re-mapped to light glass on warm ivory bg */
+    background: hsla(0, 0%, 100%, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsla(var(--border), 0.5);
+  }
+
+  .gradient-border-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .gradient-border-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    padding: 1.5px;
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--navy-light)), hsl(var(--accent)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gradient-border-card:hover::before {
+    opacity: 1;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.3), transparent);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .fade-mask-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+ 
+ /* Blog Content Styles */
+ .blog-content {
+   line-height: 1.8;
+ }
+ 
+ .blog-content h1 {
+   @apply text-3xl font-bold mt-8 mb-4;
+ }
+ 
+ .blog-content h2 {
+   @apply text-2xl font-bold mt-8 mb-3;
+ }
+ 
+ .blog-content h3 {
+   @apply text-xl font-semibold mt-6 mb-2;
+ }
+ 
+ .blog-content p {
+   @apply mb-4 leading-relaxed;
+ }
+ 
+ .blog-content ul, .blog-content ol {
+   @apply ml-6 mb-4;
+ }
+ 
+ .blog-content ul {
+   @apply list-disc;
+ }
+ 
+ .blog-content ol {
+   @apply list-decimal;
+ }
+ 
+ .blog-content li {
+   @apply mb-1;
+ }
+ 
+ .blog-content blockquote {
+   @apply border-l-4 border-primary pl-4 py-2 my-4 bg-muted/50 italic;
+ }
+ 
+ .blog-content a {
+   @apply text-primary underline;
+ }
+ 
+ .blog-content img,
+ .blog-image {
+   @apply max-w-full h-auto my-6 rounded-lg;
+ }
+
+ /* Default center (no float) */
+ .blog-content img:not(.blog-image-float-wrapper img) {
+   display: block;
+   margin-left: auto;
+   margin-right: auto;
+ }
+
+ /* Float wrapper for left/right image layout */
+ .blog-content .blog-image-float-wrapper {
+   margin-bottom: 0.75rem;
+   border-radius: 0.5rem;
+   overflow: hidden;
+ }
+
+ .blog-content .blog-image-float-wrapper img {
+   margin: 0;
+   display: block;
+ }
+
+ /* Clear after blog content */
+ .blog-content::after {
+   content: "";
+   display: table;
+   clear: both;
+ }
+
+ /* Clear floats before headings/blockquotes */
+ .blog-content h1, .blog-content h2, .blog-content h3,
+ .blog-content blockquote, .blog-content pre {
+   clear: both;
+ }
+
+ /* Mobile: disable float */
+ @media (max-width: 768px) {
+   .blog-content .blog-image-float-wrapper {
+     float: none !important;
+     display: block !important;
+     width: 100% !important;
+     max-width: 100% !important;
+     margin: 1rem auto !important;
+     padding: 0 !important;
+   }
+ }
+ 
+ /* TipTap Editor Styles */
+ .ProseMirror {
+   min-height: 400px;
+   outline: none;
+ }
+ 
+ .ProseMirror p.is-editor-empty:first-child::before {
+   @apply text-muted-foreground;
+   content: attr(data-placeholder);
+   float: left;
+   height: 0;
+   pointer-events: none;
+ }
+ 
+ .ProseMirror h1 {
+   @apply text-3xl font-bold mt-6 mb-4;
+ }
+ 
+ .ProseMirror h2 {
+   @apply text-2xl font-bold mt-6 mb-3;
+ }
+ 
+ .ProseMirror h3 {
+   @apply text-xl font-semibold mt-4 mb-2;
+ }
+ 
+ .ProseMirror p {
+   @apply mb-4 leading-relaxed;
+ }
+ 
+ .ProseMirror ul {
+   @apply list-disc ml-6 mb-4;
+ }
+ 
+ .ProseMirror ol {
+   @apply list-decimal ml-6 mb-4;
+ }
+ 
+ .ProseMirror li {
+   @apply mb-1;
+ }
+ 
+ .ProseMirror blockquote {
+   @apply border-l-4 border-primary pl-4 py-2 my-4 bg-muted/50 italic;
+ }
+ 
+  .ProseMirror img {
+    @apply max-w-full h-auto my-4 rounded-lg;
+    cursor: pointer;
+    transition: outline 0.15s ease;
+  }
+
+  .ProseMirror img.ProseMirror-selectednode {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px hsl(var(--accent) / 0.3); }
+  50% { box-shadow: 0 0 20px hsl(var(--accent) / 0.6); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float { animation: float 8s ease-in-out infinite; }
+.animate-float-delay { animation: float 10s ease-in-out 2s infinite; }
+.animate-float-slow { animation: float 12s ease-in-out 4s infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
 }

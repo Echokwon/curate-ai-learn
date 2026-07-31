@@ -1,0 +1,1 @@
+ALTER TYPE news_tab ADD VALUE IF NOT EXISTS 'featured';
