@@ -192,7 +192,7 @@ export const Header = () => {
               <Button variant="outline" size="sm" asChild>
                 <Link to="/auth">
                   <User className="h-4 w-4 mr-2" />
-                  로그인
+                  관리자 로그인
                 </Link>
               </Button>
             )}
@@ -291,7 +291,7 @@ export const Header = () => {
                     }}
                   >
                     <User className="w-4 h-4 mr-2" />
-                    로그인
+                    관리자 로그인
                   </Link>
                 </Button>
               )}
