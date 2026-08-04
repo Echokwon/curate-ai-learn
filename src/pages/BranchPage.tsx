@@ -33,7 +33,7 @@ const branchConfigs: Record<string, BranchConfig> = {
     ],
   },
   ulsan: {
-    branchName: "울산점",
+    branchName: "",
     branchKey: "ulsan",
     location: "울산광역시",
     courses: [
@@ -70,9 +70,7 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">
             한국AI에듀센터 <span className="text-primary">{config.branchName}</span>
           </h1>
-          <p className="text-lg text-muted-foreground mb-8">
-            AI 교육의 새로운 기준
-          </p>
+          <p className="text-lg text-muted-foreground mb-8">AI 교육의 새로운 기준</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
               size="lg"
@@ -106,9 +104,7 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
       {/* Courses */}
       <section id="courses" className="py-16 md:py-24 bg-background">
         <div className="container-kaec">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">
-            교육 과정
-          </h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">교육 과정</h2>
           <p className="text-muted-foreground text-center mb-12 max-w-xl mx-auto">
             비즈니스 현장에서 바로 활용 가능한 AI 교육 프로그램
           </p>
@@ -140,12 +136,8 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
       {/* Education Records */}
       <section id="records" className="py-16 md:py-24 bg-background">
         <div className="container-kaec">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">
-            교육 실적
-          </h2>
-          <p className="text-muted-foreground text-center mb-12">
-            한국AI에듀센터의 교육 및 컨설팅 실적
-          </p>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">교육 실적</h2>
+          <p className="text-muted-foreground text-center mb-12">한국AI에듀센터의 교육 및 컨설팅 실적</p>
 
           {recordsLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -161,11 +153,7 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
                   className="rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow"
                 >
                   {record.thumbnail_url && (
-                    <img
-                      src={record.thumbnail_url}
-                      alt={record.title}
-                      className="w-full h-40 object-cover"
-                    />
+                    <img src={record.thumbnail_url} alt={record.title} className="w-full h-40 object-cover" />
                   )}
                   <div className="p-5">
                     <p className="text-xs text-muted-foreground mb-2">{record.date}</p>
@@ -193,7 +181,6 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
         </div>
       </section>
 
-
       {/* AI Infographics Gallery */}
       <section id="infographics" className="py-16 md:py-24 bg-secondary/30">
         <div className="container-kaec">
@@ -201,12 +188,8 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
             <ImageIcon className="w-5 h-5 text-primary" />
             <span className="text-sm font-bold text-primary tracking-wider uppercase">AI Infographics</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">
-            AI 인포그래픽스 갤러리
-          </h2>
-          <p className="text-muted-foreground text-center mb-12">
-            AI를 활용해 직접 제작한 인포그래픽 모음
-          </p>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">AI 인포그래픽스 갤러리</h2>
+          <p className="text-muted-foreground text-center mb-12">AI를 활용해 직접 제작한 인포그래픽 모음</p>
 
           {infoLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -235,9 +218,7 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
                   <div className="p-5">
                     <h3 className="font-bold text-foreground mb-1 line-clamp-1">{item.title}</h3>
                     {item.description && (
-                      <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
-                        {item.description}
-                      </p>
+                      <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">{item.description}</p>
                     )}
                   </div>
                 </a>
@@ -257,7 +238,7 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
       <ServicesPreviewSection />
 
       {/* Reviews */}
-      <ReviewsSection branch={config.branchKey} branchLabel={config.branchName} />
+      <ReviewsSection branch={config.branchKey} branchLabel={config.branchName || "한국AI에듀센터"} />
 
       {/* Enrollment */}
       <EnrollmentSection />
