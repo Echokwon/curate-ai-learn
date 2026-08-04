@@ -4,9 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 
-const RedirectSuji = () => {
+const RedirectLegacyCourse = () => {
   const { courseSlug } = useParams();
-  return <Navigate to={`/yongin/course/${courseSlug}`} replace />;
+  return <Navigate to={`/course/${courseSlug}`} replace />;
 };
 import { HelmetProvider } from "react-helmet-async";
 import { ScrollToTop } from "./components/ScrollToTop";
@@ -61,62 +61,119 @@ const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <RadioPlayerProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/yongin" element={<BranchPage branch="yongin" />} />
-            <Route path="/suji" element={<Navigate to="/yongin" replace />} />
-            <Route path="/suji/course/:courseSlug" element={<RedirectSuji />} />
-            <Route path="/ulsan" element={<BranchPage branch="ulsan" />} />
-            <Route path="/:branch/course/:courseSlug" element={<CourseDetail />} />
-            <Route path="/video/:id" element={<VideoDetail />} />
-            <Route path="/video/:id/edit" element={<VideoEdit />} />
-            <Route path="/roadmap" element={<Roadmap />} />
-            <Route path="/categories" element={<Categories />} />
-            <Route path="/ai-recommendations" element={<AiRecommendations />} />
-            <Route path="/news" element={<News />} />
-            <Route path="/news/ceo-column/write" element={<RequireAdmin><CeoColumnWrite /></RequireAdmin>} />
-            <Route path="/news/ceo-column/write/:id" element={<RequireAdmin><CeoColumnWrite /></RequireAdmin>} />
-            <Route path="/news/:id" element={<NewsDetail />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:id" element={<BlogDetail />} />
-            <Route path="/blog/write" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
-            <Route path="/blog/write/:id" element={<RequireAdmin><BlogWrite /></RequireAdmin>} />
-            <Route path="/ai-playground" element={<AiPlayground />} />
-            <Route path="/ai-playground/:id" element={<AiPlaygroundPlay />} />
-            <Route path="/ai-playground/write" element={<RequireAdmin><AiPlaygroundWrite /></RequireAdmin>} />
-            <Route path="/ai-playground/write/:id" element={<RequireAdmin><AiPlaygroundWrite /></RequireAdmin>} />
-            <Route path="/cms" element={<RequireAdmin><CmsDashboard /></RequireAdmin>} />
-            <Route path="/about" element={<About />} />
-            <Route path="/consulting" element={<Consulting />} />
-            <Route path="/startup-career" element={<StartupCareer />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/contact-select" element={<ContactSelect />} />
-            <Route path="/inquiry-board" element={<InquiryBoard />} />
-            <Route path="/inquiry/:id" element={<InquiryDetail />} />
-            <Route path="/prompt-library" element={<PromptLibrary />} />
-            <Route path="/ai-tools-guide" element={<AiToolsGuide />} />
-            <Route path="/ai-tools-recommend" element={<AiToolsRecommend />} />
-            <Route path="/glossary" element={<Glossary />} />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/mypage" element={<MyPage />} />
-            <Route path="/saved-videos" element={<SavedVideos />} />
-            <Route path="/radio" element={<Radio />} />
-            <Route path="/ai-marketing" element={<AiMarketing />} />
-            <Route path="/services" element={<ServicesHub />} />
-            <Route path="/instructor" element={<Instructor />} />
-            <Route path="/b2b" element={<B2BLanding />} />
-            <Route path="/live-class" element={<RequireAuth><LiveClass /></RequireAuth>} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
+              <Route path="/" element={<BranchPage branch="ulsan" />} />
+              <Route path="/ulsan" element={<Navigate to="/" replace />} />
+              <Route path="/yongin" element={<Navigate to="/" replace />} />
+              <Route path="/suji" element={<Navigate to="/" replace />} />
+              <Route path="/course/:courseSlug" element={<CourseDetail />} />
+              <Route path="/:branch/course/:courseSlug" element={<RedirectLegacyCourse />} />
+              <Route path="/video/:id" element={<VideoDetail />} />
+              <Route path="/video/:id/edit" element={<VideoEdit />} />
+              <Route path="/roadmap" element={<Roadmap />} />
+              <Route path="/categories" element={<Categories />} />
+              <Route path="/ai-recommendations" element={<AiRecommendations />} />
+              <Route path="/news" element={<News />} />
+              <Route
+                path="/news/ceo-column/write"
+                element={
+                  <RequireAdmin>
+                    <CeoColumnWrite />
+                  </RequireAdmin>
+                }
+              />
+              <Route
+                path="/news/ceo-column/write/:id"
+                element={
+                  <RequireAdmin>
+                    <CeoColumnWrite />
+                  </RequireAdmin>
+                }
+              />
+              <Route path="/news/:id" element={<NewsDetail />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:id" element={<BlogDetail />} />
+              <Route
+                path="/blog/write"
+                element={
+                  <RequireAdmin>
+                    <BlogWrite />
+                  </RequireAdmin>
+                }
+              />
+              <Route
+                path="/blog/write/:id"
+                element={
+                  <RequireAdmin>
+                    <BlogWrite />
+                  </RequireAdmin>
+                }
+              />
+              <Route path="/ai-playground" element={<AiPlayground />} />
+              <Route path="/ai-playground/:id" element={<AiPlaygroundPlay />} />
+              <Route
+                path="/ai-playground/write"
+                element={
+                  <RequireAdmin>
+                    <AiPlaygroundWrite />
+                  </RequireAdmin>
+                }
+              />
+              <Route
+                path="/ai-playground/write/:id"
+                element={
+                  <RequireAdmin>
+                    <AiPlaygroundWrite />
+                  </RequireAdmin>
+                }
+              />
+              <Route
+                path="/cms"
+                element={
+                  <RequireAdmin>
+                    <CmsDashboard />
+                  </RequireAdmin>
+                }
+              />
+              <Route path="/about" element={<About />} />
+              <Route path="/consulting" element={<Consulting />} />
+              <Route path="/startup-career" element={<StartupCareer />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/contact-select" element={<ContactSelect />} />
+              <Route path="/inquiry-board" element={<InquiryBoard />} />
+              <Route path="/inquiry/:id" element={<InquiryDetail />} />
+              <Route path="/prompt-library" element={<PromptLibrary />} />
+              <Route path="/ai-tools-guide" element={<AiToolsGuide />} />
+              <Route path="/ai-tools-recommend" element={<AiToolsRecommend />} />
+              <Route path="/glossary" element={<Glossary />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<Index />} />
+              <Route path="/auth" element={<Auth />} />
+              <Route path="/mypage" element={<MyPage />} />
+              <Route path="/saved-videos" element={<SavedVideos />} />
+              <Route path="/radio" element={<Radio />} />
+              <Route path="/ai-marketing" element={<AiMarketing />} />
+              <Route path="/services" element={<ServicesHub />} />
+              <Route path="/instructor" element={<Instructor />} />
+              <Route path="/b2b" element={<B2BLanding />} />
+              <Route
+                path="/live-class"
+                element={
+                  <RequireAuth>
+                    <LiveClass />
+                  </RequireAuth>
+                }
+              />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
       </RadioPlayerProvider>
     </QueryClientProvider>
   </HelmetProvider>
