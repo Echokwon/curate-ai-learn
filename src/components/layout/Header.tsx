@@ -20,7 +20,7 @@ import { SearchDialog } from "./SearchDialog";
 
 const navItems = [
   { label: "홈", href: "/" },
-  
+
   { label: "AI뉴스", href: "/news" },
   { label: "라이브 강의", href: "/live-class" },
   { label: "문의", href: "/contact" },
@@ -62,11 +62,7 @@ export const Header = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2" onClick={() => window.scrollTo(0, 0)}>
-            <img 
-              src={kaecLogo} 
-              alt="한국AI에듀센터" 
-              className="h-10 w-auto object-contain"
-            />
+            <img src={kaecLogo} alt="한국AI에듀센터" className="h-10 w-auto object-contain" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -80,7 +76,7 @@ export const Header = () => {
                   "px-3 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1.5",
                   location.pathname === item.href
                     ? "text-primary bg-primary/5"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary",
                 )}
               >
                 {item.label}
@@ -98,9 +94,9 @@ export const Header = () => {
                   <button
                     className={cn(
                       "px-3 py-2 text-sm font-medium rounded-md transition-colors inline-flex items-center gap-1",
-                      adminSubItems.some(i => location.pathname === i.href)
+                      adminSubItems.some((i) => location.pathname === i.href)
                         ? "text-primary bg-primary/5"
-                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary",
                     )}
                   >
                     관리자
@@ -123,13 +119,19 @@ export const Header = () => {
 
           {/* CTA & Auth (Desktop) */}
           <div className="hidden md:flex items-center gap-2">
-            <Button size="icon" variant="ghost" onClick={() => setSearchOpen(true)} className="h-9 w-9" aria-label="검색">
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={() => setSearchOpen(true)}
+              className="h-9 w-9"
+              aria-label="검색"
+            >
               <Search className="h-4 w-4" />
             </Button>
             <Button size="icon" variant="ghost" onClick={toggleTheme} className="h-9 w-9" aria-label="테마 전환">
               {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </Button>
-            
+
             {loading ? (
               <div className="w-8 h-8 rounded-full bg-muted animate-pulse" />
             ) : isAuthenticated ? (
@@ -146,12 +148,8 @@ export const Header = () => {
                 <DropdownMenuContent className="w-56" align="end" forceMount>
                   <div className="flex items-center justify-start gap-2 p-2">
                     <div className="flex flex-col space-y-1 leading-none">
-                      {user?.user_metadata?.full_name && (
-                        <p className="font-medium">{user.user_metadata.full_name}</p>
-                      )}
-                      <p className="w-[200px] truncate text-sm text-muted-foreground">
-                        {user?.email}
-                      </p>
+                      {user?.user_metadata?.full_name && <p className="font-medium">{user.user_metadata.full_name}</p>}
+                      <p className="w-[200px] truncate text-sm text-muted-foreground">{user?.email}</p>
                     </div>
                   </div>
                   <DropdownMenuSeparator />
@@ -190,14 +188,7 @@ export const Header = () => {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-            ) : (
-              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                <Link to="/auth" onClick={() => window.scrollTo(0, 0)}>
-                  <User className="w-4 h-4 mr-1" />
-                  로그인
-                </Link>
-              </Button>
-            )}
+            ) : null}
           </div>
 
           {/* Mobile Menu Button */}
@@ -218,12 +209,15 @@ export const Header = () => {
                 <Link
                   key={item.href}
                   to={item.href}
-                  onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.scrollTo(0, 0);
+                  }}
                   className={cn(
                     "px-4 py-3 text-base font-medium rounded-lg transition-colors",
                     location.pathname === item.href
                       ? "text-primary bg-primary/5"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary",
                   )}
                 >
                   {item.label}
@@ -238,12 +232,15 @@ export const Header = () => {
                     <Link
                       key={item.href}
                       to={item.href}
-                      onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
                       className={cn(
                         "px-4 py-3 text-base font-medium rounded-lg transition-colors flex items-center gap-2",
                         location.pathname === item.href
                           ? "text-primary bg-primary/5"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary",
                       )}
                     >
                       <item.icon className="h-4 w-4" />
@@ -261,7 +258,13 @@ export const Header = () => {
               {isAuthenticated ? (
                 <>
                   <Button variant="outline" asChild>
-                    <Link to="/mypage" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}>
+                    <Link
+                      to="/mypage"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
+                    >
                       <User className="w-4 h-4 mr-2" />
                       마이페이지
                     </Link>
@@ -271,14 +274,7 @@ export const Header = () => {
                     로그아웃
                   </Button>
                 </>
-              ) : (
-                <Button className="bg-primary text-primary-foreground" asChild>
-                  <Link to="/auth" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }}>
-                    <User className="w-4 h-4 mr-2" />
-                    로그인
-                  </Link>
-                </Button>
-              )}
+              ) : null}
             </div>
           </div>
         )}
