@@ -29,7 +29,7 @@ const navItems = [
 
 export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { user, isAuthenticated, isAdmin, signOut, loading } = useAuth();
+  const { user, isAuthenticated, isAdmin, signOut } = useAuth();
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
@@ -85,15 +85,13 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
                 >
                   {item.label}
                 </Link>
-              )
+              ),
             )}
           </nav>
 
-          {/* Auth (Desktop) */}
+          {/* Account menu is available only to users with an existing session. */}
           <div className="hidden md:flex items-center">
-            {loading ? (
-              <div className="w-8 h-8 rounded-full bg-muted animate-pulse" />
-            ) : isAuthenticated ? (
+            {isAuthenticated && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-9 w-9 rounded-full">
@@ -107,12 +105,8 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
                 <DropdownMenuContent className="w-56" align="end" forceMount>
                   <div className="flex items-center justify-start gap-2 p-2">
                     <div className="flex flex-col space-y-1 leading-none">
-                      {user?.user_metadata?.full_name && (
-                        <p className="font-medium">{user.user_metadata.full_name}</p>
-                      )}
-                      <p className="w-[200px] truncate text-sm text-muted-foreground">
-                        {user?.email}
-                      </p>
+                      {user?.user_metadata?.full_name && <p className="font-medium">{user.user_metadata.full_name}</p>}
+                      <p className="w-[200px] truncate text-sm text-muted-foreground">{user?.email}</p>
                     </div>
                   </div>
                   <DropdownMenuSeparator />
@@ -146,13 +140,6 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-            ) : (
-              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                <Link to="/auth">
-                  <User className="w-4 h-4 mr-1" />
-                  로그인
-                </Link>
-              </Button>
             )}
           </div>
 
@@ -189,11 +176,11 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
               >
                 {item.label}
               </Link>
-            )
+            ),
           )}
 
-          <div className="border-t border-border pt-3 space-y-2">
-            {isAuthenticated ? (
+          {isAuthenticated && (
+            <div className="border-t border-border pt-3 space-y-2">
               <>
                 <p className="text-xs text-muted-foreground px-1">{user?.email}</p>
                 <Link
@@ -222,16 +209,8 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
                   <LogOut className="w-4 h-4" /> 로그아웃
                 </button>
               </>
-            ) : (
-              <Link
-                to="/auth"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 text-sm bg-primary text-primary-foreground hover:bg-primary/90 rounded-md py-2 font-medium"
-              >
-                <User className="w-4 h-4" /> 로그인
-              </Link>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       )}
     </header>
