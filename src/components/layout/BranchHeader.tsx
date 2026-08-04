@@ -95,7 +95,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
               <Button variant="ghost" size="sm" asChild>
                 <Link to="/auth" className="gap-1.5">
                   <User className="h-4 w-4" />
-                  로그인
+                  관리자 로그인
                 </Link>
               </Button>
             )}
@@ -193,7 +193,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
               onClick={() => setMobileOpen(false)}
               className="flex items-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground hover:text-primary"
             >
-              <User className="h-4 w-4" /> 로그인
+              <User className="h-4 w-4" /> 관리자 로그인
             </Link>
           )}
 
