@@ -21,7 +21,9 @@ const Auth = () => {
   const [displayName, setDisplayName] = useState("");
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
       if (session?.user) {
         navigate("/");
       }
@@ -101,8 +103,8 @@ const Auth = () => {
   return (
     <>
       <Helmet>
-        <title>로그인 - 한국AI에듀센터</title>
-        <meta name="description" content="울산AI 로그인 페이지" />
+        <title>관리자 로그인 - 한국AI에듀센터</title>
+        <meta name="description" content="한국AI에듀센터 관리자 로그인 페이지" />
       </Helmet>
 
       <Layout>
@@ -110,13 +112,15 @@ const Auth = () => {
           <Card className="w-full max-w-md">
             <CardHeader className="text-center">
               <CardTitle className="text-2xl font-bold">한국AI에듀센터</CardTitle>
-              <CardDescription>AI 학습 플랫폼에 오신 것을 환영합니다</CardDescription>
+              <CardDescription>관리자 전용 로그인</CardDescription>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="login" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 mb-6">
-                  <TabsTrigger value="login">로그인</TabsTrigger>
-                  <TabsTrigger value="signup">회원가입</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-1 mb-6">
+                  <TabsTrigger value="login">관리자 로그인</TabsTrigger>
+                  <TabsTrigger value="signup" className="hidden">
+                    회원가입
+                  </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="login">
@@ -146,9 +150,9 @@ const Auth = () => {
                           d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                         />
                       </svg>
-                      Google로 로그인
+                      Google로 관리자 로그인
                     </Button>
-                    
+
                     <div className="relative">
                       <div className="absolute inset-0 flex items-center">
                         <Separator className="w-full" />
@@ -190,12 +194,12 @@ const Auth = () => {
                     </div>
                     <Button type="submit" className="w-full" disabled={loading}>
                       {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                      로그인
+                      관리자 로그인
                     </Button>
                   </form>
                 </TabsContent>
 
-                <TabsContent value="signup">
+                <TabsContent value="signup" className="hidden">
                   <form onSubmit={handleSignUp} className="space-y-4">
                     <div className="space-y-2">
                       <Label htmlFor="signup-name">닉네임</Label>
