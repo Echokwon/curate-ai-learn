@@ -49,9 +49,7 @@ export const EnrollmentSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Contact Info */}
           <div className="text-white">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              교육 상담 · 문의
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">교육 상담 · 문의</h2>
             <p className="text-white/60 mb-8 text-base leading-relaxed">
               AI 교육에 관심이 있으시다면 편하게 문의해 주세요.
               <br />
@@ -65,7 +63,7 @@ export const EnrollmentSection = () => {
                 </div>
                 <div>
                   <p className="text-white/50 text-xs">전화 문의</p>
-                  <p className="text-white font-medium">052-000-0000</p>
+                  <p className="text-white font-medium">010-3490-2721</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -74,21 +72,24 @@ export const EnrollmentSection = () => {
                 </div>
                 <div>
                   <p className="text-white/50 text-xs">이메일</p>
-                  <p className="text-white font-medium">info@ulsan-ai.kr</p>
+                  <p className="text-white font-medium">jjk2469@naver.com</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="bg-background/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8 space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-background/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8 space-y-5"
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-white/80">이름 *</Label>
                 <Input
                   placeholder="홍길동"
                   value={form.name}
-                  onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
+                  onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                   className="bg-white/10 border-white/20 text-white placeholder:text-white/30"
                 />
               </div>
@@ -97,7 +98,7 @@ export const EnrollmentSection = () => {
                 <Input
                   placeholder="010-0000-0000"
                   value={form.phone}
-                  onChange={(e) => setForm(prev => ({ ...prev, phone: e.target.value }))}
+                  onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
                   className="bg-white/10 border-white/20 text-white placeholder:text-white/30"
                 />
               </div>
@@ -108,13 +109,13 @@ export const EnrollmentSection = () => {
                 type="email"
                 placeholder="email@example.com"
                 value={form.email}
-                onChange={(e) => setForm(prev => ({ ...prev, email: e.target.value }))}
+                onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/30"
               />
             </div>
             <div className="space-y-2">
               <Label className="text-white/80">관심 과정 *</Label>
-              <Select value={form.course} onValueChange={(v) => setForm(prev => ({ ...prev, course: v }))}>
+              <Select value={form.course} onValueChange={(v) => setForm((prev) => ({ ...prev, course: v }))}>
                 <SelectTrigger className="bg-white/10 border-white/20 text-white">
                   <SelectValue placeholder="과정을 선택하세요" />
                 </SelectTrigger>
@@ -131,7 +132,7 @@ export const EnrollmentSection = () => {
               <Textarea
                 placeholder="궁금하신 내용을 입력해주세요"
                 value={form.message}
-                onChange={(e) => setForm(prev => ({ ...prev, message: e.target.value }))}
+                onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/30 min-h-[100px]"
               />
             </div>
