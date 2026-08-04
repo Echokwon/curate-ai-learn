@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 import kaecLogo from "@/assets/kaec-logo.png";
 
@@ -7,37 +7,17 @@ export const Footer = () => {
   return (
     <footer className="border-t border-border bg-secondary/30">
       <div className="container-kaec py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {/* Brand */}
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <img
-                src={kaecLogo}
-                alt="한국AI에듀센터"
-                className="h-12 w-auto object-contain" />
+              <img src={kaecLogo} alt="한국AI에듀센터" className="h-12 w-auto object-contain" />
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               AI 교육의 새로운 기준
               <br />
               한국AI에듀센터
             </p>
-          </div>
-
-          {/* 지점 안내 */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4">지점 안내</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/yongin" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  용인점
-                </Link>
-              </li>
-              <li>
-                <Link to="/ulsan" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  울산점
-                </Link>
-              </li>
-            </ul>
           </div>
 
           {/* Quick Links */}
@@ -68,21 +48,18 @@ export const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                031-000-0000 (용인)
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4" />
-                052-000-0000 (울산)
+                010-3490-2721
               </div>
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard.writeText("info@kaec.kr");
+                  navigator.clipboard.writeText("jjk2469@naver.com");
                   toast.success("이메일이 복사되었습니다");
                 }}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
                 <Mail className="h-4 w-4" />
-                info@kaec.kr
+                jjk2469@naver.com
               </button>
             </div>
           </div>
