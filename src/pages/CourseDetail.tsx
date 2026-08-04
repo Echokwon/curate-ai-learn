@@ -2,9 +2,27 @@ import { useParams, Link } from "react-router-dom";
 import { BranchLayout } from "@/components/layout/BranchLayout";
 import { usePageTracking } from "@/hooks/useAnalytics";
 import {
-  ArrowLeft, Calendar, Users, Phone,
-  Lightbulb, TrendingUp, Globe, UserCheck,
-  Clock, MapPin, BookOpen, Sparkles, Award, Bot, Rocket, Star, Target, Zap, Heart, Shield, type LucideIcon,
+  ArrowLeft,
+  Calendar,
+  Users,
+  Phone,
+  Lightbulb,
+  TrendingUp,
+  Globe,
+  UserCheck,
+  Clock,
+  MapPin,
+  BookOpen,
+  Sparkles,
+  Award,
+  Bot,
+  Rocket,
+  Star,
+  Target,
+  Zap,
+  Heart,
+  Shield,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,8 +31,25 @@ import { useCourseBySlug } from "@/hooks/useCourses";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const iconMap: Record<string, LucideIcon> = {
-  Lightbulb, TrendingUp, Globe, UserCheck, Calendar, Users, Phone,
-  Clock, MapPin, BookOpen, Sparkles, Award, Bot, Rocket, Star, Target, Zap, Heart, Shield,
+  Lightbulb,
+  TrendingUp,
+  Globe,
+  UserCheck,
+  Calendar,
+  Users,
+  Phone,
+  Clock,
+  MapPin,
+  BookOpen,
+  Sparkles,
+  Award,
+  Bot,
+  Rocket,
+  Star,
+  Target,
+  Zap,
+  Heart,
+  Shield,
 };
 
 // Kept for backward compatibility with BranchPage links
@@ -28,8 +63,8 @@ const courseSlugMap: Record<string, string> = {
 
 const CourseDetail = () => {
   usePageTracking();
-  const { branch, courseSlug } = useParams<{ branch: string; courseSlug: string }>();
-  const branchName = branch === "yongin" ? "용인점" : "울산점";
+  const { courseSlug } = useParams<{ courseSlug: string }>();
+  const branchName = "";
   const { data: course, isLoading } = useCourseBySlug(courseSlug);
 
   if (isLoading) {
@@ -50,8 +85,8 @@ const CourseDetail = () => {
         <div className="min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
             <p className="text-muted-foreground mb-4">과정 정보를 찾을 수 없습니다.</p>
-            <Link to={`/${branch}`}>
-              <Button variant="outline">← 지점 페이지로 돌아가기</Button>
+            <Link to="/">
+              <Button variant="outline">← 교육 과정으로 돌아가기</Button>
             </Link>
           </div>
         </div>
@@ -68,18 +103,10 @@ const CourseDetail = () => {
           <div className="absolute top-20 right-0 w-[400px] h-[400px] rounded-full bg-blue-500/8 blur-[140px]" />
         </div>
         <div className="container-kaec relative text-center max-w-3xl mx-auto">
-          <Badge className="bg-primary/10 text-primary border-primary/30 mb-6 text-sm px-4 py-1.5">
-            모집중
-          </Badge>
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
-            {course.title}
-          </h1>
-          <p className="text-sm text-white/40 mb-3">
-            한국AI에듀센터 {branchName} · {course.subtitle.split("\n")[0]}
-          </p>
-          <p className="text-lg md:text-xl font-bold text-primary mb-8">
-            {course.open_date}
-          </p>
+          <Badge className="bg-primary/10 text-primary border-primary/30 mb-6 text-sm px-4 py-1.5">모집중</Badge>
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">{course.title}</h1>
+          <p className="text-sm text-white/40 mb-3">한국AI에듀센터 · {course.subtitle.split("\n")[0]}</p>
+          <p className="text-lg md:text-xl font-bold text-primary mb-8">{course.open_date}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
               size="lg"
@@ -125,7 +152,7 @@ const CourseDetail = () => {
               <MapPin className="w-5 h-5 mx-auto mb-2 text-primary" />
               <p className="text-xs text-muted-foreground mb-1">교육장소</p>
               <p className="font-bold text-foreground text-sm">{course.location}</p>
-              <p className="text-xs text-muted-foreground">{branchName}</p>
+              <p className="text-xs text-muted-foreground">한국AI에듀센터</p>
             </div>
           </div>
         </div>
@@ -144,7 +171,10 @@ const CourseDetail = () => {
               {course.features.map((f, i) => {
                 const Icon = iconMap[f.icon] ?? Lightbulb;
                 return (
-                  <div key={i} className="group flex gap-5 p-6 rounded-xl border border-border bg-card hover:border-primary/30 hover:shadow-md transition-all">
+                  <div
+                    key={i}
+                    className="group flex gap-5 p-6 rounded-xl border border-border bg-card hover:border-primary/30 hover:shadow-md transition-all"
+                  >
                     <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <Icon className="w-7 h-7 text-primary" />
                     </div>
@@ -181,7 +211,9 @@ const CourseDetail = () => {
                     <tr className="border-b border-border">
                       <th className="text-left py-3 px-4 text-muted-foreground font-medium w-16">회차</th>
                       <th className="text-left py-3 px-4 text-muted-foreground font-medium">주제</th>
-                      <th className="text-left py-3 px-4 text-muted-foreground font-medium hidden md:table-cell">세부내용</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground font-medium hidden md:table-cell">
+                        세부내용
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -210,23 +242,15 @@ const CourseDetail = () => {
       {/* Course Reviews */}
       <section className="py-16 md:py-20 bg-secondary/30 border-t border-border">
         <div className="container-kaec">
-          <ReviewsList
-            branch={(branch as "yongin" | "ulsan") ?? "yongin"}
-            courseSlug={course.slug}
-            courseLabel={course.title}
-          />
+          <ReviewsList branch="ulsan" courseSlug={course.slug} courseLabel={course.title} />
         </div>
       </section>
 
       {/* Inquiry CTA */}
       <section id="inquiry" className="py-16 md:py-20 gradient-navy">
         <div className="container-kaec text-center max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            수강 문의
-          </h2>
-          <p className="text-white/60 mb-8">
-            {course.title}에 대해 궁금하신 점이 있으시면 편하게 문의해주세요.
-          </p>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">수강 문의</h2>
+          <p className="text-white/60 mb-8">{course.title}에 대해 궁금하신 점이 있으시면 편하게 문의해주세요.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/contact">
               <Button size="lg" className="bg-primary text-foreground hover:bg-primary/90 font-bold px-8">
@@ -234,10 +258,14 @@ const CourseDetail = () => {
                 문의하기
               </Button>
             </Link>
-            <Link to={`/${branch}`}>
-              <Button size="lg" variant="outline" className="border-primary/40 text-primary hover:bg-primary/10 font-bold px-8">
+            <Link to="/">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-primary/40 text-primary hover:bg-primary/10 font-bold px-8"
+              >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                지점 페이지로
+                교육 과정으로
               </Button>
             </Link>
           </div>
