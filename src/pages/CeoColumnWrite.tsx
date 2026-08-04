@@ -22,6 +22,7 @@ export default function CeoColumnWrite() {
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [facebookUrl, setFacebookUrl] = useState("");
   const [isLoadingPost, setIsLoadingPost] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -38,6 +39,7 @@ export default function CeoColumnWrite() {
           if (!error && data) {
             setTitle(data.title);
             setContent(data.content || "");
+            setFacebookUrl(data.source_url || "");
           }
           setIsLoadingPost(false);
         });
@@ -81,8 +83,8 @@ export default function CeoColumnWrite() {
         difficulty: "입문" as const,
         published_at: new Date().toISOString().split("T")[0],
         read_time_minutes: Math.max(1, Math.ceil((content.length || 0) / 500)),
-        source_name: "울산AI CEO",
-        source_url: null,
+        source_name: "권재진 CEO",
+        source_url: facebookUrl.trim() || null,
         kaec_comment_importance: "",
         kaec_comment_impact: "",
         kaec_comment_action: "",
@@ -152,6 +154,21 @@ export default function CeoColumnWrite() {
             placeholder="칼럼 제목을 입력하세요"
             className="text-2xl md:text-3xl font-bold border-0 border-b rounded-none bg-transparent px-0 py-4 focus-visible:ring-0 focus-visible:border-primary placeholder:text-muted-foreground/50"
           />
+          <div className="mt-5 space-y-2">
+            <label htmlFor="facebook-url" className="text-sm font-medium text-foreground">
+              페이스북 원문 주소 <span className="font-normal text-muted-foreground">(선택)</span>
+            </label>
+            <Input
+              id="facebook-url"
+              type="url"
+              value={facebookUrl}
+              onChange={(e) => setFacebookUrl(e.target.value)}
+              placeholder="https://www.facebook.com/..."
+            />
+            <p className="text-xs text-muted-foreground">
+              페이스북 게시물의 공유 링크를 붙여 넣으면 칼럼 하단에 ‘페이스북 원문 보기’ 버튼이 표시됩니다.
+            </p>
+          </div>
           <div className="mt-6">
             <BlogRichEditor
               content={content}
