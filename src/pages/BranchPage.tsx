@@ -112,7 +112,7 @@ const BranchPage = ({ branch }: { branch: "yongin" | "ulsan" }) => {
             {config.courses.map((course) => (
               <Link
                 key={course.title}
-                to={`/${branch}/course/${course.slug}`}
+                to={`/course/${course.slug}`}
                 className="group rounded-xl border border-border bg-card p-6 hover:border-primary/40 hover:shadow-lg transition-all"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
