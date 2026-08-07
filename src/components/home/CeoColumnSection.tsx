@@ -14,12 +14,10 @@ export const CeoColumnSection = () => {
         <div className="flex items-end justify-between mb-6">
           <div className="flex items-center gap-2">
             <PenLine className="w-5 h-5 text-accent" />
-            <h2 className="text-xl md:text-2xl font-bold text-foreground">
-              CEO 칼럼
-            </h2>
+            <h2 className="text-xl md:text-2xl font-bold text-foreground">CEO 칼럼</h2>
           </div>
           <Link
-            to="/news"
+            to="/news?tab=ceo_column"
             className="text-sm font-medium text-primary hover:text-primary/80 transition-colors whitespace-nowrap"
           >
             전체 보기 →
@@ -44,20 +42,19 @@ export const CeoColumnSection = () => {
                   <h3 className="text-sm font-medium text-foreground line-clamp-1 group-hover:text-accent transition-colors">
                     {news.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
-                    {news.summary}
-                  </p>
+                  <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{news.summary}</p>
                 </div>
-                <Badge variant="outline" className="text-[10px] px-2 py-0.5 border-accent text-accent whitespace-nowrap flex-shrink-0">
+                <Badge
+                  variant="outline"
+                  className="text-[10px] px-2 py-0.5 border-accent text-accent whitespace-nowrap flex-shrink-0"
+                >
                   CEO 칼럼
                 </Badge>
               </Link>
             ))}
           </div>
         ) : (
-          <p className="text-center text-muted-foreground py-8 text-sm">
-            CEO 칼럼이 곧 업데이트됩니다.
-          </p>
+          <p className="text-center text-muted-foreground py-8 text-sm">CEO 칼럼이 곧 업데이트됩니다.</p>
         )}
       </div>
     </section>
