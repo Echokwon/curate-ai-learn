@@ -15,27 +15,29 @@ export const EnrollmentSection = () => {
     phone: "",
     email: "",
     course: "",
+    otherCourse: "",
     message: "",
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.phone || !form.course) {
+    if (!form.name || !form.phone || !form.course || (form.course === "기타" && !form.otherCourse.trim())) {
       toast.error("이름, 연락처, 관심 과정을 입력해주세요.");
       return;
     }
+    const selectedCourse = form.course === "기타" ? form.otherCourse.trim() : form.course;
     setIsSubmitting(true);
     try {
       const { error } = await supabase.from("contact_inquiries").insert({
         name: form.name,
         phone: form.phone,
         email: form.email || "미입력",
-        inquiry_type: `교육상담 - ${form.course}`,
+        inquiry_type: `교육상담 - ${selectedCourse}`,
         message: form.message || "교육 상담 요청",
       });
       if (error) throw error;
       toast.success("상담 신청이 완료되었습니다. 빠른 시일 내 연락드리겠습니다.");
-      setForm({ name: "", phone: "", email: "", course: "", message: "" });
+      setForm({ name: "", phone: "", email: "", course: "", otherCourse: "", message: "" });
     } catch {
       toast.error("신청 중 오류가 발생했습니다. 다시 시도해주세요.");
     } finally {
@@ -115,7 +117,12 @@ export const EnrollmentSection = () => {
             </div>
             <div className="space-y-2">
               <Label className="text-white/80">관심 과정 *</Label>
-              <Select value={form.course} onValueChange={(v) => setForm((prev) => ({ ...prev, course: v }))}>
+              <Select
+                value={form.course}
+                onValueChange={(v) =>
+                  setForm((prev) => ({ ...prev, course: v, otherCourse: v === "기타" ? prev.otherCourse : "" }))
+                }
+              >
                 <SelectTrigger className="bg-white/10 border-white/20 text-white">
                   <SelectValue placeholder="과정을 선택하세요" />
                 </SelectTrigger>
@@ -124,9 +131,22 @@ export const EnrollmentSection = () => {
                   <SelectItem value="AI 실무 활용과정">AI 실무 활용과정</SelectItem>
                   <SelectItem value="AI 차세대리더과정">AI 차세대리더과정</SelectItem>
                   <SelectItem value="기업 맞춤 AI교육">기업 맞춤 AI교육</SelectItem>
+                  <SelectItem value="기타">기타</SelectItem>
                 </SelectContent>
               </Select>
             </div>
+            {form.course === "기타" && (
+              <div className="space-y-2">
+                <Label className="text-white/80">관심 과정 직접 입력 *</Label>
+                <Input
+                  placeholder="관심 있는 교육 과정을 자유롭게 입력해주세요"
+                  value={form.otherCourse}
+                  onChange={(e) => setForm((prev) => ({ ...prev, otherCourse: e.target.value }))}
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/30"
+                  autoFocus
+                />
+              </div>
+            )}
             <div className="space-y-2">
               <Label className="text-white/80">문의 내용</Label>
               <Textarea
