@@ -48,10 +48,7 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="container-kaec flex items-center justify-between h-16 gap-4">
         {/* Left: Back button */}
-        <Link
-          to="/"
-          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors shrink-0"
-        >
+        <Link to="/" className="hidden" aria-hidden="true" tabIndex={-1}>
           <ArrowLeft className="w-4 h-4" />
           <span className="hidden sm:inline">지점 선택</span>
         </Link>
