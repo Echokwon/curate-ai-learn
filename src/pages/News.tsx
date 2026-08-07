@@ -37,7 +37,9 @@ export default function News() {
   usePageTracking();
   const { isAdmin } = useAuth();
 
-  const [contentTab, setContentTab] = useState<NewsTab>("today");
+  const [contentTab, setContentTab] = useState<NewsTab>(() =>
+    new URLSearchParams(window.location.search).get("tab") === "ceo_column" ? "ceo_column" : "today",
+  );
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState<NewsTopic | "all">("all");
   const [archiveMonth, setArchiveMonth] = useState<string>("all");
