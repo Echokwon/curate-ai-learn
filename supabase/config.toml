@@ -11,3 +11,19 @@ verify_jwt = false
 
 [functions.fetch-youtube-metadata]
 verify_jwt = false
+
+[functions.sync-facebook-ceo]
+verify_jwt = false
+project_id = "luicjaflbovpgbgaapsf"
+
+[functions.youtube-search]
+verify_jwt = false
+
+[functions.summarize-video]
+verify_jwt = false
+
+[functions.scrape-news]
+verify_jwt = false
+
+[functions.fetch-youtube-metadata]
+verify_jwt = false
