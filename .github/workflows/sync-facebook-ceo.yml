@@ -1,0 +1,24 @@
+name: Sync Facebook CEO columns
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: facebook-ceo-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync new KAEC Facebook posts
+        env:
+          SYNC_SECRET: ${{ secrets.KAEC_FACEBOOK_SYNC_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "x-sync-secret: $SYNC_SECRET" \
+            --header "content-type: application/json" \
+            https://luicjaflbovpgbgaapsf.supabase.co/functions/v1/sync-facebook-ceo
