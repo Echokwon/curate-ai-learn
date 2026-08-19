@@ -1150,6 +1150,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_inquiry_like: {
+        Args: { p_inquiry_id: string }
+        Returns: undefined
+      }
+      increment_inquiry_view: {
+        Args: { p_inquiry_id: string }
+        Returns: undefined
+      }
       increment_sponsor_click: {
         Args: { content_id: string }
         Returns: undefined
