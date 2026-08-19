@@ -48,7 +48,6 @@ interface Inquiry {
   title: string;
   content: string;
   author_name: string;
-  author_email: string;
   is_answered: boolean;
   view_count: number;
   like_count: number;
