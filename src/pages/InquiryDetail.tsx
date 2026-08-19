@@ -66,7 +66,7 @@ const InquiryDetail = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("inquiry_board")
-        .select("*")
+        .select("id, title, content, author_name, is_answered, view_count, like_count, attachment_url, created_at")
         .eq("id", id)
         .maybeSingle();
       
@@ -117,11 +117,8 @@ const InquiryDetail = () => {
   const likeMutation = useMutation({
     mutationFn: async () => {
       if (!inquiry) return;
-      const { error } = await supabase
-        .from("inquiry_board")
-        .update({ like_count: inquiry.like_count + 1 })
-        .eq("id", id);
-      
+      const { error } = await supabase.rpc("increment_inquiry_like", { p_inquiry_id: id! });
+
       if (error) throw error;
     },
     onSuccess: () => {
