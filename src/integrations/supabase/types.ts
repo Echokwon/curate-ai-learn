@@ -602,13 +602,6 @@ export type Database = {
             referencedRelation: "inquiry_board"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "inquiry_replies_inquiry_id_fkey"
-            columns: ["inquiry_id"]
-            isOneToOne: false
-            referencedRelation: "inquiry_board_public"
-            referencedColumns: ["id"]
-          },
         ]
       }
       live_settings: {
@@ -1076,45 +1069,7 @@ export type Database = {
       }
     }
     Views: {
-      inquiry_board_public: {
-        Row: {
-          attachment_url: string | null
-          author_name: string | null
-          content: string | null
-          created_at: string | null
-          id: string | null
-          is_answered: boolean | null
-          like_count: number | null
-          title: string | null
-          updated_at: string | null
-          view_count: number | null
-        }
-        Insert: {
-          attachment_url?: string | null
-          author_name?: string | null
-          content?: string | null
-          created_at?: string | null
-          id?: string | null
-          is_answered?: boolean | null
-          like_count?: number | null
-          title?: string | null
-          updated_at?: string | null
-          view_count?: number | null
-        }
-        Update: {
-          attachment_url?: string | null
-          author_name?: string | null
-          content?: string | null
-          created_at?: string | null
-          id?: string | null
-          is_answered?: boolean | null
-          like_count?: number | null
-          title?: string | null
-          updated_at?: string | null
-          view_count?: number | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Functions: {
       create_inquiry_reply: {
