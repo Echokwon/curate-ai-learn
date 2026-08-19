@@ -71,7 +71,7 @@ const InquiryBoard = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("inquiry_board")
-        .select("id, title, content, author_name, author_email, is_answered, view_count, like_count, attachment_url, created_at")
+        .select("id, title, content, author_name, is_answered, view_count, like_count, attachment_url, created_at")
         .order("created_at", { ascending: false });
       
       if (error) throw error;
@@ -146,12 +146,12 @@ const InquiryBoard = () => {
         
         const { error: uploadError } = await supabase.storage
           .from("inquiry-attachments")
-          .upload(fileName, selectedFile);
+          .upload(`inquiries/${fileName}`, selectedFile);
 
         if (uploadError) throw uploadError;
 
         // Store the file path instead of public URL (bucket is now private)
-        attachmentPath = fileName;
+        attachmentPath = `inquiries/${fileName}`;
       }
 
       createInquiry.mutate({ ...data, attachment_url: attachmentPath });
@@ -164,10 +164,7 @@ const InquiryBoard = () => {
 
   const handleRowClick = async (inquiry: Inquiry) => {
     // Increment view count
-    await supabase
-      .from("inquiry_board")
-      .update({ view_count: inquiry.view_count + 1 })
-      .eq("id", inquiry.id);
+    await supabase.rpc("increment_inquiry_view", { p_inquiry_id: inquiry.id });
     
     navigate(`/inquiry/${inquiry.id}`);
   };
