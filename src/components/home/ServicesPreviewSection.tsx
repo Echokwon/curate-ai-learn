@@ -11,7 +11,7 @@ const HIGHLIGHT_HREFS = [
   "/categories", "/roadmap", "/ai-recommendations",
   "/ai-playground", "/ai-tools-guide", "/prompt-library",
   "/news", "/blog", "/radio",
-  "/ai-marketing", "/consulting",
+  "/ai-marketing", "/consulting", "/startup",
 ];
 const items = HIGHLIGHT_HREFS
   .map((href) => allServices.find((s) => s.href === href)!)
