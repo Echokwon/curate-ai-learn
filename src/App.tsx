@@ -53,6 +53,7 @@ import CourseDetail from "./pages/CourseDetail";
 import Instructor from "./pages/Instructor";
 import B2BLanding from "./pages/B2BLanding";
 import LiveClass from "./pages/LiveClass";
+import AIStartupBuilder from "./pages/AIStartupBuilder";
 
 const queryClient = new QueryClient();
 
@@ -161,6 +162,7 @@ const App = () => (
               <Route path="/instructor" element={<Instructor />} />
               <Route path="/b2b" element={<B2BLanding />} />
               <Route path="/live-class" element={<LiveClass />} />
+              <Route path="/startup" element={<AIStartupBuilder />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
