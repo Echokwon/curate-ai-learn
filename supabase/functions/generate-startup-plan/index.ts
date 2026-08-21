@@ -1,3 +1,4 @@
+// KAEC AI 스타트업 계획 생성 API
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
