@@ -1,7 +1,7 @@
 import {
   Video, Newspaper, BookOpen, Compass, Radio, Brain,
   MessageSquare, Megaphone, Lightbulb, Grid3X3, Bookmark,
-  PenTool, GraduationCap, Users, Phone, HelpCircle, Shield,
+  PenTool, GraduationCap, Users, Phone, HelpCircle, Shield, Rocket,
   type LucideIcon,
 } from "lucide-react";
 
@@ -49,6 +49,7 @@ export const serviceSections: ServiceSection[] = [
   {
     title: "서비스",
     items: [
+      { name: "AI 스타트업 빌더", desc: "아이디어를 창업 계획으로 설계", href: "/startup", icon: Rocket, category: "서비스", keywords: ["startup", "창업", "사업계획서", "MVP"] },
       { name: "AI 마케팅", desc: "AI 기반 마케팅 도구", href: "/ai-marketing", icon: Megaphone, category: "서비스", keywords: ["marketing", "마케팅"] },
       { name: "컨설팅", desc: "기업 AI 도입 컨설팅", href: "/consulting", icon: MessageSquare, category: "서비스", keywords: ["consulting", "컨설팅"] },
       { name: "스타트업 채용", desc: "AI 스타트업 채용 정보", href: "/startup-career", icon: Users, category: "서비스", keywords: ["jobs", "채용", "career"] },
