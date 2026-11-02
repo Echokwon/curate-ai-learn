@@ -70,13 +70,14 @@ export const NewsletterSection = () => {
               onChange={(e) => setEmail(e.target.value)}
               className="flex-1"
               required
+              disabled
             />
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled
               className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg"
             >
-              {isSubmitting ? "신청 중..." : "무료 구독"}
+              뉴스레터 준비중
             </Button>
           </form>
 

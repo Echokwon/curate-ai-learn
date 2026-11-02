@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from "react-router-dom";
 
 const RedirectLegacyCourse = () => {
   const { courseSlug } = useParams();
@@ -54,6 +54,14 @@ import Instructor from "./pages/Instructor";
 import B2BLanding from "./pages/B2BLanding";
 import LiveClass from "./pages/LiveClass";
 import AIStartupBuilder from "./pages/AIStartupBuilder";
+import Preparing from "./pages/Preparing";
+
+const PreparationGate = ({ children }: { children: React.ReactNode }) => {
+  const { pathname: path } = useLocation();
+  const unavailable = /^\/(auth|cms|mypage|saved-videos|startup|contact|contact-select|inquiry-board|inquiry|live-class)(\/|$)/.test(path)
+    || /\/(write|edit)(\/|$)/.test(path);
+  return unavailable ? <Preparing /> : <>{children}</>;
+};
 
 const queryClient = new QueryClient();
 
@@ -66,7 +74,7 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
-            <Routes>
+            <PreparationGate><Routes>
               <Route path="/" element={<BranchPage branch="ulsan" />} />
               <Route path="/ulsan" element={<Navigate to="/" replace />} />
               <Route path="/yongin" element={<Navigate to="/" replace />} />
@@ -165,7 +173,7 @@ const App = () => (
               <Route path="/startup" element={<AIStartupBuilder />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
-            </Routes>
+            </Routes></PreparationGate>
           </BrowserRouter>
         </TooltipProvider>
       </RadioPlayerProvider>

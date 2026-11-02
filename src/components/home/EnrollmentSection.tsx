@@ -81,9 +81,16 @@ export const EnrollmentSection = () => {
           </div>
 
           {/* Form */}
+          <div className="text-white space-y-4 rounded-2xl border border-white/10 p-8">
+            <h3 className="text-xl font-bold">온라인 상담 신청은 준비중입니다</h3>
+            <p>현재는 전화 또는 이메일로 상담을 신청해 주세요.</p>
+            <a className="block underline" href="tel:01034902721">전화 상담: 010-3490-2721</a>
+            <a className="block underline" href="mailto:jjk2469@naver.com">이메일 상담: jjk2469@naver.com</a>
+          </div>
           <form
+            hidden
             onSubmit={handleSubmit}
-            className="bg-background/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8 space-y-5"
+            className="hidden"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
