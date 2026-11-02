@@ -88,14 +88,6 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
 
           {/* Account */}
           <div className="hidden md:flex items-center">
-            {!isAuthenticated && (
-              <Button variant="ghost" size="sm" asChild>
-                <Link to="/auth" className="gap-1.5">
-                  <User className="h-4 w-4" />
-                  관리자 로그인
-                </Link>
-              </Button>
-            )}
             {isAuthenticated && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -184,15 +176,6 @@ export const BranchHeader = ({ branchName }: BranchHeaderProps) => {
             ),
           )}
 
-          {!isAuthenticated && (
-            <Link
-              to="/auth"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground hover:text-primary"
-            >
-              <User className="h-4 w-4" /> 관리자 로그인
-            </Link>
-          )}
 
           {isAuthenticated && (
             <div className="border-t border-border pt-3 space-y-2">
