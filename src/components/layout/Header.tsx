@@ -188,14 +188,7 @@ export const Header = () => {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-            ) : (
-              <Button variant="outline" size="sm" asChild>
-                <Link to="/auth">
-                  <User className="h-4 w-4 mr-2" />
-                  관리자 로그인
-                </Link>
-              </Button>
-            )}
+            ) : null}
           </div>
 
           {/* Mobile Menu Button */}
@@ -281,20 +274,7 @@ export const Header = () => {
                     로그아웃
                   </Button>
                 </>
-              ) : (
-                <Button variant="outline" asChild>
-                  <Link
-                    to="/auth"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      window.scrollTo(0, 0);
-                    }}
-                  >
-                    <User className="w-4 h-4 mr-2" />
-                    관리자 로그인
-                  </Link>
-                </Button>
-              )}
+              ) : null}
             </div>
           </div>
         )}
