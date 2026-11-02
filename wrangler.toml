@@ -1,0 +1,13 @@
+name = "kaec-web"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-10-13"
+
+[[d1_databases]]
+binding = "KAEC_CONTENT"
+database_name = "kaec-content"
+database_id = "ed6ad406-459c-47e3-8978-9f1d5e39cb21"
+
+[[env.preview.d1_databases]]
+binding = "KAEC_CONTENT"
+database_name = "kaec-content"
+database_id = "ed6ad406-459c-47e3-8978-9f1d5e39cb21"
