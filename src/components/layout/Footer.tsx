@@ -1,87 +1,58 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone } from "lucide-react";
-import { toast } from "sonner";
-import kaecLogo from "@/assets/kaec-logo.png";
+import { ArrowUpRight } from "lucide-react";
+import "./kaec-shell.css";
 
-export const Footer = () => {
-  return (
-    <footer className="border-t border-border bg-secondary/30">
-      <div className="container-kaec py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <img src={kaecLogo} alt="한국AI에듀센터" className="h-12 w-auto object-contain" />
-            </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              AI 교육의 새로운 기준
-              <br />
-              한국AI에듀센터
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4">빠른 링크</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/news" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  AI뉴스
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  전체 서비스
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  문의하기
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4">문의</h3>
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4" />
-                010-3490-2721
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard.writeText("jjk2469@naver.com");
-                  toast.success("이메일이 복사되었습니다");
-                }}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-              >
-                <Mail className="h-4 w-4" />
-                jjk2469@naver.com
-              </button>
-            </div>
-          </div>
+export const Footer = () => (
+  <footer className="kaec-footer">
+    <div className="kaec-shell-container">
+      <div className="kaec-footer-top">
+        <div className="kaec-footer-statement">
+          <span className="kaec-footer-eyebrow">KOREA AI EDUCATION CENTER</span>
+          <p>
+            가능성을 배우고,
+            <br />
+            내일을 만듭니다.
+          </p>
         </div>
-
-        {/* Bottom */}
-        <div className="mt-8 pt-6 border-t border-border">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <p className="text-xs text-muted-foreground">
-              © 2026 한국AI에듀센터 (Korea AI Education Center). All rights reserved.
-            </p>
-            <div className="flex gap-4">
-              <Link to="/privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                개인정보처리방침
-              </Link>
-              <Link to="/terms" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                이용약관
-              </Link>
-            </div>
-          </div>
+        <nav aria-label="하단 메뉴" className="kaec-footer-nav">
+          <span className="kaec-footer-eyebrow">EXPLORE</span>
+          <Link to="/#courses">
+            교육 과정 <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+          <Link to="/news">
+            AI 인사이트 <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+          <Link to="/instructor">
+            강사 소개 <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+          <Link to="/services">
+            전체 서비스 <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </nav>
+        <div className="kaec-footer-contact">
+          <span className="kaec-footer-eyebrow">LET’S TALK</span>
+          <a href="tel:01034902721">
+            010-3490-2721 <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <a href="mailto:jjk2469@naver.com">
+            jjk2469@naver.com <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <p>교육 · 기업 워크숍 · AI 컨설팅</p>
         </div>
       </div>
-    </footer>
-  );
-};
+      <div className="kaec-footer-wordmark" aria-hidden="true">
+        KAEC<span>↗</span>
+      </div>
+      <div className="kaec-footer-bottom">
+        <p>© {new Date().getFullYear()} 한국AI에듀센터. All rights reserved.</p>
+        <div>
+          <Link to="/privacy">개인정보처리방침</Link>
+          <Link to="/terms">이용약관</Link>
+        </div>
+        <span className="kaec-footer-location">
+          <span aria-hidden="true" /> MADE FOR WHAT’S NEXT.
+        </span>
+      </div>
+    </div>
+  </footer>
+);

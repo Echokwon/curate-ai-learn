@@ -10,51 +10,62 @@ const RedirectLegacyCourse = () => {
 };
 import { HelmetProvider } from "react-helmet-async";
 import { ScrollToTop } from "./components/ScrollToTop";
-import Index from "./pages/Index";
-import VideoDetail from "./pages/VideoDetail";
-import VideoEdit from "./pages/VideoEdit";
-import Roadmap from "./pages/Roadmap";
-import Categories from "./pages/Categories";
-import AiRecommendations from "./pages/AiRecommendations";
-import CmsDashboard from "./pages/CmsDashboard";
-import About from "./pages/About";
-import Consulting from "./pages/Consulting";
-import StartupCareer from "./pages/StartupCareer";
-import Contact from "./pages/Contact";
-import ContactSelect from "./pages/ContactSelect";
-import InquiryBoard from "./pages/InquiryBoard";
-import InquiryDetail from "./pages/InquiryDetail";
-import News from "./pages/News";
-import NewsDetail from "./pages/NewsDetail";
-import Blog from "./pages/Blog";
-import BlogDetail from "./pages/BlogDetail";
-import BlogWrite from "./pages/BlogWrite";
-import AiPlayground from "./pages/AiPlayground";
-import AiPlaygroundPlay from "./pages/AiPlaygroundPlay";
-import AiPlaygroundWrite from "./pages/AiPlaygroundWrite";
-import CeoColumnWrite from "./pages/CeoColumnWrite";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import Auth from "./pages/Auth";
-import MyPage from "./pages/MyPage";
-import SavedVideos from "./pages/SavedVideos";
-import NotFound from "./pages/NotFound";
-import PromptLibrary from "./pages/PromptLibrary";
-import AiToolsGuide from "./pages/AiToolsGuide";
-import AiToolsRecommend from "./pages/AiToolsRecommend";
-import Glossary from "./pages/Glossary";
 import { RequireAdmin } from "./components/auth/RequireAdmin";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { RadioPlayerProvider } from "./contexts/RadioPlayerContext";
-import Radio from "./pages/Radio";
-import AiMarketing from "./pages/AiMarketing";
-import ServicesHub from "./pages/ServicesHub";
 import BranchPage from "./pages/BranchPage";
-import CourseDetail from "./pages/CourseDetail";
-import Instructor from "./pages/Instructor";
-import B2BLanding from "./pages/B2BLanding";
-import LiveClass from "./pages/LiveClass";
-import AIStartupBuilder from "./pages/AIStartupBuilder";
 import Preparing from "./pages/Preparing";
+
+// Keep the landing page immediate; load the rest only when a visitor opens it.
+const Index = lazy(() => import("./pages/Index"));
+const VideoDetail = lazy(() => import("./pages/VideoDetail"));
+const VideoEdit = lazy(() => import("./pages/VideoEdit"));
+const Roadmap = lazy(() => import("./pages/Roadmap"));
+const Categories = lazy(() => import("./pages/Categories"));
+const AiRecommendations = lazy(() => import("./pages/AiRecommendations"));
+const CmsDashboard = lazy(() => import("./pages/CmsDashboard"));
+const About = lazy(() => import("./pages/About"));
+const Consulting = lazy(() => import("./pages/Consulting"));
+const StartupCareer = lazy(() => import("./pages/StartupCareer"));
+const Contact = lazy(() => import("./pages/Contact"));
+const ContactSelect = lazy(() => import("./pages/ContactSelect"));
+const InquiryBoard = lazy(() => import("./pages/InquiryBoard"));
+const InquiryDetail = lazy(() => import("./pages/InquiryDetail"));
+const News = lazy(() => import("./pages/News"));
+const NewsDetail = lazy(() => import("./pages/NewsDetail"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogDetail = lazy(() => import("./pages/BlogDetail"));
+const BlogWrite = lazy(() => import("./pages/BlogWrite"));
+const AiPlayground = lazy(() => import("./pages/AiPlayground"));
+const AiPlaygroundPlay = lazy(() => import("./pages/AiPlaygroundPlay"));
+const AiPlaygroundWrite = lazy(() => import("./pages/AiPlaygroundWrite"));
+const CeoColumnWrite = lazy(() => import("./pages/CeoColumnWrite"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Auth = lazy(() => import("./pages/Auth"));
+const MyPage = lazy(() => import("./pages/MyPage"));
+const SavedVideos = lazy(() => import("./pages/SavedVideos"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const PromptLibrary = lazy(() => import("./pages/PromptLibrary"));
+const AiToolsGuide = lazy(() => import("./pages/AiToolsGuide"));
+const AiToolsRecommend = lazy(() => import("./pages/AiToolsRecommend"));
+const Glossary = lazy(() => import("./pages/Glossary"));
+const Radio = lazy(() => import("./pages/Radio"));
+const AiMarketing = lazy(() => import("./pages/AiMarketing"));
+const ServicesHub = lazy(() => import("./pages/ServicesHub"));
+const CourseDetail = lazy(() => import("./pages/CourseDetail"));
+const Instructor = lazy(() => import("./pages/Instructor"));
+const B2BLanding = lazy(() => import("./pages/B2BLanding"));
+const LiveClass = lazy(() => import("./pages/LiveClass"));
+const AIStartupBuilder = lazy(() => import("./pages/AIStartupBuilder"));
+
+const PageLoading = () => (
+  <main className="min-h-[60vh] flex items-center justify-center bg-background px-6" aria-busy="true">
+    <div role="status" aria-live="polite" className="text-center space-y-4">
+      <p className="text-3xl font-bold tracking-tight text-foreground" aria-hidden="true">KAEC.</p>
+      <p className="text-sm text-muted-foreground">페이지를 불러오고 있습니다.</p>
+    </div>
+  </main>
+);
 
 const PreparationGate = ({ children }: { children: React.ReactNode }) => {
   const { pathname: path } = useLocation();
@@ -74,7 +85,7 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
-            <PreparationGate><Routes>
+            <PreparationGate><Suspense fallback={<PageLoading />}><Routes>
               <Route path="/" element={<BranchPage branch="ulsan" />} />
               <Route path="/ulsan" element={<Navigate to="/" replace />} />
               <Route path="/yongin" element={<Navigate to="/" replace />} />
@@ -173,7 +184,7 @@ const App = () => (
               <Route path="/startup" element={<AIStartupBuilder />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
-            </Routes></PreparationGate>
+            </Routes></Suspense></PreparationGate>
           </BrowserRouter>
         </TooltipProvider>
       </RadioPlayerProvider>

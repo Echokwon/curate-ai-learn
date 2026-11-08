@@ -1,0 +1,79 @@
+/* KAEC editorial identity. Legacy routes inherit accessible, light-only tokens. */
+:root,
+.dark {
+  --background: 50 23% 95%;
+  --foreground: 158 14% 11%;
+  --card: 48 25% 98%;
+  --card-foreground: 158 14% 11%;
+  --popover: 48 25% 98%;
+  --popover-foreground: 158 14% 11%;
+  --primary: 146 30% 27%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 80 13% 90%;
+  --secondary-foreground: 158 14% 11%;
+  --muted: 80 13% 92%;
+  --muted-foreground: 105 8% 39%;
+  --accent: 146 30% 27%;
+  --accent-foreground: 0 0% 100%;
+  --border: 84 11% 82%;
+  --input: 84 11% 77%;
+  --ring: 146 30% 27%;
+  --radius: 0.35rem;
+  --navy: 50 23% 95%;
+  --navy-light: 48 25% 98%;
+  --mint: 146 30% 27%;
+  --mint-light: 80 49% 87%;
+  --gold: 146 30% 27%;
+  --gray-light: 80 13% 92%;
+  --gray-medium: 105 8% 39%;
+  --sidebar-background: 50 23% 95%;
+  --sidebar-foreground: 158 14% 11%;
+  --sidebar-primary: 146 30% 27%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 80 13% 90%;
+  --sidebar-accent-foreground: 158 14% 11%;
+  --sidebar-border: 84 11% 82%;
+  --sidebar-ring: 146 30% 27%;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+body {
+  background: #f5f4ef;
+  color: #18201d;
+}
+::selection {
+  background: #d8ee84;
+  color: #18201d;
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #48663b;
+  outline-offset: 5px;
+}
+section[id] {
+  scroll-margin-top: 105px;
+}
+.container-kaec {
+  max-width: 1440px;
+  padding-inline: clamp(22px, 5vw, 80px);
+}
+.gradient-mint {
+  background: linear-gradient(135deg, #315942, #5f7750);
+}
+.gradient-navy {
+  background: linear-gradient(135deg, #f5f4ef, #e8ecdf);
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -6,9 +6,21 @@ export const ScrollToTop = () => {
 
   useEffect(() => {
     if (hash) {
-      const el = document.querySelector(hash);
+      // An id lookup also handles unusual fragments without throwing a CSS error.
+      let id = hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        /* Keep malformed fragments harmless. */
+      }
+      const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        });
         return;
       }
     }

@@ -11,9 +11,9 @@ interface BranchLayoutProps {
 
 export const BranchLayout = ({ children, branchName }: BranchLayoutProps) => {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="kaec-site-shell flex min-h-screen flex-col">
       <BranchHeader branchName={branchName} />
-      <main className="flex-1">{children}</main>
+      <main id="kaec-main" tabIndex={-1} className="flex-1">{children}</main>
       <Footer />
       <ScrollToTopButton />
       <LiveNotificationDialog />

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import type { Database } from "@/integrations/supabase/types";
 
 export interface BlogPost {
   id: string;
@@ -109,7 +110,7 @@ export function useUpdateBlogPost() {
 
   return useMutation({
     mutationFn: async ({ id, formData }: { id: string; formData: BlogFormData }) => {
-      const updateData: Record<string, unknown> = {
+      const updateData: Database["public"]["Tables"]["blog_posts"]["Update"] = {
         title: formData.title,
         summary: formData.summary,
         content: formData.content,

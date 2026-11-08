@@ -9,8 +9,13 @@ const BUILD_VERSION = Date.now().toString();
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
-    host: "::",
+    host: "127.0.0.1",
     port: 8080,
+    // Local design preview reads only the existing public content API.
+    // Production hosting and its read-only D1 endpoint remain unchanged.
+    proxy: {
+      "/api/content/": { target: "https://kaec.kr", changeOrigin: true },
+    },
   },
   define: {
     __BUILD_VERSION__: JSON.stringify(BUILD_VERSION),

@@ -1,0 +1,150 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import kaecLogo from "@/assets/kaec-logo.png";
+import "./kaec-shell.css";
+
+const navigation = [
+  { title: "교육 과정", href: "/#courses" },
+  { title: "인사이트", href: "/news" },
+  { title: "교육 실적", href: "/#records" },
+  { title: "센터 소개", href: "/about" },
+  { title: "전체 서비스", href: "/services" },
+];
+
+export const KaecHeader = () => {
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(
+    () => setMenuOpen(false),
+    [location.pathname, location.hash, location.search],
+  );
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
+  }, [menuOpen]);
+
+  const handleLink = (href: string) => {
+    setMenuOpen(false);
+    const anchor = href.split("#")[1];
+    if (anchor && location.pathname === "/") {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      document
+        .getElementById(anchor)
+        ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    } else if (href === "/") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  };
+
+  const isActive = (href: string) =>
+    href.includes("#")
+      ? `${location.pathname}${location.hash}` === href
+      : location.pathname === href || location.pathname.startsWith(`${href}/`);
+
+  return (
+    <header className="kaec-header">
+      <a href="#kaec-main" className="kaec-skip-link">
+        본문으로 건너뛰기
+      </a>
+      <div className="kaec-shell-container kaec-header-row">
+        <Link
+          to="/"
+          className="kaec-brand"
+          aria-label="한국AI에듀센터 홈"
+          onClick={() => handleLink("/")}
+        >
+          <img
+            src={kaecLogo}
+            alt=""
+            className="kaec-brand-image"
+            width="58"
+            height="58"
+          />
+          <span className="kaec-brand-copy">
+            <strong>
+              KAEC<span className="kaec-brand-dot">.</span>
+            </strong>
+            <span>한국AI에듀센터</span>
+          </span>
+        </Link>
+
+        <nav className="kaec-desktop-nav" aria-label="주 메뉴">
+          {navigation.map(({ title, href }) => (
+            <Link
+              key={href}
+              to={href}
+              onClick={() => handleLink(href)}
+              className={
+                isActive(href) ? "kaec-nav-link is-active" : "kaec-nav-link"
+              }
+              aria-current={isActive(href) ? "page" : undefined}
+            >
+              {title}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="kaec-header-actions">
+          <Link
+            to="/#enrollment"
+            className="kaec-contact-link"
+            onClick={() => handleLink("/#enrollment")}
+          >
+            상담하기 <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            className="kaec-menu-toggle"
+            ref={toggleRef}
+            aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+            aria-expanded={menuOpen}
+            aria-controls="kaec-mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? (
+              <X size={24} aria-hidden="true" />
+            ) : (
+              <Menu size={24} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id="kaec-mobile-navigation"
+        className="kaec-mobile-nav"
+        aria-label="모바일 주 메뉴"
+        hidden={!menuOpen}
+      >
+        <div className="kaec-shell-container">
+          {navigation.map(({ title, href }, index) => (
+            <Link
+              key={href}
+              to={href}
+              onClick={() => handleLink(href)}
+              aria-current={isActive(href) ? "page" : undefined}
+            >
+              <span className="kaec-menu-number">0{index + 1}</span>
+              <span>{title}</span>
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </Link>
+          ))}
+          <p className="kaec-mobile-note">배움에서 시작되는 새로운 가능성.</p>
+        </div>
+      </nav>
+    </header>
+  );
+};
