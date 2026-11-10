@@ -6,7 +6,7 @@ import "./kaec-shell.css";
 
 const navigation = [
   { title: "교육 과정", href: "/#courses" },
-  { title: "인사이트", href: "/news" },
+  { title: "AI 소식", href: "/news" },
   { title: "교육 실적", href: "/#records" },
   { title: "센터 소개", href: "/about" },
   { title: "전체 서비스", href: "/services" },
@@ -142,7 +142,9 @@ export const KaecHeader = () => {
               <ArrowUpRight size={19} aria-hidden="true" />
             </Link>
           ))}
-          <p className="kaec-mobile-note">배움에서 시작되는 새로운 가능성.</p>
+          <p className="kaec-mobile-note">
+            교육 과정이 궁금하시면 편하게 문의해 주세요.
+          </p>
         </div>
       </nav>
     </header>

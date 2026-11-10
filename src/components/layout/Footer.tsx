@@ -7,20 +7,20 @@ export const Footer = () => (
     <div className="kaec-shell-container">
       <div className="kaec-footer-top">
         <div className="kaec-footer-statement">
-          <span className="kaec-footer-eyebrow">KOREA AI EDUCATION CENTER</span>
+          <span className="kaec-footer-eyebrow">한국AI에듀센터</span>
           <p>
-            가능성을 배우고,
+            일에 바로 쓰는 AI,
             <br />
-            내일을 만듭니다.
+            함께 배워갑니다.
           </p>
         </div>
         <nav aria-label="하단 메뉴" className="kaec-footer-nav">
-          <span className="kaec-footer-eyebrow">EXPLORE</span>
+          <span className="kaec-footer-eyebrow">둘러보기</span>
           <Link to="/#courses">
             교육 과정 <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
           <Link to="/news">
-            AI 인사이트 <ArrowUpRight size={14} aria-hidden="true" />
+            AI 소식 · 칼럼 <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
           <Link to="/instructor">
             강사 소개 <ArrowUpRight size={14} aria-hidden="true" />
@@ -30,7 +30,7 @@ export const Footer = () => (
           </Link>
         </nav>
         <div className="kaec-footer-contact">
-          <span className="kaec-footer-eyebrow">LET’S TALK</span>
+          <span className="kaec-footer-eyebrow">교육 상담</span>
           <a href="tel:01034902721">
             010-3490-2721 <ArrowUpRight size={17} aria-hidden="true" />
           </a>
@@ -44,13 +44,13 @@ export const Footer = () => (
         KAEC<span>↗</span>
       </div>
       <div className="kaec-footer-bottom">
-        <p>© {new Date().getFullYear()} 한국AI에듀센터. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} 한국AI에듀센터</p>
         <div>
           <Link to="/privacy">개인정보처리방침</Link>
           <Link to="/terms">이용약관</Link>
         </div>
         <span className="kaec-footer-location">
-          <span aria-hidden="true" /> MADE FOR WHAT’S NEXT.
+          <span aria-hidden="true" /> 실무 중심 AI 교육
         </span>
       </div>
     </div>

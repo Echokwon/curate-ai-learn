@@ -21,7 +21,7 @@ import "@/styles/kaec-home.css";
 const programs = [
   {
     title: "AI CEO 최고위과정",
-    en: "AI LEADERSHIP",
+    en: "경영과 리더십",
     slug: "ai-ceo",
     audience: "경영자 · 리더",
     description: "기술의 변화를 읽고, 비즈니스의 다음 방향을 설계합니다.",
@@ -30,11 +30,11 @@ const programs = [
       "비즈니스에 적용하는 AI 인사이트",
       "리더를 위한 AI 활용 역량",
     ],
-    word: "Lead.",
+    word: "AI 경영",
   },
   {
     title: "AI 실무 활용과정",
-    en: "AI AT WORK",
+    en: "업무에 바로 쓰는 AI",
     slug: "ai-practical",
     audience: "직장인 · 실무자",
     description: "반복되는 업무는 가볍게, 중요한 일에는 더 깊이 집중하세요.",
@@ -43,20 +43,20 @@ const programs = [
       "업무에 적용하는 프롬프트",
       "실무 중심의 AI 실습",
     ],
-    word: "Create.",
+    word: "실무 활용",
   },
   {
     title: "AI 차세대리더과정",
-    en: "NEXT GENERATION",
+    en: "미래 역량 교육",
     slug: "next-leader",
     audience: "미래를 준비하는 학습자",
-    description: "AI를 이해하는 힘에서, 새로운 가능성을 만드는 힘으로.",
+    description: "AI 기초를 익히고, 스스로 문제를 해결하는 방법을 배웁니다.",
     points: ["AI 리터러시와 활용", "창의적 문제 해결", "미래를 위한 핵심 역량"],
-    word: "Grow.",
+    word: "미래 역량",
   },
   {
     title: "기업 맞춤 AI교육",
-    en: "BUSINESS TRANSFORMATION",
+    en: "우리 조직에 맞춘 교육",
     slug: "corporate",
     audience: "기업 · 공공기관 · 조직",
     description: "우리 조직의 과제에서 출발하는, 우리에게 꼭 맞는 AI 교육.",
@@ -65,7 +65,7 @@ const programs = [
       "업무와 연결되는 활용 사례",
       "AI 도입을 위한 교육·컨설팅",
     ],
-    word: "Transform.",
+    word: "맞춤 교육",
   },
 ];
 const questions = [
@@ -116,9 +116,7 @@ function LearningSculpture() {
     >
       <div className="kaec-art-top">
         <span>
-          HUMAN POTENTIAL,
-          <br />
-          AMPLIFIED.
+          한국AI에듀센터
         </span>
         <span className="kaec-art-cross">+</span>
       </div>
@@ -180,8 +178,8 @@ function LearningSculpture() {
         <circle cx="489" cy="113" r="6" fill="#d8ee84" />
       </svg>
       <div className="kaec-art-bottom">
-        <span>LEARN → APPLY → TRANSFORM</span>
-        <span>KAEC / 01</span>
+        <span>이해하고 · 실습하고 · 활용하고</span>
+        <span>KAEC</span>
       </div>
     </div>
   );
@@ -311,7 +309,7 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
     <BranchLayout branchName="">
       <Helmet>
         <title>
-          한국AI에듀센터 KAEC — AI를 아는 것에서, AI로 해내는 것으로
+          한국AI에듀센터 KAEC — AI 교육·기업 맞춤 컨설팅
         </title>
         <meta
           name="description"
@@ -326,18 +324,17 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
           <div className="kaec-hero-copy">
             <p className="kaec-eyebrow">
               <span className="kaec-status-dot" />
-              THE NEXT CHAPTER OF YOU
+              한국AI에듀센터 · 교육과 컨설팅
             </p>
             <h1 id="kaec-home-title">
-              AI를 아는 것에서,
+              처음 배우는 AI부터,
               <br />
-              AI로 <span className="kaec-word-highlight">해내는</span> 것으로.
+              업무에 쓰는 <span className="kaec-word-highlight">AI까지.</span>
             </h1>
             <p className="kaec-hero-description">
-              새로운 기술을, 나의 가능성으로.
+              AI 기초부터 실무 활용, 경영 전략까지 배워보세요.
               <br />
-              배움이 일과 삶의 변화로 이어지는 곳.
-              <br className="kaec-mobile-break" /> 한국AI에듀센터입니다.
+              개인과 기업에 맞는 교육을 안내해 드립니다.
             </p>
             <div className="kaec-hero-actions">
               <a href="#courses" className="kaec-button kaec-button-ink">
@@ -350,10 +347,10 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
               </a>
             </div>
             <div className="kaec-hero-footnote">
-              <span>FOR PEOPLE. FOR POSSIBILITY.</span>
+              <span>기초부터 실무까지 함께합니다</span>
               <a href="#courses" aria-label="교육 과정으로 내려가기">
                 <ArrowDown size={17} />
-                SCROLL TO EXPLORE
+                교육 과정 보기
               </a>
             </div>
           </div>
@@ -361,10 +358,9 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
         </section>
         <div className="kaec-belief-strip">
           <div className="kaec-wrap">
-            <span>기술의 중심에는, 언제나 사람이 있습니다.</span>
+            <span>알아듣기 쉽게 배우고, 직접 해보는 AI 교육</span>
             <p>
-              UNDERSTAND AI <span>↗</span> CREATE POSSIBILITY <span>↗</span>{" "}
-              MAKE A DIFFERENCE
+              기초 이해 <span>↗</span> 직접 실습 <span>↗</span> 업무 활용
             </p>
           </div>
         </div>
@@ -375,16 +371,16 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
         >
           <div className="kaec-section-heading">
             <div>
-              <p className="kaec-eyebrow">01 / OUR PROGRAMS</p>
+              <p className="kaec-eyebrow">교육 과정</p>
               <h2 id="kaec-courses-title">
-                당신의 다음을 위한,
-                <br />네 가지 시작.
+                목적에 맞는 AI 교육을
+                <br />찾아보세요.
               </h2>
             </div>
             <p className="kaec-section-description">
-              어디에서 시작하든 괜찮습니다.
+              AI를 처음 배우는 분부터 경영자까지,
               <br />
-              지금의 나에게 필요한 AI 교육을 만나보세요.
+              필요한 내용을 선택해 살펴보세요.
             </p>
           </div>
           <ProgramSelector />
@@ -392,41 +388,36 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
         <section className="kaec-philosophy">
           <div className="kaec-wrap kaec-philosophy-grid">
             <p className="kaec-eyebrow">
-              OUR APPROACH
+              교육 방식
               <br />
-              <span>배움이 변화가 되는 방식</span>
+              <span>이해부터 현장 활용까지</span>
             </p>
             <div>
               <h2>
-                도구를 익히는 데서 멈추지 않고,
+                설명을 듣고, 직접 해보고,
                 <br />
-                <span>스스로 해낼 수 있는 힘을.</span>
+                <span>내 업무에 적용해 봅니다.</span>
               </h2>
               <div className="kaec-approach-steps">
                 <article>
-                  <span>01 — UNDERSTAND</span>
+                  <span>01 · 이해</span>
                   <h3>쉽게 이해하고</h3>
                   <p>
-                    낯선 AI를 나의 언어로.
-                    <br />
-                    원리부터 차근차근 알아갑니다.
+                    AI가 무엇인지, 어떻게 활용하는지 기초부터 알아갑니다.
                   </p>
                 </article>
                 <article>
-                  <span>02 — EXPERIENCE</span>
+                  <span>02 · 실습</span>
                   <h3>직접 경험하고</h3>
                   <p>
-                    듣는 교육에서 해보는 교육으로.
-                    <br />내 손으로 결과물을 만듭니다.
+                    직접 도구를 사용하며 문서와 이미지 등 결과물을 만듭니다.
                   </p>
                 </article>
                 <article>
-                  <span>03 — APPLY</span>
+                  <span>03 · 활용</span>
                   <h3>현장에 적용합니다</h3>
                   <p>
-                    배운 것을 실제 업무와 삶으로.
-                    <br />
-                    나만의 활용 방법을 발견합니다.
+                    실제 업무 사례를 통해 배운 내용을 활용하는 방법을 익힙니다.
                   </p>
                 </article>
               </div>
@@ -444,11 +435,10 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
         >
           <div className="kaec-section-heading">
             <div>
-              <p className="kaec-eyebrow">02 / LEARNING IN ACTION</p>
+              <p className="kaec-eyebrow">교육 실적</p>
               <h2 id="kaec-records-title">
-                변화는 이미,
-                <br />
-                현장에서 시작되고 있습니다.
+                함께 배우는 현장을
+                <br />소개합니다.
               </h2>
             </div>
             <Link to="/about" className="kaec-text-link">
@@ -480,10 +470,10 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
                         loading="lazy"
                       />
                     ) : (
-                      <span>LEARNING IN ACTION</span>
+                      <span>한국AI에듀센터 교육 현장</span>
                     )}
                     <span className="kaec-photo-label">
-                      FIELD NOTE / {String(index + 1).padStart(2, "0")}
+                      교육 현장 {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="kaec-record-meta">
@@ -512,11 +502,10 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
           <div className="kaec-wrap kaec-section">
             <div className="kaec-section-heading">
               <div>
-                <p className="kaec-eyebrow">03 / IDEAS & INSIGHTS</p>
+                <p className="kaec-eyebrow">AI 소식과 칼럼</p>
                 <h2>
-                  AI를 바라보는,
-                  <br />
-                  조금 더 넓은 시선.
+                  알아두면 좋은 AI 소식,
+                  <br />함께 나누는 생각.
                 </h2>
               </div>
               <Link to="/news" className="kaec-text-link">
@@ -537,7 +526,7 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
               <div className="kaec-editorial-grid">
                 <div className="kaec-column-feature">
                   <div className="kaec-editorial-label">
-                    <span>CEO COLUMN</span>
+                    <span>CEO 칼럼</span>
                     <Link to="/news?tab=ceo_column">
                       전체 보기
                       <ArrowUpRight size={17} />
@@ -574,7 +563,7 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
                 </div>
                 <div className="kaec-news-list">
                   <div className="kaec-editorial-label">
-                    <span>AI BRIEFING</span>
+                    <span>오늘의 AI 소식</span>
                     <Link to="/news">
                       오늘의 AI 소식
                       <ArrowUpRight size={17} />
@@ -610,7 +599,7 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
           <section className="kaec-section kaec-wrap" id="infographics">
             <div className="kaec-section-heading">
               <div>
-                <p className="kaec-eyebrow">VISUAL THINKING</p>
+                <p className="kaec-eyebrow">AI 인포그래픽</p>
                 <h2>한 장으로 만나는 AI.</h2>
               </div>
             </div>
@@ -634,26 +623,25 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
         )}
         <section className="kaec-explore kaec-wrap">
           <div>
-            <p className="kaec-eyebrow">KEEP EXPLORING</p>
+            <p className="kaec-eyebrow">학습 자료</p>
             <h2>
-              배움의 다음 페이지를
-              <br />
-              펼쳐보세요.
+              필요할 때 꺼내 쓰는
+              <br />AI 활용 자료.
             </h2>
           </div>
           <div className="kaec-explore-links">
             {[
               {
                 title: "AI 도구 가이드",
-                en: "TOOLS FOR YOUR IDEAS",
+                en: "어떤 도구를 쓸지 고민될 때",
                 to: "/ai-tools-guide",
               },
               {
                 title: "프롬프트 라이브러리",
-                en: "BETTER QUESTIONS, BETTER ANSWERS",
+                en: "좋은 질문을 만드는 데 도움이 되는 예시",
                 to: "/prompt-library",
               },
-              { title: "전체 서비스", en: "EXPLORE KAEC", to: "/services" },
+              { title: "전체 서비스", en: "센터의 서비스 한눈에 보기", to: "/services" },
             ].map((item) => (
               <Link key={item.to} to={item.to}>
                 <span>
@@ -667,7 +655,7 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
         </section>
         <section className="kaec-faq kaec-wrap">
           <div>
-            <p className="kaec-eyebrow">A FEW GOOD QUESTIONS</p>
+            <p className="kaec-eyebrow">자주 묻는 질문</p>
             <h2>
               궁금한 점이
               <br />
@@ -689,20 +677,18 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
         <section id="enrollment" className="kaec-contact">
           <div className="kaec-wrap">
             <div className="kaec-contact-top">
-              <p className="kaec-eyebrow">LET’S TALK ABOUT YOUR NEXT.</p>
+              <p className="kaec-eyebrow">교육 상담 · 문의</p>
               <ArrowDownRight
                 className="kaec-contact-arrow"
                 aria-hidden="true"
               />
               <h2>
-                당신의 다음 가능성,
-                <br />
-                함께 찾아볼까요?
+                어떤 교육이 필요하신가요?
+                <br />편하게 문의해 주세요.
               </h2>
               <p>
-                개인의 첫 시작부터 조직의 새로운 도전까지.
-                <br />
-                지금 필요한 AI 교육을 함께 고민합니다.
+                교육 대상과 배우고 싶은 내용을 알려주세요.
+                <br />일정과 목적에 맞는 과정을 안내해 드립니다.
               </p>
             </div>
             <div className="kaec-contact-channels">

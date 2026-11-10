@@ -114,19 +114,19 @@ export default function ServicesHub() {
         <section className="kaec-directory-hero">
           <div className="container-kaec">
             <p className="kaec-directory-eyebrow">
-              <span /> THE KAEC COLLECTION
+              <span /> 서비스 안내
             </p>
             <div className="kaec-directory-heading">
               <h1>
-                배움에서 실행까지.
+                필요한 AI 서비스를
                 <br />
-                <span>필요한 모든 연결.</span>
+                <span>한곳에서 찾아보세요.</span>
               </h1>
               <div className="kaec-directory-intro">
                 <p>
-                  새로운 도구를 발견하고, 지식을 쌓고,
+                  학습 자료부터 AI 도구, 교육 상담까지.
                   <br />
-                  당신의 일에 AI를 더해보세요.
+                  지금 필요한 서비스를 골라 이용해 보세요.
                 </p>
                 <a href="#service-collection">
                   전체 서비스 살펴보기 <ArrowDown size={16} />
@@ -264,9 +264,9 @@ export default function ServicesHub() {
           )}
           <aside className="kaec-directory-help">
             <div>
-              <span>LET’S FIND YOUR NEXT STEP</span>
+              <span>교육 상담</span>
               <h2>어디서부터 시작할지 고민되시나요?</h2>
-              <p>당신에게 맞는 교육 방향을 함께 찾아드립니다.</p>
+              <p>배우고 싶은 내용을 알려주시면 맞는 과정을 안내해 드립니다.</p>
             </div>
             <Link to="/#enrollment">
               교육 상담하기 <ArrowUpRight size={20} />

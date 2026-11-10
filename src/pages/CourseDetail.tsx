@@ -108,7 +108,7 @@ const CourseDetail = () => {
           </div>
           <div className="container-kaec relative text-center max-w-3xl mx-auto">
             <p className="kaec-course-eyebrow">
-              KAEC PROGRAMS / LEARNING THAT MATTERS
+              한국AI에듀센터 교육 과정
             </p>
             <Badge className="bg-primary/10 text-primary border-primary/30 mb-6 text-sm px-4 py-1.5">
               모집중
@@ -198,8 +198,8 @@ const CourseDetail = () => {
           <section className="py-16 md:py-20 bg-background">
             <div className="container-kaec">
               <div className="text-center mb-12">
-                <p className="text-xs font-bold text-primary tracking-[0.12em] uppercase mb-2">
-                  Core Features
+                <p className="text-xs font-bold text-primary mb-2">
+                  이 과정에서 배우는 것
                 </p>
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                   과정 핵심 특징
@@ -245,8 +245,8 @@ const CourseDetail = () => {
           <section id="curriculum" className="py-16 md:py-20 bg-muted/30">
             <div className="container-kaec">
               <div className="text-center mb-12">
-                <p className="text-xs font-bold text-primary tracking-[0.12em] uppercase mb-2">
-                  Curriculum
+                <p className="text-xs font-bold text-primary mb-2">
+                  교육 내용
                 </p>
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                   상세 커리큘럼

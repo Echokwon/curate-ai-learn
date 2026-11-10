@@ -1,6 +1,8 @@
 /* KAEC editorial identity. Legacy routes inherit accessible, light-only tokens. */
 :root,
 .dark {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
   --background: 50 23% 95%;
   --foreground: 158 14% 11%;
   --card: 48 25% 98%;
@@ -42,6 +44,10 @@ html {
 body {
   background: #f5f4ef;
   color: #18201d;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: -0.015em;
 }
 ::selection {
   background: #d8ee84;

@@ -118,7 +118,7 @@ export default function NewsDetail() {
             <header className="kaec-news-detail-header">
               <p className="kaec-directory-eyebrow">
                 <span />
-                {isCeoColumn ? "CEO COLUMN" : "KAEC INSIGHT"}
+                {isCeoColumn ? "CEO 칼럼" : "한국AI에듀센터 뉴스"}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 <Badge variant="outline">{topicLabels[news.topic]}</Badge>
@@ -134,7 +134,7 @@ export default function NewsDetail() {
                 {news.title}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <div className="kaec-news-detail-meta flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
                   <span>

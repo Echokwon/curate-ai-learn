@@ -14,7 +14,12 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'Noto Sans KR'", "'Inter'", "sans-serif"],
+        sans: ["var(--font-sans)"],
+      },
+      fontSize: {
+        xs: ["0.8125rem", { lineHeight: "1.6" }],
+        sm: ["0.9375rem", { lineHeight: "1.65" }],
+        base: ["1.0625rem", { lineHeight: "1.7" }],
       },
       colors: {
         border: "hsl(var(--border))",

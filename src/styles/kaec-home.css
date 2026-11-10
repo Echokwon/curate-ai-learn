@@ -4,6 +4,9 @@
   --kaec-lime: #d8ee84;
   --kaec-line: #cfd3c7;
   color: var(--kaec-ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.75;
   background: var(--kaec-paper);
   overflow: clip;
 }
@@ -24,10 +27,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: Inter, sans-serif;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.115em;
+  letter-spacing: 0.01em;
   line-height: 1.6;
   margin: 0 0 24px;
 }
@@ -57,9 +60,9 @@
   margin-bottom: 33px;
 }
 .kaec-hero h1 {
-  font-size: clamp(36px, 4.1vw, 61px);
+  font-size: clamp(38px, 4.1vw, 60px);
   font-weight: 600;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.03em;
   line-height: 1.3;
   margin: 0;
   word-break: keep-all;
@@ -83,7 +86,7 @@
 .kaec-hero-description {
   margin-top: 26px;
   color: #636b62;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.95;
   letter-spacing: -0.035em;
   word-break: keep-all;
@@ -105,7 +108,7 @@
   gap: 34px;
   min-height: 52px;
   padding: 15px 20px;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.025em;
   transition:
@@ -132,7 +135,7 @@
   justify-content: space-between;
   gap: 18px;
   color: #18201d;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   padding-block: 9px;
@@ -154,9 +157,9 @@
   justify-content: space-between;
   gap: 18px;
   color: #737b71;
-  font-family: Inter, sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.01em;
 }
 .kaec-hero-footnote a {
   display: flex;
@@ -194,10 +197,10 @@
   right: 26px;
   display: flex;
   justify-content: space-between;
-  font-family: Inter, sans-serif;
-  font-size: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   line-height: 1.5;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: #dbe3c8;
 }
 .kaec-art-top {
@@ -211,7 +214,7 @@
 }
 .kaec-art-bottom {
   bottom: 23px;
-  font-size: 7px;
+  font-size: 13px;
 }
 .kaec-orbit-art {
   width: 108%;
@@ -247,7 +250,7 @@
   gap: 30px;
 }
 .kaec-belief-strip .kaec-wrap > span {
-  font-size: 12px;
+  font-size: 17px;
   color: #636b62;
   letter-spacing: -0.025em;
 }
@@ -255,10 +258,10 @@
   display: flex;
   gap: 27px;
   align-items: center;
-  font-family: Inter, sans-serif;
-  font-size: 9px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.01em;
 }
 .kaec-belief-strip p span {
   font-size: 21px;
@@ -273,7 +276,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 48px;
+  gap: 36px;
   margin-bottom: 50px;
 }
 .kaec-section-heading .kaec-eyebrow {
@@ -284,13 +287,13 @@
 .kaec-faq h2 {
   font-size: clamp(31px, 3.2vw, 44px);
   line-height: 1.35;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.03em;
   font-weight: 500;
   margin: 0;
   word-break: keep-all;
 }
 .kaec-section-description {
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.9;
   color: #666f63;
   letter-spacing: -0.025em;
@@ -331,29 +334,31 @@
 .kaec-program-number {
   align-self: flex-start;
   margin-top: 5px;
-  font-family: Inter, sans-serif;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: #727b6c;
 }
 .kaec-program-option > span:nth-child(2) {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
 }
 .kaec-program-option small {
-  font-family: Inter, sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.01em;
   color: #6f786a;
 }
 .kaec-program-option strong {
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1.4;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   font-weight: 500;
+  word-break: keep-all;
 }
 .kaec-program-audience {
-  font-size: 11px;
+  font-size: 14px;
   color: #747b71;
 }
 .kaec-program-option > svg {
@@ -388,14 +393,14 @@
   z-index: 1;
   top: 44px;
   left: 37px;
-  font-family: Inter, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
-  letter-spacing: -0.085em;
-  font-size: clamp(56px, 7vw, 104px);
+  letter-spacing: -0.03em;
+  font-size: clamp(34px, 3.3vw, 48px);
   line-height: 1;
 }
 .kaec-program-3 .kaec-program-word {
-  font-size: clamp(44px, 5vw, 75px);
+  font-size: clamp(34px, 3.3vw, 48px);
 }
 .kaec-program-graphic {
   position: absolute;
@@ -432,10 +437,10 @@
 }
 .kaec-program-details > p {
   max-width: 330px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.6;
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   word-break: keep-all;
 }
 .kaec-program-details ul {
@@ -449,8 +454,12 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 11px;
+  font-size: 17px;
   color: #3e5133;
+  line-height: 1.65;
+}
+.kaec-program-details li > svg {
+  flex-shrink: 0;
 }
 .kaec-program-details .kaec-button {
   min-height: 48px;
@@ -481,7 +490,7 @@
 .kaec-philosophy .kaec-eyebrow > span {
   display: inline-block;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 17px;
   color: #737d68;
   letter-spacing: -0.02em;
   margin-top: 12px;
@@ -490,7 +499,7 @@
   font-size: clamp(26px, 2.6vw, 36px);
   line-height: 1.5;
   font-weight: 500;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.03em;
   word-break: keep-all;
 }
 .kaec-philosophy h2 span {
@@ -507,19 +516,19 @@
   padding-top: 18px;
 }
 .kaec-approach-steps article > span {
-  font-family: Inter, sans-serif;
-  font-size: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: #6d775e;
   letter-spacing: 0.025em;
 }
 .kaec-approach-steps h3 {
-  font-size: 17px;
+  font-size: 21px;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   margin-top: 17px;
 }
 .kaec-approach-steps p {
-  font-size: 11px;
+  font-size: 17px;
   line-height: 1.9;
   color: #6a745f;
   margin-top: 10px;
@@ -554,9 +563,9 @@
   transform: scale(1.035);
 }
 .kaec-record-photo > span:not(.kaec-photo-label) {
-  font-family: Inter, sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  letter-spacing: 0.01em;
   color: #647556;
 }
 .kaec-photo-label {
@@ -565,32 +574,32 @@
   bottom: 16px;
   background: #f5f4ef;
   color: #18201d;
-  font-family: Inter, sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.01em;
   padding: 8px 11px;
 }
 .kaec-record-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 9px;
+  font-size: 14px;
   color: #747c6e;
   margin-top: 22px;
 }
 .kaec-record-meta time {
-  font-family: Inter, sans-serif;
+  font-family: var(--font-sans);
 }
 .kaec-record h3 {
   font-size: 23px;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   font-weight: 500;
   line-height: 1.45;
   margin-top: 10px;
 }
 .kaec-record > p {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 18px;
   line-height: 1.8;
   color: #6b7366;
   display: -webkit-box;
@@ -603,7 +612,7 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 15px;
-  font-size: 10px;
+  font-size: 14px;
   color: #66755c;
 }
 .kaec-insights {
@@ -631,16 +640,16 @@
   min-height: 26px;
 }
 .kaec-editorial-label > span {
-  font-family: Inter, sans-serif;
-  font-size: 9px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.01em;
 }
 .kaec-editorial-label > a {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: 14px;
   color: #647159;
 }
 .kaec-editorial-quote {
@@ -656,7 +665,7 @@
   font-size: clamp(23px, 2.25vw, 32px);
   line-height: 1.5;
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   word-break: keep-all;
 }
 .kaec-feature-title:hover {
@@ -676,11 +685,11 @@
   flex-direction: column;
   gap: 8px;
   color: #66765a;
-  font-size: 10px;
+  font-size: 15px;
 }
 .kaec-feature-bottom time {
-  font-family: Inter, sans-serif;
-  font-size: 9px;
+  font-family: var(--font-sans);
+  font-size: 14px;
 }
 .kaec-circle-link {
   display: flex;
@@ -709,26 +718,26 @@
   border-bottom: 1px solid #cdd2c3;
 }
 .kaec-news-index {
-  font-family: Inter, sans-serif;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   color: #7c8673;
   padding-top: 2px;
 }
 .kaec-news-row time {
-  font-family: Inter, sans-serif;
-  font-size: 9px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   color: #7c8673;
 }
 .kaec-news-row h3 {
   margin-top: 8px;
-  font-size: 17px;
+  font-size: 21px;
   font-weight: 500;
   line-height: 1.6;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   word-break: keep-all;
 }
 .kaec-news-row p {
-  font-size: 11px;
+  font-size: 17px;
   color: #727b69;
   line-height: 1.8;
   margin-top: 8px;
@@ -764,7 +773,7 @@
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  font-size: 15px;
+  font-size: 20px;
   line-height: 1.5;
   font-weight: 500;
   margin-top: 18px;
@@ -801,15 +810,15 @@
   gap: 10px;
 }
 .kaec-explore-links small {
-  font-family: Inter, sans-serif;
-  font-size: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   color: #75816c;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.01em;
 }
 .kaec-explore-links strong {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
 }
 .kaec-faq {
   padding-top: 45px;
@@ -829,7 +838,7 @@
   cursor: pointer;
   padding: 24px 0;
   list-style: none;
-  font-size: 14px;
+  font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.65;
@@ -847,7 +856,7 @@
 }
 .kaec-faq-list details > p {
   padding: 0 34px 25px 0;
-  font-size: 12px;
+  font-size: 18px;
   line-height: 1.9;
   color: #66735c;
   word-break: keep-all;
@@ -863,11 +872,11 @@
   font-size: clamp(40px, 4.7vw, 66px);
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.03em;
 }
 .kaec-contact-top > p:last-child {
   margin-top: 26px;
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.9;
   color: #526838;
   letter-spacing: -0.03em;
@@ -910,14 +919,15 @@
   gap: 14px;
 }
 .kaec-contact-channels span {
-  font-size: 10px;
+  font-size: 15px;
   color: #536c35;
 }
 .kaec-contact-channels strong {
-  font-family: Inter, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(20px, 2.2vw, 31px);
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
 }
 .kaec-contact-channels a:hover strong {
   text-decoration: underline;
@@ -927,7 +937,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 14px;
   flex: 0 0 auto;
   padding: 10px 0 10px 6px;
   color: #526838;
@@ -936,7 +946,7 @@
   color: #18201d;
 }
 .kaec-contact-note {
-  font-size: 10px;
+  font-size: 14px;
   color: #536c35;
   margin-top: 22px;
   line-height: 1.8;
@@ -945,7 +955,7 @@
   padding-block: 42px;
   border-block: 1px solid #ccd2c2;
   color: #68765f;
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.8;
 }
 .kaec-loading-block {
@@ -966,7 +976,7 @@
     gap: 18px;
   }
   .kaec-hero-footnote {
-    font-size: 7px;
+    font-size: 13px;
   }
   .kaec-sculpture {
     min-height: 450px;
@@ -981,7 +991,7 @@
     gap: 18px;
   }
   .kaec-program-option strong {
-    font-size: 19px;
+    font-size: 24px;
   }
   .kaec-philosophy-grid {
     grid-template-columns: 0.4fr 1fr;
@@ -1012,11 +1022,11 @@
     padding-top: 14px;
   }
   .kaec-hero .kaec-eyebrow {
-    font-size: 8px;
+    font-size: 14px;
     margin-bottom: 23px;
   }
   .kaec-hero-description {
-    font-size: 12px;
+    font-size: 18px;
   }
   .kaec-mobile-break {
     display: block;
@@ -1051,14 +1061,14 @@
     font-size: 34px;
   }
   .kaec-section-description {
-    font-size: 11px;
+    font-size: 17px;
   }
   .kaec-program-option {
     min-height: 128px;
     gap: 13px;
   }
   .kaec-program-option strong {
-    font-size: 17px;
+    font-size: 24px;
   }
   .kaec-program-option > svg {
     width: 20px;
@@ -1071,18 +1081,18 @@
     padding: 26px;
   }
   .kaec-program-word {
-    font-size: 69px;
+    font-size: clamp(34px, 3.3vw, 48px);
     left: 24px;
   }
   .kaec-program-3 .kaec-program-word {
-    font-size: 48px;
+    font-size: clamp(34px, 3.3vw, 48px);
   }
   .kaec-program-details > p {
-    font-size: 18px;
+    font-size: 22px;
   }
   .kaec-program-details .kaec-button {
     gap: 20px;
-    font-size: 11px;
+    font-size: 16px;
     padding-inline: 15px;
   }
   .kaec-philosophy-grid {
@@ -1128,7 +1138,7 @@
     font-size: 29px;
   }
   .kaec-explore-links strong {
-    font-size: 20px;
+    font-size: 24px;
   }
   .kaec-contact-channels {
     grid-template-columns: 1fr;
@@ -1136,6 +1146,7 @@
   }
   .kaec-contact-channels > div {
     border-top: 0;
+    flex-wrap: wrap;
   }
   .kaec-contact-channels strong {
     font-size: 29px;
@@ -1152,16 +1163,16 @@
     padding-top: 0;
   }
   .kaec-hero h1 {
-    font-size: clamp(30px, 8.7vw, 48px);
+    font-size: clamp(34px, 9.2vw, 48px);
     line-height: 1.35;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.03em;
   }
   .kaec-hero .kaec-eyebrow {
-    font-size: 9px;
+    font-size: 14px;
     margin-bottom: 23px;
   }
   .kaec-hero-description {
-    font-size: 13px;
+    font-size: 17px;
     margin-top: 20px;
   }
   .kaec-hero-actions {
@@ -1174,10 +1185,10 @@
     min-height: 49px;
     padding: 14px;
     gap: 15px;
-    font-size: 11px;
+    font-size: 16px;
   }
   .kaec-hero-actions .kaec-text-link {
-    font-size: 10px;
+    font-size: 16px;
     gap: 9px;
   }
   .kaec-hero-footnote {
@@ -1185,7 +1196,7 @@
     padding-top: 30px;
   }
   .kaec-hero-footnote > span {
-    display: inline;
+    display: none;
   }
   .kaec-sculpture {
     min-height: 0;
@@ -1206,13 +1217,14 @@
     gap: 11px;
   }
   .kaec-belief-strip .kaec-wrap > span {
-    font-size: 11px;
+    font-size: 17px;
   }
   .kaec-belief-strip p {
-    font-size: 6px;
+    font-size: 14px;
     gap: 10px;
     letter-spacing: 0;
-    white-space: nowrap;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .kaec-belief-strip p span {
     font-size: 16px;
@@ -1236,7 +1248,7 @@
     margin-bottom: 17px;
   }
   .kaec-section-description {
-    font-size: 12px;
+    font-size: 17px;
   }
   .kaec-program-browser {
     grid-template-columns: 1fr;
@@ -1248,7 +1260,7 @@
     gap: 19px;
   }
   .kaec-program-option strong {
-    font-size: 20px;
+    font-size: 22px;
   }
   .kaec-program-option > span:nth-child(2) {
     gap: 5px;
@@ -1257,22 +1269,22 @@
     padding-left: 16px;
   }
   .kaec-program-panel {
-    min-height: 465px;
-    padding: 29px;
+    min-height: 540px;
+    padding: 125px 26px 29px;
   }
   .kaec-program-word {
-    font-size: 87px;
+    font-size: clamp(34px, 3.3vw, 48px);
     left: 27px;
     top: 37px;
   }
   .kaec-program-3 .kaec-program-word {
-    font-size: 58px;
+    font-size: clamp(34px, 3.3vw, 48px);
   }
   .kaec-program-details > p {
-    font-size: 20px;
+    font-size: 22px;
   }
   .kaec-program-details li {
-    font-size: 11px;
+    font-size: 17px;
   }
   .kaec-program-graphic {
     top: -90px;
@@ -1301,7 +1313,7 @@
   }
   .kaec-approach-steps article {
     display: grid;
-    grid-template-columns: 1fr 1.3fr;
+    grid-template-columns: 1fr;
     gap: 6px 15px;
     padding-top: 18px;
   }
@@ -1310,11 +1322,11 @@
   }
   .kaec-approach-steps h3 {
     margin-top: 7px;
-    font-size: 18px;
+    font-size: 21px;
   }
   .kaec-approach-steps p {
     margin-top: 6px;
-    font-size: 11px;
+    font-size: 17px;
   }
   .kaec-record-grid {
     grid-template-columns: 1fr;
@@ -1352,7 +1364,7 @@
     padding-block: 23px;
   }
   .kaec-news-row h3 {
-    font-size: 16px;
+    font-size: 21px;
   }
   .kaec-news-row p {
     -webkit-line-clamp: 2;
@@ -1375,27 +1387,27 @@
     padding-block: 22px;
   }
   .kaec-faq-list summary {
-    font-size: 13px;
+    font-size: 19px;
     padding-block: 21px;
     gap: 15px;
   }
   .kaec-faq-list details > p {
-    font-size: 12px;
+    font-size: 17px;
     padding-right: 15px;
   }
   .kaec-contact {
     padding: 57px 0 29px;
   }
   .kaec-contact-top h2 {
-    font-size: 37px;
-    letter-spacing: -0.065em;
+    font-size: clamp(29px, 7.1vw, 37px);
+    letter-spacing: -0.03em;
   }
   .kaec-contact-top > .kaec-eyebrow {
-    font-size: 8px;
+    font-size: 14px;
     margin-bottom: 24px;
   }
   .kaec-contact-top > p:last-child {
-    font-size: 12px;
+    font-size: 17px;
     margin-top: 23px;
   }
   .kaec-contact-arrow {
@@ -1423,7 +1435,7 @@
     gap: 12px;
   }
   .kaec-copy {
-    font-size: 9px;
+    font-size: 14px;
     gap: 5px;
     padding-left: 0;
   }
@@ -1431,7 +1443,7 @@
     width: 13px;
   }
   .kaec-contact-note {
-    font-size: 9px;
+    font-size: 14px;
   }
 }
 @media (max-width: 370px) {
@@ -1440,27 +1452,27 @@
   }
   .kaec-hero-actions .kaec-button {
     gap: 11px;
-    font-size: 10px;
+    font-size: 16px;
     padding-inline: 12px;
   }
   .kaec-hero-actions .kaec-text-link {
-    font-size: 9px;
+    font-size: 16px;
     gap: 6px;
   }
   .kaec-hero-footnote > span {
-    font-size: 6px;
+    font-size: 13px;
   }
   .kaec-hero-footnote a {
-    font-size: 6px;
+    font-size: 13px;
   }
   .kaec-program-word {
-    font-size: 74px;
+    font-size: clamp(34px, 3.3vw, 48px);
   }
   .kaec-program-3 .kaec-program-word {
-    font-size: 49px;
+    font-size: clamp(34px, 3.3vw, 48px);
   }
   .kaec-contact-top h2 {
-    font-size: 32px;
+    font-size: 29px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

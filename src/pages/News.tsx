@@ -37,7 +37,7 @@ const ITEMS_PER_PAGE = 6;
 const FacebookPostEmbed = ({ url, title }: { url: string; title: string }) => (
   <article className="kaec-news-embed">
     <header className="kaec-news-embed-header">
-      <p>CEO COLUMN · ORIGINAL</p>
+      <p>CEO 칼럼 · 페이스북 원문</p>
       <h2>{title}</h2>
       <a href={url} target="_blank" rel="noopener noreferrer">
         Facebook에서 원문 읽기 <ArrowUpRight size={13} />
@@ -88,7 +88,7 @@ const EditorialNewsCard = ({ news }: { news: NewsItem }) => (
       <p>{news.summary}</p>
       {news.kaec_comment_importance && (
         <div className="kaec-news-story-comment">
-          <span>KAEC VIEW</span>
+          <span>센터의 생각</span>
           <p>{news.kaec_comment_importance}</p>
         </div>
       )}
@@ -227,19 +227,19 @@ export default function News() {
           <section className="kaec-directory-hero">
             <div className="container-kaec">
               <p className="kaec-directory-eyebrow">
-                <span /> INSIGHTS & PERSPECTIVES
+                <span /> AI 뉴스 · 칼럼
               </p>
               <div className="kaec-directory-heading">
                 <h1>
-                  AI의 변화,
+                  AI 뉴스와 칼럼,
                   <br />
-                  <span>우리의 다음 생각.</span>
+                  <span>알기 쉽게 모았습니다.</span>
                 </h1>
                 <div className="kaec-directory-intro">
                   <p>
-                    쏟아지는 정보 속, 놓치지 말아야 할 이야기.
+                    알아두면 좋은 AI 소식과 현장의 이야기를
                     <br />
-                    AI 뉴스와 CEO 칼럼에서 관점을 넓혀보세요.
+                    한국AI에듀센터의 관점으로 전합니다.
                   </p>
                   <a href="#news-collection">
                     인사이트 살펴보기 <ArrowDown size={16} />
