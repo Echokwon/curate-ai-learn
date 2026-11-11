@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --config rqi/vite.config.ts",
+    "build:rqi": "vite build --config rqi/vite.config.ts",
+    "dev:rqi": "vite --config rqi/vite.config.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"
