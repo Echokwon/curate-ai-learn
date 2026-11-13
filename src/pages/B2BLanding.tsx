@@ -8,7 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { CountdownBar } from "@/components/b2b/CountdownBar";
-import heroImg from "@/assets/b2b-hero.png";
+import heroImg from "@/assets/optimized/b2b-hero.webp";
 
 const TAGS = ["#기업교육", "#임원과정", "#실무AI", "#보고서", "#기획서", "#마케팅"];
 
@@ -116,6 +116,7 @@ export default function B2BLanding() {
             <div className="absolute inset-0 rounded-3xl bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.15),transparent_70%)]" />
             <img
               src={heroImg}
+              decoding="async"
               alt="AI 기업교육 일러스트"
               width={1024}
               height={1024}

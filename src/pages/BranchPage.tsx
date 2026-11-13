@@ -16,6 +16,7 @@ import { useVisibleEducationRecords } from "@/hooks/useRecords";
 import { useVisibleInfographics } from "@/hooks/useInfographics";
 import { supabase } from "@/integrations/supabase/client";
 import type { NewsItem } from "@/data/dummyNews";
+import { contentImage } from "@/lib/contentImages";
 import "@/styles/kaec-home.css";
 
 const programs = [
@@ -465,9 +466,10 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
                   <div className="kaec-record-photo">
                     {record.thumbnail_url ? (
                       <img
-                        src={record.thumbnail_url}
+                        src={contentImage(record.thumbnail_url)}
                         alt={record.title.trim()}
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <span>한국AI에듀센터 교육 현장</span>

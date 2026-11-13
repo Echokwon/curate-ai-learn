@@ -15,11 +15,12 @@ export interface LiveSettings {
   updated_at: string;
 }
 
-export const useLiveSettings = () => {
+export const useLiveSettings = (enabled = true) => {
   const queryClient = useQueryClient();
 
   const query = useQuery({
     queryKey: ["live_settings"],
+    enabled,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("live_settings" as never)
@@ -37,6 +38,7 @@ export const useLiveSettings = () => {
   });
 
   useEffect(() => {
+    if (!enabled) return;
     const channel = supabase
       .channel("live_settings_changes")
       .on(
@@ -51,7 +53,7 @@ export const useLiveSettings = () => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [queryClient]);
+  }, [queryClient, enabled]);
 
   return query;
 };

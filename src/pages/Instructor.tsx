@@ -21,8 +21,8 @@ import {
   Database,
   Bot,
 } from "lucide-react";
-import instructorPhoto from "@/assets/instructor-kwon-jaejin.jpg";
-import minguPhoto from "@/assets/instructor-mingu.png";
+import instructorPhoto from "@/assets/optimized/instructor-kwon-jaejin.webp";
+import minguPhoto from "@/assets/optimized/instructor-mingu.webp";
 
 type ProfileKey = "jaejin" | "mingu";
 
@@ -252,6 +252,9 @@ const Instructor = () => {
                 <div className="relative w-72 md:w-80 rounded-2xl overflow-hidden ring-4 ring-primary/30 shadow-2xl bg-white">
                   <img
                     src={instructorPhoto}
+                    width={728}
+                    height={972}
+                    decoding="async"
                     alt="권재진 대표"
                     className="w-full h-auto object-contain"
                   />
@@ -260,6 +263,9 @@ const Instructor = () => {
                 <div className="relative w-72 md:w-80 aspect-[728/972] rounded-2xl overflow-hidden ring-4 ring-primary/30 shadow-2xl bg-white">
                   <img
                     src={minguPhoto}
+                    width={1023}
+                    height={1537}
+                    decoding="async"
                     alt="권민구 전임 연구원"
                     className="w-full h-full object-cover object-[center_15%]"
                   />

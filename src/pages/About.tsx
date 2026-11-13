@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import missionVisionImage from "@/assets/kaec-mission-vision-new.png";
-import ceoPhoto from "@/assets/ceo-photo.jpg";
-import organizationChart from "@/assets/organization-chart.png";
+import missionVisionImage from "@/assets/optimized/kaec-mission-vision.webp";
+import ceoPhoto from "@/assets/optimized/ceo-photo.webp";
+import organizationChart from "@/assets/optimized/organization-chart.webp";
 
 const About = () => {
   const [isEnglish, setIsEnglish] = useState(false);
@@ -33,6 +33,9 @@ const About = () => {
             <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
               <img
                 src={missionVisionImage}
+                width={1920}
+                height={1080}
+                decoding="async"
                 alt="울산AI Mission, Vision, Core Values"
                 className="w-full h-auto object-contain"
               />
@@ -85,6 +88,10 @@ const About = () => {
                 <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card max-w-[280px] mx-auto lg:mx-0">
                   <img
                     src={ceoPhoto}
+                    width={640}
+                    height={960}
+                    loading="lazy"
+                    decoding="async"
                     alt="대표이사 권재진"
                     className="w-full h-auto object-cover"
                   />
@@ -178,6 +185,10 @@ const About = () => {
             <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-card">
               <img
                 src={organizationChart}
+                width={1920}
+                height={1071}
+                loading="lazy"
+                decoding="async"
                 alt="울산AI 조직도"
                 className="w-full h-auto object-contain"
               />

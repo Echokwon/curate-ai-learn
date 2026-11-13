@@ -1,0 +1,21 @@
+name = "kaec-rqi-inquiries"
+main = "worker.js"
+compatibility_date = "2026-11-13"
+workers_dev = false
+preview_urls = false
+
+[vars]
+# Enable only after the migration, domain and both destinations are verified.
+SUBMISSIONS_ENABLED = "true"
+
+[[d1_databases]]
+binding = "KAEC_CONTENT"
+database_name = "kaec-content"
+database_id = "ed6ad406-459c-47e3-8978-9f1d5e39cb21"
+
+[[send_email]]
+name = "NOTIFY"
+allowed_destination_addresses = ["jjk2469@naver.com", "kmg98a@gmail.com"]
+
+[triggers]
+crons = ["*/5 * * * *"]

@@ -35,7 +35,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto w-full max-w-6xl px-5 py-4 text-xs leading-relaxed text-muted">
-          문의 초안은 이 브라우저에만 저장됩니다. 연구소 서버로 전송되지 않습니다.
+          온라인 문의는 접수 완료 화면에서 접수번호를 확인해 주세요. 임시저장한 초안은 연구소로 전송되지 않습니다.
         </p>
       </div>
     </footer>

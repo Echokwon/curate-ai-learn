@@ -136,3 +136,30 @@
     scroll-behavior: auto;
   }
 }
+
+.rqi-inquiry-availability,
+.rqi-inquiry-pending,
+.rqi-inquiry-notice,
+.rqi-inquiry-error {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-cream);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.rqi-inquiry-error { color: var(--color-seal); }
+.rqi-inquiry-availability a { text-decoration: underline; text-underline-offset: 3px; }
+.rqi-inquiry-pending button { min-height: 44px; color: var(--color-seal); font-weight: 500; }
+.rqi-inquiry-fields { min-width: 0; }
+.rqi-site button:disabled { cursor: not-allowed; opacity: 0.55; }
+.rqi-receipt-id { display: block; margin-top: 0.4rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rqi-consent-box { padding: 1.25rem; border: 1px solid var(--color-line); background: var(--color-card); }
+.rqi-consent-label { display: flex; align-items: flex-start; gap: 0.75rem; margin-top: 1rem; padding-block: 0.5rem; font-size: 0.875rem; line-height: 1.7; cursor: pointer; }
+.rqi-consent-label input { appearance: auto; width: 1.125rem; height: 1.125rem; flex: 0 0 auto; margin-top: 0.25rem; accent-color: var(--color-seal); }
+.rqi-honeypot { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.rqi-inquiry-email { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; color: var(--color-seal); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; }
+.rqi-draft-actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; color: var(--color-seal); font-size: 0.875rem; }
+.rqi-draft-actions button, .rqi-draft-copy { min-height: 44px; }
+.rqi-draft-copy { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem; color: var(--color-seal); font-size: 0.875rem; }

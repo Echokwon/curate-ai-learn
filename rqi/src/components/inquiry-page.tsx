@@ -12,8 +12,8 @@ export function InquiryPage({ topic }: { topic: TopicId }) {
             다음 자리를 질문으로 잡아 주십시오
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            강의, 연수, 공론 설계, 콘텐츠 협업. 남기신 내용은 이 기기의 초안으로만 보관됩니다. 운영 메일함이
-            연결되기 전의 사업 초안함입니다.
+            강의, 연수, 공론 설계, 콘텐츠 협업. 함께하고 싶은 내용을 알려주세요.
+            문의를 접수하면 연구소 담당자가 확인하고 이메일로 답변드립니다.
           </p>
         </Container>
       </section>

@@ -13,7 +13,7 @@ const todayKey = () => {
 
 export const LiveNotificationDialog = () => {
   const { isAuthenticated } = useAuth();
-  const { data: live } = useLiveSettings();
+  const { data: live } = useLiveSettings(isAuthenticated);
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);

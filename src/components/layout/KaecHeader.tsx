@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import kaecLogo from "@/assets/kaec-logo.png";
+import kaecLogo from "@/assets/optimized/kaec-logo.webp";
 import "./kaec-shell.css";
 
 const navigation = [
@@ -90,6 +90,7 @@ export const KaecHeader = () => {
             className="kaec-brand-image"
             width="58"
             height="58"
+            decoding="async"
           />
           <span className="kaec-brand-copy">
             <strong>

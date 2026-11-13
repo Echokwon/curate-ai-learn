@@ -2,6 +2,13 @@ name = "kaec-official"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-10-13"
 
+[[services]]
+binding = "RQI_INQUIRIES"
+service = "kaec-rqi-inquiries"
+
+[env.preview]
+services = []
+
 [[d1_databases]]
 binding = "KAEC_CONTENT"
 database_name = "kaec-content"

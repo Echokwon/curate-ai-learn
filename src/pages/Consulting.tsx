@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { contentImage } from "@/lib/contentImages";
 import {
   GraduationCap,
   Users,
@@ -241,7 +242,9 @@ const Consulting = () => {
                 >
                   <div className="aspect-video relative overflow-hidden bg-muted">
                     <img
-                      src={record.thumbnail_url || "/placeholder.svg"}
+                      src={contentImage(record.thumbnail_url)}
+                      loading="lazy"
+                      decoding="async"
                       alt={record.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -303,7 +306,9 @@ const Consulting = () => {
                 >
                   <div className="aspect-video relative overflow-hidden bg-muted">
                     <img
-                      src={record.thumbnail_url || "/placeholder.svg"}
+                      src={contentImage(record.thumbnail_url)}
+                      loading="lazy"
+                      decoding="async"
                       alt={record.content}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />

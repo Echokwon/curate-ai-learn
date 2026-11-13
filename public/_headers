@@ -1,0 +1,6 @@
+# Vite filenames include a content hash. Reuse unchanged files across visits.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/rqi/assets/*
+  Cache-Control: public, max-age=31536000, immutable
