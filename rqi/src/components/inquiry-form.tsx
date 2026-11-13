@@ -161,7 +161,7 @@ export function InquiryForm({ initialTopic }: { initialTopic: TopicId }) {
                 <>온라인 접수를 준비 중입니다. <a href="mailto:jjk2469@naver.com">이메일로 문의해 주세요.</a> 작성한 내용은 임시저장할 수 있습니다.</>
               )}
             </div>
-            {pending ? <div className="rqi-inquiry-pending">
+            {pending && !submitting ? <div className="rqi-inquiry-pending">
               <p>접수 결과를 확인하지 못한 이전 전송 내용이 있습니다. 불러온 뒤 다시 접수하면 같은 접수번호로 확인합니다.</p>
               <button type="button" disabled={submitting} onClick={() => restore(pending.payload)}>이전 전송 내용 불러오기</button>
             </div> : null}
