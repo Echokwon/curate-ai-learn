@@ -40,6 +40,16 @@ export const Footer = () => (
           <p>교육 · 기업 워크숍 · AI 컨설팅</p>
         </div>
       </div>
+      <nav className="kaec-footer-related" aria-label="관련 사이트">
+        <span className="kaec-footer-eyebrow">관련 사이트</span>
+        <a href="/rqi/">
+          <span>
+            <strong>바른질문연구소</strong>
+            <small>비판적 사고와 시민교육</small>
+          </span>
+          <ArrowUpRight size={20} aria-hidden="true" />
+        </a>
+      </nav>
       <div className="kaec-footer-wordmark" aria-hidden="true">
         KAEC<span>↗</span>
       </div>

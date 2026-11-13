@@ -1,0 +1,138 @@
+/* Keep Korean words intact without letting long URLs or draft text overflow. */
+.rqi-site {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.rqi-site :where(h1, h2, h3, p, li, dt, dd, label, a, button, span) {
+  word-break: keep-all;
+}
+
+.rqi-site :where(h1, h2, h3) {
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.rqi-site :where(.grid, .flex) > * {
+  min-width: 0;
+}
+
+.rqi-site :where(input, textarea, select) {
+  max-width: 100%;
+  font-size: 1rem;
+}
+
+.rqi-site pre {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.rqi-hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.4;
+}
+
+.rqi-hero-title > span {
+  display: block;
+}
+
+.rqi-brand {
+  flex-shrink: 0;
+}
+
+.rqi-brand-name,
+.rqi-footer-name {
+  white-space: nowrap;
+}
+
+.rqi-menu-toggle {
+  flex-shrink: 0;
+}
+
+.rqi-intro-labels {
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.rqi-related-sites {
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-cream);
+  font-size: 0.8125rem;
+}
+
+.rqi-related-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 1.25rem;
+  max-width: 72rem;
+  margin: auto;
+  padding: 0.125rem 1.25rem;
+}
+
+.rqi-related-inner > span:first-child,
+.rqi-footer-related > span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.rqi-related-current {
+  color: var(--color-seal);
+  font-weight: 600;
+}
+
+.rqi-related-inner a,
+.rqi-footer-related a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.rqi-related-inner a:hover,
+.rqi-footer-related a:hover {
+  color: var(--color-seal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rqi-footer-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 47.99rem) {
+  .rqi-related-inner {
+    justify-content: space-between;
+  }
+
+  .rqi-related-current {
+    display: none;
+  }
+
+  .rqi-site main h1:not(.rqi-hero-title) {
+    font-size: clamp(1.875rem, 7vw, 2.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  .rqi-site main h2 {
+    font-size: clamp(1.625rem, 6vw, 2rem);
+    letter-spacing: -0.025em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

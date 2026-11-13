@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import kaecLogo from "@/assets/kaec-logo.png";
 import "./kaec-shell.css";
 
@@ -15,24 +15,42 @@ const navigation = [
 export const KaecHeader = () => {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [relatedOpen, setRelatedOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const relatedRef = useRef<HTMLDivElement>(null);
+  const relatedToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(
-    () => setMenuOpen(false),
+    () => {
+      setMenuOpen(false);
+      setRelatedOpen(false);
+    },
     [location.pathname, location.hash, location.search],
   );
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !relatedOpen) return;
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        toggleRef.current?.focus();
+        setRelatedOpen(false);
+        (relatedOpen ? relatedToggleRef : toggleRef).current?.focus();
       }
     };
     document.addEventListener("keydown", onEscape);
     return () => document.removeEventListener("keydown", onEscape);
-  }, [menuOpen]);
+  }, [menuOpen, relatedOpen]);
+
+  useEffect(() => {
+    if (!relatedOpen) return;
+    const onOutsideClick = (event: PointerEvent) => {
+      if (!relatedRef.current?.contains(event.target as Node)) {
+        setRelatedOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onOutsideClick);
+    return () => document.removeEventListener("pointerdown", onOutsideClick);
+  }, [relatedOpen]);
 
   const handleLink = (href: string) => {
     setMenuOpen(false);
@@ -98,6 +116,40 @@ export const KaecHeader = () => {
         </nav>
 
         <div className="kaec-header-actions">
+          <div
+            className="kaec-related"
+            ref={relatedRef}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setRelatedOpen(false);
+              }
+            }}
+          >
+            <button
+              type="button"
+              className="kaec-related-toggle"
+              ref={relatedToggleRef}
+              aria-expanded={relatedOpen}
+              aria-controls="kaec-related-navigation"
+              onClick={() => setRelatedOpen((open) => !open)}
+            >
+              관련 사이트 <ChevronDown size={16} aria-hidden="true" />
+            </button>
+            <nav
+              id="kaec-related-navigation"
+              className="kaec-related-panel"
+              aria-label="관련 사이트"
+              hidden={!relatedOpen}
+            >
+              <a href="/rqi/">
+                <span>
+                  <strong>바른질문연구소</strong>
+                  <small>비판적 사고와 시민교육</small>
+                </span>
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+            </nav>
+          </div>
           <Link
             to="/#enrollment"
             className="kaec-contact-link"
@@ -142,6 +194,16 @@ export const KaecHeader = () => {
               <ArrowUpRight size={19} aria-hidden="true" />
             </Link>
           ))}
+          <div className="kaec-mobile-related">
+            <p>관련 사이트</p>
+            <a href="/rqi/">
+              <span>
+                <strong>바른질문연구소</strong>
+                <small>비판적 사고와 시민교육</small>
+              </span>
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
+          </div>
           <p className="kaec-mobile-note">
             교육 과정이 궁금하시면 편하게 문의해 주세요.
           </p>

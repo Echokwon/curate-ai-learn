@@ -6,6 +6,7 @@ import { ProgramsPage } from "@/components/programs-page";
 import { InquiryPage } from "@/components/inquiry-page";
 import { institute, parseAudience, parseTopic } from "@/lib/content";
 import "./design.css";
+import "./layout.css";
 
 function PageMetadataAndScroll() {
   const { pathname, hash } = useLocation();

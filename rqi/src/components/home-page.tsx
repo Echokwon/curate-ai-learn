@@ -10,15 +10,16 @@ export function HomePage() {
     <SiteShell>
       <section className="border-b border-line">
         <Container>
-          <div className="flex items-end justify-between gap-4 border-b border-line py-4">
+          <div className="rqi-intro-labels flex items-end justify-between gap-4 border-b border-line py-4">
             <p className="text-xs font-medium tracking-wide text-muted">비판적 사고 · 시민교육 · AI 리터러시</p>
             <p className="text-xs text-muted">연구소 안내</p>
           </div>
           <div className="grid items-start gap-10 py-12 md:grid-cols-12 md:py-16">
             <div className="md:col-span-7">
               <p className="font-serif text-seal">問 · 바른질문연구소</p>
-              <h1 className="mt-5 max-w-xl font-serif text-4xl leading-snug font-semibold sm:text-5xl md:text-6xl">
-                바른 질문이 판단의 자리를 연다
+              <h1 className="rqi-hero-title mt-5 max-w-xl font-serif font-semibold">
+                <span>바른 질문이</span>{" "}
+                <span>판단의 자리를 연다</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
                 답을 더 빨리 공급하지 않습니다. 학교, 공공, 조직이 AI 시대에도 스스로 판단할 수 있도록

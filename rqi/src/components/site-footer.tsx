@@ -6,13 +6,17 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-paper">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-12 md:grid-cols-12">
         <div className="md:col-span-6">
-          <p className="font-serif text-xl font-semibold">
+          <p className="rqi-footer-name font-serif text-xl font-semibold">
             <span className="mr-2 text-seal">{institute.mark}</span>
             {institute.name}
           </p>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
             비판적 사고와 시민교육을 연구하고, 학교·공공·조직의 질문 자리를 설계합니다.
           </p>
+          <div className="rqi-footer-related">
+            <span>관련 사이트</span>
+            <a href="/">한국AI에듀센터 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <nav className="grid grid-cols-2 gap-2 text-sm md:col-span-6 md:justify-items-end" aria-label="바닥">
           <Link to="/" hash="about" className="flex min-h-11 items-center hover:text-seal md:min-h-0">
