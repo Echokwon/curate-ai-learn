@@ -17,7 +17,6 @@ import {
   MessageSquare,
   Calendar,
   Award,
-  Edit,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -165,14 +164,6 @@ const Consulting = () => {
 
   return (
     <Layout>
-      {/* Edit Button - Fixed Position */}
-      <Link to="/cms" className="fixed bottom-6 right-6 z-50">
-        <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg rounded-full">
-          <Edit className="w-5 h-5 mr-2" />
-          페이지 수정
-        </Button>
-      </Link>
-
       {/* Hero Section */}
       <section className="gradient-navy py-20 lg:py-28">
         <div className="container-kaec">
