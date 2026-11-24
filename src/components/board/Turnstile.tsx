@@ -54,6 +54,7 @@ export function Turnstile({
         widget.current = window.turnstile.render(box.current, {
           sitekey: siteKey,
           language: "ko",
+          theme: "light",
           callback: (token: string) => tokenRef.current(token),
           "expired-callback": () => tokenRef.current(""),
           "error-callback": () => tokenRef.current(""),
