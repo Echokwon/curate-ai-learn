@@ -73,7 +73,7 @@ const PreparationGate = ({ children }: { children: React.ReactNode }) => {
   const { pathname: path } = useLocation();
   // The admin screen (/cms) and the CEO column editor are open again behind Cloudflare Access.
   const adminOpen = /^\/news\/ceo-column\/write(\/|$)/.test(path);
-  const unavailable = /^\/(auth|mypage|saved-videos|startup|contact|contact-select|inquiry-board|inquiry|live-class)(\/|$)/.test(path)
+  const unavailable = /^\/(auth|mypage|saved-videos|startup|contact|contact-select|live-class)(\/|$)/.test(path)
     || (!adminOpen && /\/(write|edit)(\/|$)/.test(path));
   return unavailable ? <Preparing /> : <>{children}</>;
 };

@@ -10,7 +10,6 @@ import {
   Palette,
   PenTool,
   Radio,
-  Rocket,
   Video,
   type LucideIcon,
 } from "lucide-react";
@@ -62,14 +61,6 @@ export const experiences: Experience[] = [
     kind: "도구",
     icon: Grid3X3,
     tone: "sand",
-  },
-  {
-    title: "AI 스타트업 빌더",
-    desc: "아이디어 한 줄을 창업 계획과 첫 실행안으로 정리해요.",
-    href: "/startup",
-    kind: "업무·창업",
-    icon: Rocket,
-    tone: "mint",
   },
   {
     title: "AI 활용 수준 자가진단",

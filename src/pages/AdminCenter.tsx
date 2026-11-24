@@ -15,6 +15,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { NewsAdmin } from "@/components/admin/NewsAdmin";
+import { InquiryAdmin } from "@/components/admin/InquiryAdmin";
 import { RecordsManager } from "@/components/cms/RecordsManager";
 import { useAllNews, useDeleteNews, type NewsDbItem } from "@/hooks/useNewsAdmin";
 import { useAdminAuth } from "@/hooks/useAdminSession";
@@ -24,6 +25,7 @@ const tabs = [
   { key: "news", label: "센터 소식" },
   { key: "ceo", label: "CEO 칼럼" },
   { key: "records", label: "교육 실적" },
+  { key: "inquiries", label: "문의 게시판" },
 ] as const;
 type Tab = (typeof tabs)[number]["key"];
 
@@ -148,6 +150,7 @@ const AdminCenter = () => {
         </nav>
         {tab === "news" && <NewsAdmin />}
         {tab === "ceo" && <CeoColumnsAdmin />}
+        {tab === "inquiries" && <InquiryAdmin />}
         {tab === "records" && (
           <section className="ka-section">
             <div className="ka-section-head">

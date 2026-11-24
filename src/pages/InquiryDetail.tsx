@@ -1,369 +1,268 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@/components/ui/form";
-import { Skeleton } from "@/components/ui/skeleton";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, Eye, Heart, Paperclip, MessageCircle } from "lucide-react";
-import { format } from "date-fns";
-import { ko } from "date-fns/locale";
+import { useEffect, useState, type FormEvent } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, Loader2, Lock, MessageSquareReply } from "lucide-react";
+import { BranchLayout } from "@/components/layout/BranchLayout";
+import { formatDate, inquiryApi, type InquiryPost } from "@/lib/inquiryApi";
+import "@/styles/kaec-home.css";
+import "@/styles/kaec-landing.css";
+import "@/styles/kaec-board.css";
 
-const replySchema = z.object({
-  content: z.string().trim().min(1, "답변 내용을 입력해주세요").max(2000, "답변은 2000자 이내로 입력해주세요"),
-  author_name: z.string().trim().min(1, "이름을 입력해주세요").max(100),
-  password: z.string().min(4, "비밀번호를 입력해주세요"),
-});
+type Mode = "read" | "unlock" | "edit-auth" | "delete-auth" | "edit";
 
-type ReplyFormData = z.infer<typeof replySchema>;
-
-interface Inquiry {
-  id: string;
+function PasswordBox({
+  title,
+  help,
+  action,
+  onSubmit,
+  onCancel,
+}: {
   title: string;
-  content: string;
-  author_name: string;
-  is_answered: boolean;
-  view_count: number;
-  like_count: number;
-  attachment_url: string | null;
-  created_at: string;
-  // password removed - not exposed to client
-}
-
-interface Reply {
-  id: string;
-  inquiry_id: string;
-  content: string;
-  is_admin: boolean;
-  author_name: string;
-  created_at: string;
+  help: string;
+  action: string;
+  onSubmit: (password: string) => Promise<string | null>;
+  onCancel?: () => void;
+}) {
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!password) return setError("글 비밀번호를 입력해 주세요.");
+    setBusy(true);
+    setError("");
+    const message = await onSubmit(password);
+    setBusy(false);
+    if (message) setError(message);
+  };
+  return (
+    <form className="kb-lock" onSubmit={submit}>
+      <Lock size={26} aria-hidden="true" />
+      <h2>{title}</h2>
+      <p>{help}</p>
+      <label className="kb-field">
+        <span>글 비밀번호</span>
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus autoComplete="current-password" />
+      </label>
+      {error && (
+        <p className="kb-error" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="kb-actions">
+        {onCancel && (
+          <button type="button" className="kb-btn" onClick={onCancel}>
+            취소
+          </button>
+        )}
+        <button type="submit" className="kb-btn kb-btn-primary" disabled={busy}>
+          {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+          {action}
+        </button>
+      </div>
+    </form>
+  );
 }
 
 const InquiryDetail = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id = "" } = useParams();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const [hasLiked, setHasLiked] = useState(false);
-  const [attachmentSignedUrl, setAttachmentSignedUrl] = useState<string | null>(null);
-
-  // Fetch inquiry
-  const { data: inquiry, isLoading } = useQuery({
-    queryKey: ["inquiry", id],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("inquiry_board")
-        .select("id, title, content, author_name, is_answered, view_count, like_count, attachment_url, created_at")
-        .eq("id", id)
-        .maybeSingle();
-      
-      if (error) throw error;
-      return data as Inquiry | null;
-    },
-    enabled: !!id,
-  });
-
-  // Fetch signed URL for attachment when inquiry has one
+  const location = useLocation();
+  const fromWrite = (location.state as { post?: InquiryPost } | null)?.post;
+  const [post, setPost] = useState<InquiryPost | null>(fromWrite ?? null);
+  // The just-written post lives in browser history; drop it right away so a reload or
+  // "back" on a shared computer shows the password screen for secret posts.
   useEffect(() => {
-    async function fetchSignedUrl() {
-      if (inquiry?.attachment_url) {
-        // Check if it's already a full URL (legacy data) or just a file path
-        if (inquiry.attachment_url.startsWith('http')) {
-          setAttachmentSignedUrl(inquiry.attachment_url);
-        } else {
-          // Generate signed URL for private bucket
-          const { data, error } = await supabase.storage
-            .from('inquiry-attachments')
-            .createSignedUrl(inquiry.attachment_url, 3600); // 1 hour expiry
-          
-          if (!error && data) {
-            setAttachmentSignedUrl(data.signedUrl);
-          }
-        }
-      }
+    if (fromWrite) navigate(location.pathname, { replace: true, state: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const [mode, setMode] = useState<Mode>("read");
+  const [password, setPassword] = useState("");
+  const [draft, setDraft] = useState({ title: "", content: "", is_secret: true });
+  const [editError, setEditError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["inquiry", id],
+    queryFn: () => inquiryApi.get(id),
+    enabled: !fromWrite,
+    retry: false,
+  });
+  const shown = post ?? (data && !data.secret ? (data.post as InquiryPost) : null);
+  const lockedMeta = data?.secret ? (data.post as { author_name: string; created_at: string; answered: boolean }) : null;
+
+  const unlock = async (pw: string) => {
+    try {
+      const result = await inquiryApi.act<{ post: InquiryPost }>(id, { action: "view", password: pw });
+      setPost(result.post);
+      setPassword(pw);
+      return null;
+    } catch (err) {
+      return err instanceof Error ? err.message : "열지 못했습니다.";
     }
-    fetchSignedUrl();
-  }, [inquiry?.attachment_url]);
-
-  const { data: replies = [] } = useQuery({
-    queryKey: ["inquiry-replies", id],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("inquiry_replies")
-        .select("*")
-        .eq("inquiry_id", id)
-        .order("created_at", { ascending: true });
-      
-      if (error) throw error;
-      return data as Reply[];
-    },
-    enabled: !!id,
-  });
-
-  // Like mutation
-  const likeMutation = useMutation({
-    mutationFn: async () => {
-      if (!inquiry) return;
-      const { error } = await supabase.rpc("increment_inquiry_like", { p_inquiry_id: id! });
-
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      setHasLiked(true);
-      queryClient.invalidateQueries({ queryKey: ["inquiry", id] });
-      toast.success("좋아요를 눌렀습니다!");
-    },
-  });
-
-  // Reply mutation - uses server-side RPC for secure admin check
-  const createReply = useMutation({
-    mutationFn: async (data: ReplyFormData) => {
-      if (!inquiry) return;
-      
-      // Use server-side RPC to securely check password and create reply
-      const { data: replyId, error } = await supabase
-        .rpc('create_inquiry_reply', {
-          p_inquiry_id: id,
-          p_content: data.content,
-          p_author_name: data.author_name,
-          p_password: data.password,
-        });
-      
-      if (error) throw error;
-      return replyId;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["inquiry-replies", id] });
-      queryClient.invalidateQueries({ queryKey: ["inquiry", id] });
-      replyForm.reset();
-      toast.success("답변이 등록되었습니다.");
-    },
-    onError: () => {
-      toast.error("답변 등록 중 오류가 발생했습니다.");
-    },
-  });
-
-  const replyForm = useForm<ReplyFormData>({
-    resolver: zodResolver(replySchema),
-    defaultValues: {
-      content: "",
-      author_name: "",
-      password: "",
-    },
-  });
-
-  if (isLoading) {
-    return (
-      <Layout>
-        <section className="py-8">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <Skeleton className="h-8 w-32 mb-6" />
-            <Skeleton className="h-12 w-full mb-4" />
-            <Skeleton className="h-64 w-full" />
-          </div>
-        </section>
-      </Layout>
-    );
-  }
-
-  if (!inquiry) {
-    return (
-      <Layout>
-        <section className="py-16">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="text-2xl font-bold mb-4">문의를 찾을 수 없습니다</h1>
-            <Button onClick={() => navigate("/inquiry-board")}>
-              목록으로 돌아가기
-            </Button>
-          </div>
-        </section>
-      </Layout>
-    );
-  }
+  };
+  const authEdit = async (pw: string) => {
+    try {
+      const result = await inquiryApi.act<{ post: InquiryPost }>(id, { action: "view", password: pw });
+      setPost(result.post);
+      setPassword(pw);
+      setDraft({ title: result.post.title, content: result.post.content, is_secret: result.post.is_secret });
+      setMode("edit");
+      return null;
+    } catch (err) {
+      return err instanceof Error ? err.message : "확인하지 못했습니다.";
+    }
+  };
+  const remove = async (pw: string) => {
+    if (!window.confirm("이 글을 지울까요? 지운 글은 되돌릴 수 없습니다.")) return null;
+    try {
+      await inquiryApi.act(id, { action: "delete", password: pw });
+      navigate("/inquiry-board", { replace: true });
+      return null;
+    } catch (err) {
+      return err instanceof Error ? err.message : "지우지 못했습니다.";
+    }
+  };
+  const saveEdit = async (event: FormEvent) => {
+    event.preventDefault();
+    setSaving(true);
+    setEditError("");
+    try {
+      const result = await inquiryApi.act<{ post: InquiryPost }>(id, { action: "edit", password, ...draft });
+      setPost(result.post);
+      setMode("read");
+    } catch (err) {
+      setEditError(err instanceof Error ? err.message : "저장하지 못했습니다.");
+    } finally {
+      setSaving(false);
+    }
+  };
+  const startEdit = () => {
+    if (password && shown) {
+      setDraft({ title: shown.title, content: shown.content, is_secret: shown.is_secret });
+      setMode("edit");
+    } else setMode("edit-auth");
+  };
 
   return (
-    <Layout>
-      <section className="py-8">
-        <div className="container mx-auto px-4 max-w-4xl">
-          {/* Back button */}
-          <Button
-            variant="ghost"
-            className="mb-6"
-            onClick={() => navigate("/inquiry-board")}
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            목록으로
-          </Button>
+    <BranchLayout branchName="">
+      <Helmet>
+        <title>교육 문의 | 한국AI에듀센터</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <div className="kaec-renewal kh-home">
+        <div className="kaec-wrap kh-inner kb-page">
+          <Link to="/inquiry-board" className="kb-back">
+            <ArrowLeft size={16} aria-hidden="true" /> 목록으로
+          </Link>
 
-          {/* Inquiry Header */}
-          <div className="bg-card rounded-xl border border-border overflow-hidden">
-            <div className="p-6 border-b border-border">
-              <div className="flex items-center gap-2 mb-3">
-                {inquiry.is_answered && (
-                  <Badge variant="default">답변완료</Badge>
-                )}
+          {isLoading && !shown ? (
+            <p className="kb-muted">글을 불러오는 중…</p>
+          ) : isError && !shown ? (
+            <p className="kb-error">{error instanceof Error ? error.message : "글을 불러오지 못했습니다."}</p>
+          ) : !shown && lockedMeta ? (
+            <PasswordBox
+              title="비밀글입니다"
+              help={`${lockedMeta.author_name}님이 ${formatDate(lockedMeta.created_at)}에 남긴 글입니다. 글 비밀번호를 넣으면 볼 수 있어요.${lockedMeta.answered ? " (답변 완료)" : ""}`}
+              action="글 보기"
+              onSubmit={unlock}
+            />
+          ) : shown && mode === "edit" ? (
+            <form className="kb-write" onSubmit={saveEdit}>
+              <h2>글 고치기</h2>
+              <label className="kb-field">
+                <span>제목</span>
+                <input value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} maxLength={100} required />
+              </label>
+              <label className="kb-field">
+                <span>내용</span>
+                <textarea rows={8} value={draft.content} onChange={(e) => setDraft({ ...draft, content: e.target.value })} maxLength={3000} required />
+              </label>
+              <label className="kb-check">
+                <input type="checkbox" checked={draft.is_secret} onChange={(e) => setDraft({ ...draft, is_secret: e.target.checked })} />
+                <span>
+                  <strong>비밀글</strong> — 나와 관리자만 볼 수 있어요
+                </span>
+              </label>
+              {editError && (
+                <p className="kb-error" role="alert">
+                  {editError}
+                </p>
+              )}
+              <div className="kb-actions">
+                <button type="button" className="kb-btn" onClick={() => setMode("read")}>
+                  취소
+                </button>
+                <button type="submit" className="kb-btn kb-btn-primary" disabled={saving}>
+                  {saving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+                  저장
+                </button>
               </div>
-              <h1 className="text-2xl font-bold text-foreground mb-4">
-                {inquiry.title}
-              </h1>
-              <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                <span>{inquiry.author_name}</span>
-                <span>•</span>
-                <span>{format(new Date(inquiry.created_at), "yyyy.MM.dd HH:mm", { locale: ko })}</span>
-                <span>•</span>
-                <div className="flex items-center gap-1">
-                  <Eye className="w-4 h-4" />
-                  <span>{inquiry.view_count}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Heart className="w-4 h-4" />
-                  <span>{inquiry.like_count}</span>
-                </div>
-              </div>
-            </div>
+            </form>
+          ) : shown ? (
+            <>
+              <article className="kb-post">
+                <header>
+                  <p className="kb-post-state">
+                    {shown.is_secret && (
+                      <span className="kb-tag">
+                        <Lock size={12} aria-hidden="true" /> 비밀글
+                      </span>
+                    )}
+                    <span className={shown.answer ? "kb-state is-done" : "kb-state"}>
+                      {shown.answer ? "답변 완료" : "답변 대기"}
+                    </span>
+                  </p>
+                  <h1>{shown.title}</h1>
+                  <p className="kb-meta">
+                    {shown.author_name} · {formatDate(shown.created_at)} · 조회 {shown.view_count}
+                  </p>
+                </header>
+                <div className="kb-body">{shown.content}</div>
+              </article>
 
-            {/* Content */}
-            <div className="p-6">
-              <p className="whitespace-pre-wrap text-foreground leading-relaxed">
-                {inquiry.content}
-              </p>
+              {shown.answer ? (
+                <section className="kb-answer" aria-label="센터 답변">
+                  <h2>
+                    <MessageSquareReply size={18} aria-hidden="true" /> 한국AI에듀센터 답변
+                  </h2>
+                  <div className="kb-body">{shown.answer}</div>
+                  <p className="kb-meta">{formatDate(shown.answered_at ?? "")}</p>
+                </section>
+              ) : (
+                <p className="kb-wait">담당자가 확인 후 이곳에 답변을 남겨 드립니다.</p>
+              )}
 
-              {/* Attachment */}
-              {inquiry.attachment_url && attachmentSignedUrl && (
-                <div className="mt-6 pt-6 border-t border-border">
-                  <a
-                    href={attachmentSignedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-primary hover:underline"
+              {mode === "edit-auth" || mode === "delete-auth" ? (
+                <PasswordBox
+                  title={mode === "edit-auth" ? "글 고치기" : "글 지우기"}
+                  help="글을 쓸 때 정한 글 비밀번호를 넣어 주세요."
+                  action={mode === "edit-auth" ? "확인" : "지우기"}
+                  onSubmit={mode === "edit-auth" ? authEdit : remove}
+                  onCancel={() => setMode("read")}
+                />
+              ) : (
+                <div className="kb-actions kb-post-actions">
+                  {!shown.answer && (
+                    <button type="button" className="kb-btn" onClick={startEdit}>
+                      고치기
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="kb-btn kb-btn-danger"
+                    onClick={() => (password ? remove(password) : setMode("delete-auth"))}
                   >
-                    <Paperclip className="w-4 h-4" />
-                    첨부파일 보기
-                  </a>
+                    지우기
+                  </button>
                 </div>
               )}
-            </div>
-
-            {/* Like button */}
-            <div className="px-6 pb-6">
-              <Button
-                variant="outline"
-                onClick={() => likeMutation.mutate()}
-                disabled={hasLiked || likeMutation.isPending}
-                className="gap-2"
-              >
-                <Heart className={`w-4 h-4 ${hasLiked ? "fill-current text-red-500" : ""}`} />
-                좋아요 {inquiry.like_count}
-              </Button>
-            </div>
-          </div>
-
-          {/* Replies */}
-          <div className="mt-8">
-            <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <MessageCircle className="w-5 h-5" />
-              댓글 {replies.length}개
-            </h2>
-
-            {replies.length > 0 && (
-              <div className="space-y-4 mb-8">
-                {replies.map((reply) => (
-                  <div
-                    key={reply.id}
-                    className={`p-4 rounded-xl border ${
-                      reply.is_admin 
-                        ? "bg-primary/5 border-primary/20" 
-                        : "bg-card border-border"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 mb-2">
-                      {reply.is_admin && (
-                        <Badge variant="default" className="text-xs">관리자</Badge>
-                      )}
-                      <span className="font-medium text-sm">{reply.author_name}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {format(new Date(reply.created_at), "yyyy.MM.dd HH:mm", { locale: ko })}
-                      </span>
-                    </div>
-                    <p className="whitespace-pre-wrap text-foreground">{reply.content}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Reply Form */}
-            <div className="bg-card rounded-xl border border-border p-6">
-              <h3 className="font-semibold mb-4">댓글 작성</h3>
-              <Form {...replyForm}>
-                <form onSubmit={replyForm.handleSubmit((data) => createReply.mutate(data))} className="space-y-4">
-                  <FormField
-                    control={replyForm.control}
-                    name="content"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="댓글을 입력해주세요" 
-                            className="min-h-[100px]" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="flex gap-3">
-                    <FormField
-                      control={replyForm.control}
-                      name="author_name"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormControl>
-                            <Input placeholder="이름" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={replyForm.control}
-                      name="password"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormControl>
-                            <Input type="password" placeholder="비밀번호 (작성자 인증용)" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <Button type="submit" disabled={createReply.isPending}>
-                      {createReply.isPending ? "등록 중..." : "등록"}
-                    </Button>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    * 게시글 작성 시 설정한 비밀번호를 입력하면 관리자로 표시됩니다.
-                  </p>
-                </form>
-              </Form>
-            </div>
-          </div>
+            </>
+          ) : null}
         </div>
-      </section>
-    </Layout>
+      </div>
+    </BranchLayout>
   );
 };
 

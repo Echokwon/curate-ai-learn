@@ -60,10 +60,33 @@
 | 센터 소식 | AI 소식 쓰기·고치기·지우기, 대표 사진 | 첫 화면 '센터 소식', AI 소식 페이지, AI 실습실 › 소식 |
 | CEO 칼럼 | 편집기로 칼럼 쓰기(사진·제목·굵게 등), 고치기, 지우기 | 첫 화면 '센터 소식', AI 소식 › CEO 칼럼 |
 | 교육 실적 | 교육·컨설팅 실적 추가, 사진, 공개/숨김 | 첫 화면 '교육 실적'·'센터 소식' |
+| 문의 게시판 | 문의 읽기(비밀글 포함), 답변 달기·고치기, 숨기기, 지우기 | `/inquiry-board` |
 
 - **지우기는 되돌릴 수 없습니다.** 잠시 내리고 싶은 교육 실적은 '공개'를 끄세요.
 - 사진은 올릴 때 자동으로 줄어듭니다(긴 쪽 1600px). JPG·PNG·WEBP·GIF만 됩니다.
 - 다 쓰면 오른쪽 위 **로그아웃**을 눌러 주세요(공용 컴퓨터라면 꼭).
+
+## 교육 문의 게시판 (`/inquiry-board`)
+
+- 누구나 **이름 + 글 비밀번호**로 로그인 없이 글을 씁니다. 글 비밀번호로 보기(비밀글)·고치기·지우기를 합니다.
+- **비밀글**이 기본입니다. 비밀글은 목록에서 제목도 가려지고, 글쓴이(글 비밀번호)와 관리자만 볼 수 있습니다.
+- 답변이 달린 글은 글쓴이가 고칠 수 없습니다(지우기는 가능).
+- 글 비밀번호는 되돌릴 수 없게(PBKDF2 해시) 저장되어 관리자도 알 수 없습니다. 잊었다면 새 글로 남기도록 안내해 주세요.
+- 스팸 막기: 같은 사람 10분 3개·하루 10개, 사이트 전체 1시간 60개, 링크 2개까지, 숨은 함정 칸, 글 비밀번호 5번 틀리면 15분 잠금.
+
+### (권장) 자동 입력 방지 Turnstile 켜기 — 무료, 카드 필요 없음
+
+설정하지 않아도 게시판은 동작하지만, 광고 로봇을 더 잘 막으려면 켜 주세요.
+1. 대시보드 왼쪽 **Turnstile** → **Add widget**
+   - Widget name: `KAEC 문의 게시판`, Hostnames: `kaec.kr`, `www.kaec.kr`, Widget mode: **Managed**
+2. 만들어지면 **Site Key**와 **Secret Key**가 나옵니다.
+3. **kaec-official** 사이트 설정에 넣습니다 (Production).
+   | 이름 | 종류 | 값 |
+   |---|---|---|
+   | `TURNSTILE_SITE_KEY` | Variable(일반) | Site Key |
+   | `TURNSTILE_SECRET_KEY` | **Secret** | Secret Key |
+   - Secret Key는 터미널에서 직접 넣어도 됩니다: `npx wrangler@4 pages secret put TURNSTILE_SECRET_KEY --project-name kaec-official`
+4. 다시 배포(Deployments → 최신 배포 → Retry deployment)하면 글쓰기 화면에 확인 상자가 나타납니다.
 
 ## 개발자용 메모
 
@@ -74,7 +97,8 @@
 - 권한 확인: `functions/api/admin/_middleware.ts` (변경 요청엔 `X-KAEC-Admin: 1` 헤더 필수 → 다른 사이트에서 위조 요청 불가)
 - 저장 API: `functions/api/admin/content/[table].ts` (쓰기 가능: `news`, `education_records`, `consulting_records`)
 - 사진: `functions/api/admin/upload.ts` → D1 `media`, 공개 읽기 `functions/api/media/[[path]].ts` (엣지 캐시)
-- 표 만들기: `migrations/0002_admin_media.sql` (2026-11-24 실제 DB에 적용 완료, API도 없으면 자동 생성)
+- 표 만들기: `migrations/0002_admin_media.sql`, `migrations/0003_inquiry_board.sql` (2026-11-24 실제 DB에 적용 완료, API도 없으면 자동 생성)
+- 게시판 API: `functions/api/inquiries/` (목록·글쓰기·보기/고치기/지우기·설정), 관리 `functions/api/admin/inquiries.ts`, 공통 `server/inquiry.ts`
 - 화면: `/cms` = `src/pages/AdminCenter.tsx`, 칼럼 편집기 = `src/pages/CeoColumnWrite.tsx`
 - 로컬 시험: `.dev.vars`(git 제외)에 `ADMIN_PASSWORD=시험용값` → `npm run build` → `npx wrangler@4 pages dev dist`
   - `ADMIN_DEV_BYPASS=1`을 넣으면 localhost에서만 로그인 없이 통과(실제 주소에서는 무시)
