@@ -23,7 +23,7 @@ const VideoEdit = lazy(() => import("./pages/VideoEdit"));
 const Roadmap = lazy(() => import("./pages/Roadmap"));
 const Categories = lazy(() => import("./pages/Categories"));
 const AiRecommendations = lazy(() => import("./pages/AiRecommendations"));
-const CmsDashboard = lazy(() => import("./pages/CmsDashboard"));
+const AdminCenter = lazy(() => import("./pages/AdminCenter"));
 const About = lazy(() => import("./pages/About"));
 const Consulting = lazy(() => import("./pages/Consulting"));
 const StartupCareer = lazy(() => import("./pages/StartupCareer"));
@@ -57,6 +57,8 @@ const Instructor = lazy(() => import("./pages/Instructor"));
 const B2BLanding = lazy(() => import("./pages/B2BLanding"));
 const LiveClass = lazy(() => import("./pages/LiveClass"));
 const AIStartupBuilder = lazy(() => import("./pages/AIStartupBuilder"));
+const ExperienceHub = lazy(() => import("./pages/ExperienceHub"));
+const AiStudio = lazy(() => import("./pages/AiStudio"));
 
 const PageLoading = () => (
   <main className="min-h-[60vh] flex items-center justify-center bg-background px-6" aria-busy="true">
@@ -69,8 +71,10 @@ const PageLoading = () => (
 
 const PreparationGate = ({ children }: { children: React.ReactNode }) => {
   const { pathname: path } = useLocation();
-  const unavailable = /^\/(auth|cms|mypage|saved-videos|startup|contact|contact-select|inquiry-board|inquiry|live-class)(\/|$)/.test(path)
-    || /\/(write|edit)(\/|$)/.test(path);
+  // The admin screen (/cms) and the CEO column editor are open again behind Cloudflare Access.
+  const adminOpen = /^\/news\/ceo-column\/write(\/|$)/.test(path);
+  const unavailable = /^\/(auth|mypage|saved-videos|startup|contact|contact-select|inquiry-board|inquiry|live-class)(\/|$)/.test(path)
+    || (!adminOpen && /\/(write|edit)(\/|$)/.test(path));
   return unavailable ? <Preparing /> : <>{children}</>;
 };
 
@@ -155,7 +159,7 @@ const App = () => (
                 path="/cms"
                 element={
                   <RequireAdmin>
-                    <CmsDashboard />
+                    <AdminCenter />
                   </RequireAdmin>
                 }
               />
@@ -182,6 +186,8 @@ const App = () => (
               <Route path="/b2b" element={<B2BLanding />} />
               <Route path="/live-class" element={<LiveClass />} />
               <Route path="/startup" element={<AIStartupBuilder />} />
+              <Route path="/experience" element={<ExperienceHub />} />
+              <Route path="/ai-studio" element={<AiStudio />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes></Suspense></PreparationGate>

@@ -1,23 +1,31 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
-  ArrowDown,
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   Copy,
+  Play,
   Plus,
+  Search,
+  X,
 } from "lucide-react";
 import { BranchLayout } from "@/components/layout/BranchLayout";
 import { useVisibleEducationRecords } from "@/hooks/useRecords";
 import { useVisibleInfographics } from "@/hooks/useInfographics";
 import { supabase } from "@/integrations/supabase/client";
 import type { NewsItem } from "@/data/dummyNews";
+import { allServices } from "@/data/services";
+import { experiences } from "@/data/experiences";
+import { ExperienceCard } from "@/components/experience/ExperienceCard";
 import { contentImage } from "@/lib/contentImages";
+import lectureScene from "@/assets/optimized/education-ai-basics.webp";
 import "@/styles/kaec-home.css";
+import "@/styles/kaec-landing.css";
 
 const programs = [
   {
@@ -88,106 +96,270 @@ const questions = [
   ],
 ];
 
-function LearningSculpture() {
-  const art = useRef<HTMLDivElement>(null);
+
+const audienceGuide = [
+  { label: "경영자 · 리더", hint: "AI로 경영 방향을 고민해요", program: 0 },
+  { label: "직장인 · 실무자", hint: "내 업무에 바로 쓰고 싶어요", program: 1 },
+  { label: "학생 · 미래 준비", hint: "AI 기초부터 익히고 싶어요", program: 2 },
+  { label: "기업 · 기관 담당자", hint: "우리 조직 교육이 필요해요", program: 3 },
+];
+
+/** The two views of the featured course, switched like kaiart's 원작/영상 viewer. */
+const showcaseViews = [
+  {
+    key: "lecture",
+    label: "강의 장면",
+    src: lectureScene,
+    alt: "대형 화면 앞에서 AI 활용법을 설명하는 강의 장면",
+    caption: "화면 속 사례를 보며, 우리 회사에 맞는 활용법을 함께 찾습니다.",
+  },
+  {
+    key: "material",
+    label: "강의 자료",
+    src: "/content-assets/record-images/consulting/1768960961783-9z3q9.jpg",
+    alt: "여러 AI 마케팅 도구를 한 화면에서 비교하는 강의 자료",
+    caption: "도구를 나란히 놓고 비교하며, 무엇을 먼저 도입할지 판단합니다.",
+  },
+];
+
+const firstPrompt =
+  "나는 ○○ 회사에서 ○○ 업무를 맡고 있어. 이번 주 회의 내용을 5줄로 정리하는 방법을 알려 줘.";
+
+function useCopy() {
+  const [state, setState] = useState<"idle" | "done" | "error">("idle");
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setState("done");
+    } catch {
+      setState("error");
+    }
+  };
+  return { state, copy };
+}
+
+function Showcase() {
+  const [view, setView] = useState(0);
+  const current = showcaseViews[view];
+  return (
+    <section className="kh-showcase" aria-labelledby="kh-showcase-title">
+      <div className="kh-work-intro">
+        <h1 id="kh-showcase-title">
+          <span className="kh-work-title">AI CEO</span>
+          <span className="kh-work-sub">최고위과정</span>
+        </h1>
+      </div>
+      <fieldset className="kh-viewer">
+        <legend className="kh-visually-hidden">강의 장면과 강의 자료 비교</legend>
+        <figure className="kh-art">
+          <img
+            key={current.key}
+            src={current.src}
+            alt={current.alt}
+            width="960"
+            height="540"
+            decoding="async"
+          />
+          <figcaption>{current.caption}</figcaption>
+        </figure>
+        <div className="kh-work-footer">
+          <div className="kh-toggle" role="group" aria-label="보기 선택">
+            {showcaseViews.map((item, index) => (
+              <button
+                type="button"
+                key={item.key}
+                aria-pressed={view === index}
+                onClick={() => setView(index)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <span className="kh-credit">사진·자료 제공 한국AI에듀센터</span>
+        </div>
+      </fieldset>
+      <div className="kh-work-tail">
+        <p className="kh-work-question">AI 시대, 우리 회사는 무엇을 바꿔야 할까요?</p>
+        <p className="kh-work-byline">
+          경영자와 리더가 AI의 흐름을 읽고, 내 회사에 맞는 다음 걸음을 설계합니다.
+        </p>
+        <Link to="/course/ai-ceo" className="kh-work-record">
+          AI CEO 최고위과정 자세히 보기 <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function IntroVideo({ onClose }: { onClose: () => void }) {
   return (
     <div
-      className="kaec-sculpture"
-      ref={art}
-      onPointerMove={(event) => {
-        if (
-          event.pointerType !== "mouse" ||
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        const rect = event.currentTarget.getBoundingClientRect();
-        art.current?.style.setProperty(
-          "--sculpture-x",
-          `${(event.clientX - rect.left - rect.width / 2) / 35}px`,
-        );
-        art.current?.style.setProperty(
-          "--sculpture-y",
-          `${(event.clientY - rect.top - rect.height / 2) / 35}px`,
-        );
-      }}
-      onPointerLeave={() => {
-        art.current?.style.setProperty("--sculpture-x", "0px");
-        art.current?.style.setProperty("--sculpture-y", "0px");
-      }}
+      className="kh-video-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="센터 소개 영상"
+      onClick={onClose}
+      onKeyDown={(event) => event.key === "Escape" && onClose()}
     >
-      <div className="kaec-art-top">
-        <span>
-          한국AI에듀센터
-        </span>
-        <span className="kaec-art-cross">+</span>
-      </div>
-      <svg
-        className="kaec-orbit-art"
-        viewBox="0 0 600 600"
-        fill="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient
-            id="kaec-orbit-gradient"
-            x1="100"
-            y1="70"
-            x2="470"
-            y2="530"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#fcffe8" />
-            <stop offset=".45" stopColor="#d8ee84" />
-            <stop offset="1" stopColor="#62886c" />
-          </linearGradient>
-          <radialGradient id="kaec-art-halo">
-            <stop stopColor="#a7ca6e" stopOpacity=".15" />
-            <stop offset="1" stopColor="#a7ca6e" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="300" cy="300" r="270" fill="url(#kaec-art-halo)" />
-        <g
-          className="kaec-orbit-lines"
-          stroke="url(#kaec-orbit-gradient)"
-          strokeWidth="1.15"
+      <div className="kh-video-box" onClick={(event) => event.stopPropagation()}>
+        <button
+          type="button"
+          className="kh-video-close"
+          onClick={onClose}
+          aria-label="영상 닫기"
+          autoFocus
         >
-          {Array.from({ length: 68 }, (_, index) => (
-            <ellipse
-              key={index}
-              cx="300"
-              cy="300"
-              rx={118 + index * 1.25}
-              ry="228"
-              transform={`rotate(${index * 2.65 - 88} 300 300)`}
-              opacity={0.48 + index / 145}
-            />
-          ))}
-        </g>
-        <circle
-          cx="300"
-          cy="300"
-          r="265"
-          stroke="#d8ee84"
-          strokeOpacity=".16"
-          strokeDasharray="2 9"
-        />
-        <path
-          d="M35 300h22m486 0h22M300 35v22m0 486v22"
-          stroke="#d8ee84"
-          strokeOpacity=".5"
-        />
-        <circle cx="489" cy="113" r="6" fill="#d8ee84" />
-      </svg>
-      <div className="kaec-art-bottom">
-        <span>이해하고 · 실습하고 · 활용하고</span>
-        <span>KAEC</span>
+          <X size={22} aria-hidden="true" />
+        </button>
+        <video controls autoPlay playsInline preload="metadata">
+          <source src="/videos/kaec-intro.mp4" type="video/mp4" />
+        </video>
       </div>
     </div>
   );
 }
 
-function ProgramSelector() {
-  const [selected, setSelected] = useState(0);
+function FirstSteps() {
+  const { state, copy } = useCopy();
+  return (
+    <div className="kh-entry">
+      <details className="kh-welcome" id="ai-first">
+        <summary>
+          <span>
+            <strong>AI 처음 시작하기</strong>
+            <small>챗GPT에게 첫 질문을 해 보는 3단계</small>
+          </span>
+          <ChevronDown size={22} aria-hidden="true" />
+        </summary>
+        <ol className="kh-steps">
+          <li>
+            <span className="kh-step-no">1</span>
+            <h3>AI 열기</h3>
+            <p>무료로 쓸 수 있는 AI 중 하나를 엽니다.</p>
+            <div className="kh-step-links">
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+                ChatGPT <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">
+                Gemini <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+          <li>
+            <span className="kh-step-no">2</span>
+            <h3>첫 질문 붙여 넣기</h3>
+            <p className="kh-prompt">{firstPrompt}</p>
+            <button
+              type="button"
+              className="kh-copy"
+              onClick={() => copy(firstPrompt)}
+            >
+              {state === "done" ? <Check size={15} /> : <Copy size={15} />}
+              {state === "done" ? "복사했어요" : "질문 복사하기"}
+            </button>
+            {state === "error" && (
+              <p className="kh-copy-error" role="status">
+                복사하지 못했습니다. 위 문장을 직접 선택해 복사해 주세요.
+              </p>
+            )}
+          </li>
+          <li>
+            <span className="kh-step-no">3</span>
+            <h3>내 일에 맞게 바꾸기</h3>
+            <p>○○ 자리에 내 회사와 업무를 넣고, 답을 보며 한 번 더 물어보세요.</p>
+            <div className="kh-step-links">
+              <Link to="/prompt-library">
+                질문 예시 더 보기 <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <a href="/ai-assessment.html">
+                내 AI 활용 수준 진단 <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <nav className="kh-doorways" aria-label="처음 오신 분을 위한 안내">
+        <a href="/ai-explainer.html">AI란 무엇인가?</a>
+        <Link to="/glossary">AI 용어사전</Link>
+        <Link to="/inquiry-board">교육 문의 게시판</Link>
+      </nav>
+    </div>
+  );
+}
+
+type SearchEntry = { title: string; hint: string; to: string; external?: boolean };
+
+function HomeSearch({ entries }: { entries: SearchEntry[] }) {
+  const [query, setQuery] = useState("");
+  const trimmed = query.trim().toLowerCase();
+  const results = trimmed
+    ? entries
+        .filter((entry) =>
+          `${entry.title} ${entry.hint}`.toLowerCase().includes(trimmed),
+        )
+        .slice(0, 8)
+    : [];
+  return (
+    <div className="kh-search-box">
+      <h2 id="kh-search-title">무엇을 찾으세요?</h2>
+      <form
+        className="kh-search"
+        role="search"
+        aria-labelledby="kh-search-title"
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <label htmlFor="kh-search-input">교육·소식·체험 검색</label>
+        <div className="kh-search-row">
+          <input
+            id="kh-search-input"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="CEO 과정, 프롬프트, 상담…"
+            autoComplete="off"
+          />
+          <button type="submit">
+            <Search size={18} aria-hidden="true" />
+            검색
+          </button>
+        </div>
+      </form>
+      {trimmed && (
+        <ul className="kh-search-results" aria-live="polite">
+          {results.length ? (
+            results.map((entry) => (
+              <li key={`${entry.to}-${entry.title}`}>
+                {entry.external || entry.to.startsWith("#") ? (
+                  <a href={entry.to}>
+                    <strong>{entry.title}</strong>
+                    <span>{entry.hint}</span>
+                  </a>
+                ) : (
+                  <Link to={entry.to}>
+                    <strong>{entry.title}</strong>
+                    <span>{entry.hint}</span>
+                  </Link>
+                )}
+              </li>
+            ))
+          ) : (
+            <li className="kh-search-empty">
+              찾는 내용이 없습니다. 상담으로 문의해 주시면 안내해 드립니다.
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function ProgramSelector({
+  selected,
+  setSelected,
+}: {
+  selected: number;
+  setSelected: (index: number) => void;
+}) {
   const program = programs[selected];
   return (
     <div className="kaec-program-browser">
@@ -298,14 +470,90 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
       return data as NewsItem[];
     },
   });
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
-  const columns = news
-    .filter((item) => item.display_tab === "ceo_column")
-    .slice(0, 2);
-  const latest = news
-    .filter((item) => item.display_tab === "today")
-    .slice(0, 3);
+  const email = useCopy();
+  const [videoOpen, setVideoOpen] = useState(false);
+  const videoButton = useRef<HTMLButtonElement>(null);
+  const [selectedProgram, setSelectedProgram] = useState(0);
+  const scrollTo = (id: string) => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  const chooseProgram = (index: number) => {
+    setSelectedProgram(index);
+    scrollTo("courses");
+    document
+      .getElementById(`program-tab-${index}`)
+      ?.focus({ preventScroll: true });
+  };
+  const openFirstSteps = () => {
+    const details = document.getElementById("ai-first") as HTMLDetailsElement | null;
+    if (details) details.open = true;
+    scrollTo("ai-first");
+  };
+  const closeVideo = () => {
+    setVideoOpen(false);
+    videoButton.current?.focus();
+  };
+
+  // One dated list, newest first, like kaiart's 협회·회원 소식. Up to two items per
+  // kind keep CEO columns, AI news and field records mixed.
+  const updates = [
+    ...news.filter((item) => item.display_tab === "ceo_column").slice(0, 2),
+    ...news.filter((item) => item.display_tab !== "ceo_column").slice(0, 2),
+  ]
+    .map((item) => ({
+      key: `news-${item.id}`,
+      kind: item.display_tab === "ceo_column" ? "CEO 칼럼" : "AI 소식",
+      title: item.title.replace(/^■\s*/, ""),
+      date: item.published_at?.slice(0, 10) || "",
+      to: `/news/${item.id}`,
+    }))
+    .concat(
+      records.slice(0, 2).map((record) => ({
+        key: `record-${record.id}`,
+        kind: "교육 현장",
+        title: record.title.trim(),
+        date: record.date?.slice(0, 10) || "",
+        to: "#records",
+      })),
+    )
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 5);
+
+  const searchEntries = useMemo<SearchEntry[]>(
+    () => [
+      ...programs.map((program) => ({
+        title: program.title,
+        hint: `교육 과정 · ${program.audience}`,
+        to: `/course/${program.slug}`,
+      })),
+      ...experiences.map((item) => ({
+        title: item.title,
+        hint: `실습·체험 · ${item.desc}`,
+        to: item.href,
+        external: item.external,
+      })),
+      ...allServices.map((item) => ({
+        title: item.name,
+        hint: `${item.category} · ${item.desc}`,
+        to: item.href,
+      })),
+      { title: "교육 상담 신청", hint: "전화·이메일 상담 안내", to: "#enrollment" },
+      { title: "강사 소개", hint: "함께하는 강사", to: "/instructor" },
+      ...news.map((item) => ({
+        title: item.title.replace(/^■\s*/, ""),
+        hint: item.display_tab === "ceo_column" ? "CEO 칼럼" : "AI 소식",
+        to: `/news/${item.id}`,
+      })),
+    ],
+    [news],
+  );
+  const latestRecord = records[0];
+
   return (
     <BranchLayout branchName="">
       <Helmet>
@@ -317,365 +565,292 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
           content="AI CEO 최고위과정부터 실무 활용, 기업 맞춤 교육까지. 한국AI에듀센터와 함께 배움을 실제 변화로 연결하세요."
         />
       </Helmet>
-      <div className="kaec-renewal">
-        <section
-          className="kaec-hero kaec-wrap"
-          aria-labelledby="kaec-home-title"
-        >
-          <div className="kaec-hero-copy">
-            <p className="kaec-eyebrow">
-              <span className="kaec-status-dot" />
-              한국AI에듀센터 · 교육과 컨설팅
-            </p>
-            <h1 id="kaec-home-title">
-              처음 배우는 AI부터,
-              <br />
-              업무에 쓰는 <span className="kaec-word-highlight">AI까지.</span>
-            </h1>
-            <p className="kaec-hero-description">
-              AI 기초부터 실무 활용, 경영 전략까지 배워보세요.
-              <br />
-              개인과 기업에 맞는 교육을 안내해 드립니다.
-            </p>
-            <div className="kaec-hero-actions">
-              <a href="#courses" className="kaec-button kaec-button-ink">
-                나에게 맞는 교육 찾기
-                <ArrowUpRight size={19} />
-              </a>
-              <a href="#enrollment" className="kaec-text-link">
-                교육 상담하기
-                <ArrowRight size={18} />
+      <div className="kaec-renewal kh-home">
+        <div className="kaec-wrap kh-inner">
+          {/* 1. 한 줄 소개와 첫 행동 */}
+          <div className="kh-identity">
+            <div className="kh-lead">
+              <p>
+                한국AI에듀센터는 AI를 처음 배우는 분부터 경영자까지,
+                일에 바로 쓰는 AI를 함께 배우는 곳입니다.
+              </p>
+              <a href="#enrollment" className="kh-primary">
+                교육 상담 신청
               </a>
             </div>
-            <div className="kaec-hero-footnote">
-              <span>기초부터 실무까지 함께합니다</span>
-              <a href="#courses" aria-label="교육 과정으로 내려가기">
-                <ArrowDown size={17} />
-                교육 과정 보기
+            <nav className="kh-actions" aria-label="센터 바로가기">
+              <Link to="/about">센터 소개</Link>
+              <Link to="/instructor">강사 보기</Link>
+              <button type="button" className="kh-outline kh-outline-soft" onClick={openFirstSteps}>
+                AI 처음 시작하기
+              </button>
+              <button
+                type="button"
+                className="kh-outline"
+                ref={videoButton}
+                onClick={() => setVideoOpen(true)}
+              >
+                <Play size={14} fill="currentColor" aria-hidden="true" />
+                센터 소개 영상
+              </button>
+            </nav>
+          </div>
+
+          {/* 2. 대표 과정 */}
+          <Showcase />
+
+          {/* 3. 처음 오신 분 */}
+          <aside className="kh-first-bar" aria-label="처음 오신 분 안내">
+            <a href="#start-guide" className="kh-first-cta">
+              처음 오셨나요? 나에게 맞는 과정 찾기
+            </a>
+            <a href="#courses" className="kh-first-link">
+              교육 과정 4가지 · 듣고 싶은 강의 고르기 <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </aside>
+
+          {/* 4. AI 처음 시작하기 */}
+          <FirstSteps />
+
+          {/* 5. 검색 + 최근 현장 사진 */}
+          <section className="kh-tools" aria-label="검색">
+            <HomeSearch entries={searchEntries} />
+            {latestRecord?.thumbnail_url && (
+              <a href="#records" className="kh-photo">
+                <img
+                  src={contentImage(latestRecord.thumbnail_url)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>
+                  {latestRecord.title.trim()} ·{" "}
+                  {latestRecord.date?.slice(0, 4)}년{" "}
+                  {Number(latestRecord.date?.slice(5, 7))}월 <ArrowUpRight size={14} aria-hidden="true" />
+                </span>
               </a>
-            </div>
-          </div>
-          <LearningSculpture />
-        </section>
-        <div className="kaec-belief-strip">
-          <div className="kaec-wrap">
-            <span>알아듣기 쉽게 배우고, 직접 해보는 AI 교육</span>
-            <p>
-              기초 이해 <span>↗</span> 직접 실습 <span>↗</span> 업무 활용
-            </p>
-          </div>
-        </div>
-        <section
-          id="courses"
-          className="kaec-section kaec-wrap"
-          aria-labelledby="kaec-courses-title"
-        >
-          <div className="kaec-section-heading">
-            <div>
-              <p className="kaec-eyebrow">교육 과정</p>
-              <h2 id="kaec-courses-title">
-                목적에 맞는 AI 교육을
-                <br />찾아보세요.
-              </h2>
-            </div>
-            <p className="kaec-section-description">
-              AI를 처음 배우는 분부터 경영자까지,
-              <br />
-              필요한 내용을 선택해 살펴보세요.
-            </p>
-          </div>
-          <ProgramSelector />
-        </section>
-        <section className="kaec-philosophy">
-          <div className="kaec-wrap kaec-philosophy-grid">
-            <p className="kaec-eyebrow">
-              교육 방식
-              <br />
-              <span>이해부터 현장 활용까지</span>
-            </p>
-            <div>
-              <h2>
-                설명을 듣고, 직접 해보고,
-                <br />
-                <span>내 업무에 적용해 봅니다.</span>
-              </h2>
-              <div className="kaec-approach-steps">
-                <article>
-                  <span>01 · 이해</span>
-                  <h3>쉽게 이해하고</h3>
-                  <p>
-                    AI가 무엇인지, 어떻게 활용하는지 기초부터 알아갑니다.
-                  </p>
-                </article>
-                <article>
-                  <span>02 · 실습</span>
-                  <h3>직접 경험하고</h3>
-                  <p>
-                    직접 도구를 사용하며 문서와 이미지 등 결과물을 만듭니다.
-                  </p>
-                </article>
-                <article>
-                  <span>03 · 활용</span>
-                  <h3>현장에 적용합니다</h3>
-                  <p>
-                    실제 업무 사례를 통해 배운 내용을 활용하는 방법을 익힙니다.
-                  </p>
-                </article>
-              </div>
-              <Link to="/instructor" className="kaec-text-link">
-                함께하는 강사 만나기
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </section>
-        <section
-          id="records"
-          className="kaec-section kaec-wrap"
-          aria-labelledby="kaec-records-title"
-        >
-          <div className="kaec-section-heading">
-            <div>
-              <p className="kaec-eyebrow">교육 실적</p>
-              <h2 id="kaec-records-title">
-                함께 배우는 현장을
-                <br />소개합니다.
-              </h2>
-            </div>
-            <Link to="/about" className="kaec-text-link">
-              한국AI에듀센터 소개
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          {recordsLoading ? (
-            <div
-              className="kaec-record-grid"
-              aria-label="교육 실적 불러오는 중"
-            >
-              <div className="kaec-loading-block" />
-              <div className="kaec-loading-block" />
-            </div>
-          ) : recordsError ? (
-            <p className="kaec-empty">
-              교육 실적을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
-            </p>
-          ) : records.length ? (
-            <div className="kaec-record-grid">
-              {records.slice(0, 4).map((record, index) => (
-                <article className="kaec-record" key={record.id}>
-                  <div className="kaec-record-photo">
-                    {record.thumbnail_url ? (
-                      <img
-                        src={contentImage(record.thumbnail_url)}
-                        alt={record.title.trim()}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <span>한국AI에듀센터 교육 현장</span>
-                    )}
-                    <span className="kaec-photo-label">
-                      교육 현장 {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <div className="kaec-record-meta">
-                    <span>교육 현장</span>
-                    <DateLabel value={record.date} />
-                  </div>
-                  <h3>{record.title.trim()}</h3>
-                  <p>{record.description}</p>
-                  {record.tags?.length > 0 && (
-                    <div className="kaec-record-tags">
-                      {record.tags.map((tag) => (
-                        <span key={tag}>
-                          {tag.startsWith("#") ? tag : `#${tag}`}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="kaec-empty">교육 현장 소식을 준비하고 있습니다.</p>
-          )}
-        </section>
-        <section id="insights" className="kaec-insights">
-          <div className="kaec-wrap kaec-section">
-            <div className="kaec-section-heading">
-              <div>
-                <p className="kaec-eyebrow">AI 소식과 칼럼</p>
-                <h2>
-                  알아두면 좋은 AI 소식,
-                  <br />함께 나누는 생각.
-                </h2>
-              </div>
-              <Link to="/news" className="kaec-text-link">
-                인사이트 전체 보기
-                <ArrowUpRight size={18} />
+            )}
+          </section>
+
+          {/* 6. 바로가기 */}
+          <nav className="kh-quick" aria-label="자주 찾는 메뉴">
+            <a href="#courses">교육 과정 <ArrowRight size={17} aria-hidden="true" /></a>
+            <a href="#records">교육 실적 <ArrowRight size={17} aria-hidden="true" /></a>
+            <Link to="/news">AI 소식 <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link to="/inquiry-board">질문·답변 <ArrowRight size={17} aria-hidden="true" /></Link>
+          </nav>
+
+          {/* 7. 센터 소식 */}
+          <section className="kh-section" id="insights" aria-labelledby="kh-news-title">
+            <div className="kh-heading">
+              <h2 id="kh-news-title">센터 소식</h2>
+              <Link to="/news">
+                소식 전체 보기 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
             {newsLoading ? (
-              <div
-                className="kaec-loading-block"
-                aria-label="인사이트 불러오는 중"
-              />
+              <div className="kaec-loading-block" aria-label="소식 불러오는 중" />
             ) : newsError ? (
               <p className="kaec-empty">
-                인사이트를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
+                소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
               </p>
-            ) : (
-              <div className="kaec-editorial-grid">
-                <div className="kaec-column-feature">
-                  <div className="kaec-editorial-label">
-                    <span>CEO 칼럼</span>
-                    <Link to="/news?tab=ceo_column">
-                      전체 보기
-                      <ArrowUpRight size={17} />
-                    </Link>
-                  </div>
-                  <span className="kaec-editorial-quote" aria-hidden="true">
-                    “
-                  </span>
-                  {columns.length ? (
+            ) : updates.length ? (
+              <ul className="kh-news">
+                {updates.map((item) => {
+                  const body = (
                     <>
-                      <Link
-                        to={`/news/${columns[0].id}`}
-                        className="kaec-feature-title"
-                      >
-                        {columns[0].title.replace(/^■\s*/, "")}
-                      </Link>
-                      <div className="kaec-feature-bottom">
-                        <div>
-                          <span>권재진의 CEO 칼럼</span>
-                          <DateLabel value={columns[0].published_at} />
-                        </div>
-                        <Link
-                          to={`/news/${columns[0].id}`}
-                          className="kaec-circle-link"
-                          aria-label="최신 CEO 칼럼 읽기"
-                        >
-                          <ArrowUpRight size={25} />
-                        </Link>
-                      </div>
+                      <span className="kh-news-kind">{item.kind}</span>
+                      <span className="kh-news-title">{item.title}</span>
+                      <DateLabel value={item.date} />
                     </>
-                  ) : (
-                    <p>CEO 칼럼을 준비하고 있습니다.</p>
-                  )}
-                </div>
-                <div className="kaec-news-list">
-                  <div className="kaec-editorial-label">
-                    <span>오늘의 AI 소식</span>
-                    <Link to="/news">
-                      오늘의 AI 소식
-                      <ArrowUpRight size={17} />
-                    </Link>
-                  </div>
-                  {latest.length ? (
-                    latest.map((item, index) => (
-                      <Link
-                        to={`/news/${item.id}`}
-                        className="kaec-news-row"
-                        key={item.id}
-                      >
-                        <span className="kaec-news-index">0{index + 1}</span>
-                        <div>
-                          <DateLabel value={item.published_at} />
-                          <h3>{item.title}</h3>
-                          <p>{item.summary}</p>
-                        </div>
-                        <ArrowUpRight size={20} aria-hidden="true" />
-                      </Link>
-                    ))
-                  ) : (
-                    <p className="kaec-empty">
-                      새로운 AI 소식을 준비하고 있습니다.
-                    </p>
-                  )}
-                </div>
-              </div>
+                  );
+                  return (
+                    <li key={item.key}>
+                      {item.to.startsWith("#") ? (
+                        <a href={item.to}>{body}</a>
+                      ) : (
+                        <Link to={item.to}>{body}</Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="kaec-empty">새로운 소식을 준비하고 있습니다.</p>
             )}
-          </div>
-        </section>
-        {infographics.length > 0 && (
-          <section className="kaec-section kaec-wrap" id="infographics">
-            <div className="kaec-section-heading">
-              <div>
-                <p className="kaec-eyebrow">AI 인포그래픽</p>
-                <h2>한 장으로 만나는 AI.</h2>
+            <div className="kh-related">
+              <Link to="/news?tab=ceo_column">CEO 칼럼 <ArrowRight size={15} aria-hidden="true" /></Link>
+              <Link to="/blog">블로그 <ArrowRight size={15} aria-hidden="true" /></Link>
+              <Link to="/inquiry-board">교육 문의 게시판 <ArrowRight size={15} aria-hidden="true" /></Link>
+            </div>
+          </section>
+
+          {/* 8. 교육 과정 */}
+          <section className="kh-section" id="courses" aria-labelledby="kh-courses-title">
+            <div className="kh-heading">
+              <h2 id="kh-courses-title">교육 과정</h2>
+              <Link to="/instructor">
+                강사 만나기 <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="kaec-start-guide" id="start-guide">
+              <div className="kaec-start-copy">
+                <p className="kaec-eyebrow">처음 오셨나요?</p>
+                <h3 className="kh-start-title">어떤 분이신가요?</h3>
+                <p>고르시면 맞는 교육 과정을 바로 보여 드립니다.</p>
+              </div>
+              <div className="kaec-start-options">
+                {audienceGuide.map((item) => (
+                  <button
+                    type="button"
+                    key={item.label}
+                    onClick={() => chooseProgram(item.program)}
+                  >
+                    <strong>{item.label}</strong>
+                    <span>{item.hint}</span>
+                    <ArrowDownRight size={20} aria-hidden="true" />
+                  </button>
+                ))}
               </div>
             </div>
-            <div className="kaec-infographic-grid">
-              {infographics.map((item) => (
-                <a
-                  href={item.image_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  key={item.id}
-                >
-                  <img src={item.image_url} alt={item.title} loading="lazy" />
-                  <h3>
-                    {item.title}
-                    <ArrowUpRight size={18} />
-                  </h3>
-                </a>
+            <div className="kh-program-wrap">
+              <ProgramSelector
+                selected={selectedProgram}
+                setSelected={setSelectedProgram}
+              />
+            </div>
+          </section>
+
+          {/* 9. 교육 실적 */}
+          <section className="kh-section" id="records" aria-labelledby="kh-records-title">
+            <div className="kh-heading">
+              <h2 id="kh-records-title">교육 실적</h2>
+              <Link to="/about">
+                센터 소개 <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            {recordsLoading ? (
+              <div className="kh-cards" aria-label="교육 실적 불러오는 중">
+                <div className="kaec-loading-block" />
+                <div className="kaec-loading-block" />
+              </div>
+            ) : recordsError ? (
+              <p className="kaec-empty">
+                교육 실적을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
+              </p>
+            ) : records.length ? (
+              <div className="kh-cards kh-record-cards">
+                {records.slice(0, 4).map((record) => (
+                  <article className="kh-record" key={record.id}>
+                    <div className="kh-record-photo">
+                      {record.thumbnail_url ? (
+                        <img
+                          src={contentImage(record.thumbnail_url)}
+                          alt={record.title.trim()}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <span>한국AI에듀센터 교육 현장</span>
+                      )}
+                    </div>
+                    <div className="kh-record-body">
+                      <DateLabel value={record.date} />
+                      <h3>{record.title.trim()}</h3>
+                      <p>{record.description}</p>
+                      {record.tags?.length > 0 && (
+                        <div className="kh-record-tags">
+                          {record.tags.map((tag) => (
+                            <span key={tag}>
+                              {tag.startsWith("#") ? tag : `#${tag}`}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="kaec-empty">교육 현장 소식을 준비하고 있습니다.</p>
+            )}
+          </section>
+
+          {/* 10. 실습·체험 (kaiart 창작·체험) */}
+          <section className="kh-section" id="experience" aria-labelledby="kh-exp-title">
+            <div className="kh-heading">
+              <h2 id="kh-exp-title">실습·체험</h2>
+              <Link to="/experience">
+                전체 둘러보기 <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="kh-cards">
+              {experiences.slice(0, 4).map((item) => (
+                <ExperienceCard key={item.href} item={item} compact />
+              ))}
+            </div>
+            <div className="kh-related">
+              {experiences.slice(4, 7).map((item) =>
+                item.external ? (
+                  <a key={item.href} href={item.href}>
+                    {item.title} <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <Link key={item.href} to={item.href}>
+                    {item.title} <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                ),
+              )}
+              <Link to="/experience">
+                실습·체험 전체 둘러보기 <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+
+          {infographics.length > 0 && (
+            <section className="kh-section" id="infographics" aria-labelledby="kh-info-title">
+              <div className="kh-heading">
+                <h2 id="kh-info-title">한 장으로 만나는 AI</h2>
+              </div>
+              <div className="kaec-infographic-grid">
+                {infographics.map((item) => (
+                  <a
+                    href={item.image_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    key={item.id}
+                  >
+                    <img src={item.image_url} alt={item.title} loading="lazy" />
+                    <h3>
+                      {item.title}
+                      <ArrowUpRight size={18} />
+                    </h3>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 11. 자주 묻는 질문 */}
+          <section className="kh-section" aria-labelledby="kh-faq-title">
+            <div className="kh-heading">
+              <h2 id="kh-faq-title">자주 묻는 질문</h2>
+            </div>
+            <div className="kaec-faq-list">
+              {questions.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>
+                    {question}
+                    <Plus size={19} aria-hidden="true" />
+                  </summary>
+                  <p>{answer}</p>
+                </details>
               ))}
             </div>
           </section>
-        )}
-        <section className="kaec-explore kaec-wrap">
-          <div>
-            <p className="kaec-eyebrow">학습 자료</p>
-            <h2>
-              필요할 때 꺼내 쓰는
-              <br />AI 활용 자료.
-            </h2>
-          </div>
-          <div className="kaec-explore-links">
-            {[
-              {
-                title: "AI 도구 가이드",
-                en: "어떤 도구를 쓸지 고민될 때",
-                to: "/ai-tools-guide",
-              },
-              {
-                title: "프롬프트 라이브러리",
-                en: "좋은 질문을 만드는 데 도움이 되는 예시",
-                to: "/prompt-library",
-              },
-              { title: "전체 서비스", en: "센터의 서비스 한눈에 보기", to: "/services" },
-            ].map((item) => (
-              <Link key={item.to} to={item.to}>
-                <span>
-                  <small>{item.en}</small>
-                  <strong>{item.title}</strong>
-                </span>
-                <ArrowUpRight size={28} />
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section className="kaec-faq kaec-wrap">
-          <div>
-            <p className="kaec-eyebrow">자주 묻는 질문</p>
-            <h2>
-              궁금한 점이
-              <br />
-              있으신가요?
-            </h2>
-          </div>
-          <div className="kaec-faq-list">
-            {questions.map(([question, answer]) => (
-              <details key={question}>
-                <summary>
-                  {question}
-                  <Plus size={19} aria-hidden="true" />
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        </div>
+
+        {/* 12. 상담 */}
         <section id="enrollment" className="kaec-contact">
           <div className="kaec-wrap">
             <div className="kaec-contact-top">
@@ -707,30 +882,23 @@ const BranchPage = (_props: { branch: "yongin" | "ulsan" }) => {
                 <button
                   type="button"
                   className="kaec-copy"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText("jjk2469@naver.com");
-                      setCopied(true);
-                      setCopyError(false);
-                    } catch {
-                      setCopyError(true);
-                    }
-                  }}
+                  onClick={() => email.copy("jjk2469@naver.com")}
                   aria-label="상담 이메일 주소 복사"
                 >
-                  {copied ? <Check size={15} /> : <Copy size={15} />}
-                  {copied ? "복사 완료" : "주소 복사"}
+                  {email.state === "done" ? <Check size={15} /> : <Copy size={15} />}
+                  {email.state === "done" ? "복사 완료" : "주소 복사"}
                 </button>
               </div>
             </div>
             <p className="kaec-contact-note" role="status">
-              {copyError
+              {email.state === "error"
                 ? "주소를 복사하지 못했습니다. jjk2469@naver.com을 직접 복사해 주세요."
                 : "온라인 신청 기능은 준비 중입니다. 전화 또는 이메일로 문의해 주세요."}
             </p>
           </div>
         </section>
       </div>
+      {videoOpen && <IntroVideo onClose={closeVideo} />}
     </BranchLayout>
   );
 };

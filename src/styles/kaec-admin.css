@@ -1,0 +1,299 @@
+/* ══ KAEC 관리자 (/cms) ══ */
+.ka-page,
+.ka-gate {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px clamp(16px, 4vw, 40px) 80px;
+  color: #18201d;
+}
+.ka-gate {
+  max-width: 560px;
+  padding-top: 64px;
+  text-align: center;
+}
+.ka-gate h1,
+.ka-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.ka-gate p {
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+.ka-gate-kicker {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5d7341;
+}
+.ka-gate-help {
+  color: #5f685c;
+  font-size: 15px;
+  word-break: keep-all;
+}
+.ka-gate .ka-btn {
+  margin: 8px 0 20px;
+}
+.ka-link {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ka-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #b9c6a8;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  color: #18201d;
+  cursor: pointer;
+}
+.ka-btn-primary {
+  background: #1f4a3a;
+  border-color: #1f4a3a;
+  color: #fff;
+}
+.ka-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d9ddd0;
+}
+.ka-muted {
+  margin: 0;
+  color: #5f685c;
+  font-size: 15px;
+}
+.ka-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 15px;
+}
+.ka-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0 8px;
+  overflow-x: auto;
+}
+.ka-tabs button {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 8px 20px;
+  border: 1px solid #c9d0c0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b3530;
+  cursor: pointer;
+}
+.ka-tabs button[aria-current="page"] {
+  background: #1f4a3a;
+  border-color: #1f4a3a;
+  color: #fff;
+}
+.ka-section {
+  padding-top: 18px;
+}
+.ka-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ka-section-head h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.ka-section-head p {
+  margin: 0;
+  max-width: 640px;
+  color: #5f685c;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.ka-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid #18201d;
+}
+.ka-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #e0e3d8;
+}
+.ka-list-main {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.ka-list-main strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ka-list-main time {
+  flex: 0 0 auto;
+  font-size: 14px;
+  color: #757d70;
+}
+.ka-badge {
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e6ecd6;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3d5a2a;
+}
+.ka-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.ka-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ka-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ka-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ka-row > .ka-field {
+  flex: 1 1 160px;
+}
+.ka-row > .ka-grow {
+  flex: 2 1 260px;
+}
+.ka-select {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid hsl(var(--input));
+  border-radius: 6px;
+  background: #fff;
+  font-size: 15px;
+}
+.ka-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #d9ddd0;
+  border-radius: 10px;
+}
+.ka-fieldset legend {
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .ka-list li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ka-list-main {
+    flex-wrap: wrap;
+  }
+  .ka-list-main strong {
+    flex-basis: 100%;
+    order: 2;
+    white-space: normal;
+  }
+  .ka-list-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* 로그인 */
+.ka-login {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  text-align: left;
+  padding: 28px 24px;
+  border: 1px solid #d9ddd0;
+  border-radius: 16px;
+  background: #fff;
+}
+.ka-login h1 {
+  margin: 0;
+}
+.ka-login-label {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ka-password {
+  display: flex;
+  border: 1px solid #b7bfaf;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ka-password:focus-within {
+  outline: 3px solid #526c2e;
+  outline-offset: 2px;
+}
+.ka-password input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+}
+.ka-password button {
+  width: 48px;
+  border: 0;
+  border-left: 1px solid #e0e3d8;
+  background: #f6f7f2;
+  cursor: pointer;
+}
+.ka-login-submit {
+  justify-content: center;
+  margin-top: 4px;
+}
+.ka-login .ka-small {
+  font-size: 13px;
+}
+.ka-login .ka-link {
+  align-self: center;
+}

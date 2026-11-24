@@ -1,27 +1,48 @@
 import { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUp, MessageCircle } from "lucide-react";
 
+/**
+ * Floating 상담하기 + 맨 위로 buttons (kaiart.or.kr style). The logo row with the
+ * header's 상담하기 scrolls away, so the consult button takes over once it does.
+ */
 export const ScrollToTopButton = () => {
   const [visible, setVisible] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 300);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   if (!visible) return null;
 
+  const goToConsult = () => {
+    if (pathname !== "/") return;
+    document.getElementById("enrollment")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  };
+
   return (
-    <Button
-      size="icon"
-      variant="secondary"
-      className="fixed bottom-24 right-4 z-40 h-10 w-10 rounded-full shadow-lg border border-border md:bottom-6"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      aria-label="상단으로 이동"
-    >
-      <ArrowUp className="h-5 w-5" />
-    </Button>
+    <div className="kaec-floating">
+      <Link to="/#enrollment" className="kaec-floating-consult" onClick={goToConsult}>
+        <MessageCircle size={18} aria-hidden="true" />
+        상담하기
+      </Link>
+      <button
+        type="button"
+        className="kaec-floating-top"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="맨 위로 이동"
+      >
+        <ArrowUp size={18} aria-hidden="true" />
+        <span>맨 위로</span>
+      </button>
+    </div>
   );
 };

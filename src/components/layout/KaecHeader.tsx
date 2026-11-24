@@ -5,10 +5,10 @@ import kaecLogo from "@/assets/optimized/kaec-logo.webp";
 import "./kaec-shell.css";
 
 const navigation = [
+  { title: "센터 소개", href: "/about" },
   { title: "교육 과정", href: "/#courses" },
   { title: "AI 소식", href: "/news" },
   { title: "교육 실적", href: "/#records" },
-  { title: "센터 소개", href: "/about" },
   { title: "전체 서비스", href: "/services" },
 ];
 
@@ -68,11 +68,14 @@ export const KaecHeader = () => {
   };
 
   const isActive = (href: string) =>
-    href.includes("#")
+    href === "/"
+      ? location.pathname === "/" && !location.hash
+      : href.includes("#")
       ? `${location.pathname}${location.hash}` === href
       : location.pathname === href || location.pathname.startsWith(`${href}/`);
 
   return (
+    <>
     <header className="kaec-header">
       <a href="#kaec-main" className="kaec-skip-link">
         본문으로 건너뛰기
@@ -99,22 +102,6 @@ export const KaecHeader = () => {
             <span>한국AI에듀센터</span>
           </span>
         </Link>
-
-        <nav className="kaec-desktop-nav" aria-label="주 메뉴">
-          {navigation.map(({ title, href }) => (
-            <Link
-              key={href}
-              to={href}
-              onClick={() => handleLink(href)}
-              className={
-                isActive(href) ? "kaec-nav-link is-active" : "kaec-nav-link"
-              }
-              aria-current={isActive(href) ? "page" : undefined}
-            >
-              {title}
-            </Link>
-          ))}
-        </nav>
 
         <div className="kaec-header-actions">
           <div
@@ -211,5 +198,26 @@ export const KaecHeader = () => {
         </div>
       </nav>
     </header>
+    {/* Menu tabs stay pinned while the logo row scrolls away (kaiart.or.kr style). */}
+    <nav className="kaec-tab-nav" aria-label="주 메뉴">
+      <div className="kaec-shell-container kaec-tab-row">
+        {[{ title: "홈", href: "/" }, ...navigation].map(({ title, href }) => (
+          <Link
+            key={href}
+            to={href}
+            onClick={() => handleLink(href)}
+            className={
+              href === "/"
+                ? `kaec-tab-link kaec-tab-home${isActive(href) ? " is-active" : ""}`
+                : `kaec-tab-link${isActive(href) ? " is-active" : ""}`
+            }
+            aria-current={isActive(href) ? "page" : undefined}
+          >
+            {title}
+          </Link>
+        ))}
+      </div>
+    </nav>
+    </>
   );
 };

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BlogRichEditor } from "@/components/blog/BlogRichEditor";
-import { useAuth } from "@/hooks/useAuth";
 import { ArrowLeft, Save } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,13 +15,13 @@ export default function CeoColumnWrite() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const isEditMode = !!id;
-  const { isAdmin, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [facebookUrl, setFacebookUrl] = useState("");
+  const [publishedAt, setPublishedAt] = useState(new Date().toISOString().split("T")[0]);
   const [isLoadingPost, setIsLoadingPost] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -40,17 +39,12 @@ export default function CeoColumnWrite() {
             setTitle(data.title);
             setContent(data.content || "");
             setFacebookUrl(data.source_url || "");
+            if (data.published_at) setPublishedAt(String(data.published_at).slice(0, 10));
           }
           setIsLoadingPost(false);
         });
     }
   }, [id, isEditMode]);
-
-  useEffect(() => {
-    if (!authLoading && !isAdmin) {
-      navigate("/news");
-    }
-  }, [isAdmin, authLoading, navigate]);
 
   const generateSummary = (htmlContent: string): string => {
     const div = document.createElement("div");
@@ -81,7 +75,8 @@ export default function CeoColumnWrite() {
         thumbnail_url: extractThumbnail(content) || null,
         topic: "generative_ai" as const,
         difficulty: "입문" as const,
-        published_at: new Date().toISOString().split("T")[0],
+        // Editing keeps the original date; a new column is dated today.
+        published_at: publishedAt,
         read_time_minutes: Math.max(1, Math.ceil((content.length || 0) / 500)),
         source_name: "권재진 CEO",
         source_url: facebookUrl.trim() || null,
@@ -104,16 +99,20 @@ export default function CeoColumnWrite() {
 
       queryClient.invalidateQueries({ queryKey: ["news"] });
       queryClient.invalidateQueries({ queryKey: ["admin-news"] });
-      navigate("/news");
+      navigate("/cms?tab=ceo");
     } catch (error) {
       console.error("Save error:", error);
-      toast({ title: "저장 실패", variant: "destructive" });
+      toast({
+        title: "저장 실패",
+        description: error instanceof Error ? error.message : (error as { message?: string })?.message,
+        variant: "destructive",
+      });
     } finally {
       setIsSaving(false);
     }
   };
 
-  if (authLoading || isLoadingPost) {
+  if (isLoadingPost) {
     return (
       <Layout>
         <div className="container-kaec py-12">
@@ -124,8 +123,6 @@ export default function CeoColumnWrite() {
     );
   }
 
-  if (!isAdmin) return null;
-
   return (
     <Layout>
       <Helmet>
@@ -134,9 +131,9 @@ export default function CeoColumnWrite() {
 
       <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b">
         <div className="container-kaec py-3 flex items-center justify-between gap-4">
-          <Button variant="ghost" size="sm" onClick={() => navigate("/news")} className="gap-2">
+          <Button variant="ghost" size="sm" onClick={() => navigate("/cms?tab=ceo")} className="gap-2">
             <ArrowLeft className="h-4 w-4" />
-            뉴스로 돌아가기
+            관리자 화면으로
           </Button>
           <Button onClick={handleSave} disabled={isSaving} className="gap-2">
             <Save className="h-4 w-4" />
