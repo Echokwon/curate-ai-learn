@@ -642,3 +642,92 @@
     display: none;
   }
 }
+
+/* ── 관련 사이트: 머리글 링크 + 오른쪽 배너 ── */
+.kaec-site-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kaec-site-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #cfd3c7;
+  font-size: 14px;
+  font-weight: 700;
+  color: #18201d;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+.kaec-site-link.is-rqi:hover {
+  background: #e6ecd6;
+  border-color: #b8cf8a;
+}
+.kaec-site-link.is-kisax:hover {
+  background: #e3edf9;
+  border-color: #9fbbe0;
+}
+.kaec-side-banners {
+  display: none;
+}
+@media (min-width: 1440px) {
+  .kaec-side-banners {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 104px;
+    transform: translateY(-50%);
+  }
+  .kaec-side-banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 12px 30px;
+    border-radius: 14px;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(24, 32, 29, 0.18);
+    transition: transform 0.2s;
+  }
+  .kaec-side-banner:hover {
+    transform: translateX(-3px);
+  }
+  .kaec-side-banner.is-rqi {
+    background: linear-gradient(160deg, #2b5a45, #173d32);
+  }
+  .kaec-side-banner.is-kisax {
+    background: linear-gradient(160deg, #1b3f6b, #091d35);
+  }
+  .kaec-side-banner small {
+    font-size: 11px;
+    opacity: 0.75;
+  }
+  .kaec-side-banner strong {
+    font-size: 15px;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .kaec-side-banner span {
+    font-size: 11px;
+    line-height: 1.45;
+    opacity: 0.85;
+    word-break: keep-all;
+  }
+  .kaec-side-banner svg {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .kaec-site-links {
+    display: none;
+  }
+}

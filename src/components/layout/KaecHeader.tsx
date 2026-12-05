@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { relatedSites } from "@/data/relatedSites";
 import kaecLogo from "@/assets/optimized/kaec-logo.webp";
 import "./kaec-shell.css";
 
@@ -15,42 +16,26 @@ const navigation = [
 export const KaecHeader = () => {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [relatedOpen, setRelatedOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const relatedRef = useRef<HTMLDivElement>(null);
-  const relatedToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(
     () => {
       setMenuOpen(false);
-      setRelatedOpen(false);
     },
     [location.pathname, location.hash, location.search],
   );
 
   useEffect(() => {
-    if (!menuOpen && !relatedOpen) return;
+    if (!menuOpen) return;
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        setRelatedOpen(false);
-        (relatedOpen ? relatedToggleRef : toggleRef).current?.focus();
+        toggleRef.current?.focus();
       }
     };
     document.addEventListener("keydown", onEscape);
     return () => document.removeEventListener("keydown", onEscape);
-  }, [menuOpen, relatedOpen]);
-
-  useEffect(() => {
-    if (!relatedOpen) return;
-    const onOutsideClick = (event: PointerEvent) => {
-      if (!relatedRef.current?.contains(event.target as Node)) {
-        setRelatedOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onOutsideClick);
-    return () => document.removeEventListener("pointerdown", onOutsideClick);
-  }, [relatedOpen]);
+  }, [menuOpen]);
 
   const handleLink = (href: string) => {
     setMenuOpen(false);
@@ -104,40 +89,13 @@ export const KaecHeader = () => {
         </Link>
 
         <div className="kaec-header-actions">
-          <div
-            className="kaec-related"
-            ref={relatedRef}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setRelatedOpen(false);
-              }
-            }}
-          >
-            <button
-              type="button"
-              className="kaec-related-toggle"
-              ref={relatedToggleRef}
-              aria-expanded={relatedOpen}
-              aria-controls="kaec-related-navigation"
-              onClick={() => setRelatedOpen((open) => !open)}
-            >
-              관련 사이트 <ChevronDown size={16} aria-hidden="true" />
-            </button>
-            <nav
-              id="kaec-related-navigation"
-              className="kaec-related-panel"
-              aria-label="관련 사이트"
-              hidden={!relatedOpen}
-            >
-              <a href="/rqi/">
-                <span>
-                  <strong>바른질문연구소</strong>
-                  <small>비판적 사고와 시민교육</small>
-                </span>
-                <ArrowUpRight size={19} aria-hidden="true" />
+          <nav className="kaec-site-links" aria-label="관련 사이트">
+            {relatedSites.map((site) => (
+              <a key={site.href} href={site.href} className={`kaec-site-link is-${site.tone}`} title={site.name}>
+                {site.short}
               </a>
-            </nav>
-          </div>
+            ))}
+          </nav>
           <Link
             to="/#enrollment"
             className="kaec-contact-link"
@@ -184,13 +142,15 @@ export const KaecHeader = () => {
           ))}
           <div className="kaec-mobile-related">
             <p>관련 사이트</p>
-            <a href="/rqi/">
-              <span>
-                <strong>바른질문연구소</strong>
-                <small>비판적 사고와 시민교육</small>
-              </span>
-              <ArrowUpRight size={19} aria-hidden="true" />
-            </a>
+            {relatedSites.map((site) => (
+              <a key={site.href} href={site.href}>
+                <span>
+                  <strong>{site.name}</strong>
+                  <small>{site.desc}</small>
+                </span>
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+            ))}
           </div>
           <p className="kaec-mobile-note">
             교육 과정이 궁금하시면 편하게 문의해 주세요.
