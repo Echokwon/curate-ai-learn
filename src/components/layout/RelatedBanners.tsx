@@ -11,9 +11,8 @@ export const RelatedBanners = () => {
     <aside className="kaec-side-banners" aria-label="관련 사이트 바로가기">
       {relatedSites.map((site) => (
         <a key={site.href} href={site.href} className={`kaec-side-banner is-${site.tone}`}>
-          <small>관련 사이트</small>
-          <strong>{site.short}</strong>
-          <span>{site.desc}</span>
+          <small>{site.short}</small>
+          <strong>{site.desc}</strong>
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       ))}

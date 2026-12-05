@@ -682,15 +682,15 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 104px;
+    width: 132px;
     transform: translateY(-50%);
   }
   .kaec-side-banner {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 14px 12px 30px;
+    gap: 6px;
+    padding: 16px 14px 34px;
     border-radius: 14px;
     color: #fff;
     box-shadow: 0 10px 24px rgba(24, 32, 29, 0.18);
@@ -706,18 +706,16 @@
     background: linear-gradient(160deg, #1b3f6b, #091d35);
   }
   .kaec-side-banner small {
-    font-size: 11px;
-    opacity: 0.75;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.82);
   }
   .kaec-side-banner strong {
-    font-size: 15px;
-    line-height: 1.3;
-    word-break: keep-all;
-  }
-  .kaec-side-banner span {
-    font-size: 11px;
-    line-height: 1.45;
-    opacity: 0.85;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
     word-break: keep-all;
   }
   .kaec-side-banner svg {
