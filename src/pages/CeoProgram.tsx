@@ -257,12 +257,44 @@ const CeoProgram = () => {
               <h2 id="kc-cert">AI CEO 리더십 수료증</h2>
               <p className="kc-lead">전 과정을 마치면 한국AI에듀센터 「AI CEO 최고위과정」 수료증이 발급됩니다. AI 시대 경영 리더로서의 학습 이력을 증명합니다.</p>
             </div>
-            <div className="kc-cert-card" aria-label="수료증 예시">
-              <small>CERTIFICATE OF COMPLETION</small>
-              <strong>수 료 증</strong>
-              <span>KAEC AI CEO 최고위과정 1기</span>
-              <i>한국AI에듀센터</i>
-            </div>
+            <figure className="kc-certificate" aria-label="수료증 예시">
+              <span className="kc-cf-corner is-tr" aria-hidden="true" />
+              <span className="kc-cf-corner is-bl" aria-hidden="true" />
+              <span className="kc-cf-ribbon" aria-hidden="true">
+                <span className="kc-cf-medal">
+                  <b>AI CEO</b>
+                  <small>LEADERSHIP</small>
+                </span>
+              </span>
+              <div className="kc-cf-paper">
+                <p className="kc-cf-no">제 2027-0001호</p>
+                <p className="kc-cf-org">한국AI에듀센터 인증 과정</p>
+                <h3 className="kc-cf-title">
+                  <span>AI CEO</span> 리더십 수료증
+                </h3>
+                <p className="kc-cf-en">CERTIFICATE OF COMPLETION</p>
+                <p className="kc-cf-name">
+                  홍 길 동 <small>님</small>
+                </p>
+                <p className="kc-cf-body">
+                  위 사람은 한국AI에듀센터가 주관한
+                  <br />
+                  <b>『AI CEO 최고위과정』</b>
+                  <br />전 과정을 성실히 수료하였기에 이 수료증을 수여합니다.
+                </p>
+                <p className="kc-cf-date">2027년 5월 12일</p>
+                <div className="kc-cf-sign">
+                  <div>
+                    <strong>한국AI에듀센터</strong>
+                    <span>
+                      대표 <b>권 재 진</b>
+                    </span>
+                  </div>
+                  <span className="kc-cf-seal">한국AI<br />에듀센터<br />대표인</span>
+                </div>
+              </div>
+              <figcaption>※ 수료증 예시 이미지입니다. 성함·번호·날짜는 수료 시 기재됩니다.</figcaption>
+            </figure>
           </div>
         </section>
 

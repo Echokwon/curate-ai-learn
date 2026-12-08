@@ -86,11 +86,6 @@
 .kc-cards4 h3 { margin: 8px 0 8px; font-size: 18px; }
 .kc-cards4 p { margin: 0; font-size: 15px; line-height: 1.7; color: #5a6159; word-break: keep-all; }
 
-.kc-cert { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.kc-cert-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 24px; border: 6px double var(--kc-gold); border-radius: 6px; background: #fbf8ef; color: var(--kc-ink); text-align: center; font-family: Georgia, "Noto Serif KR", serif; }
-.kc-cert-card small { letter-spacing: .2em; color: #8a7a52; }
-.kc-cert-card strong { font-size: 34px; letter-spacing: .3em; }
-.kc-cert-card i { margin-top: 10px; font-style: normal; color: #8a7a52; }
 
 .kc-info { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 28px 0 0; }
 .kc-info div { padding: 20px; border-radius: 12px; background: var(--kc-bg2); }
@@ -132,7 +127,7 @@
 .kc-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 
 @media (max-width: 900px) {
-  .kc-advisors, .kc-cert, .kc-faq, .kc-apply { grid-template-columns: 1fr; }
+  .kc-advisors, .kc-faq, .kc-apply { grid-template-columns: 1fr; }
   .kc-cards4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .kc-info { grid-template-columns: 1fr 1fr; }
 }
@@ -149,3 +144,33 @@
   .kc-detail { margin-left: 0; }
   .kc-stats li { padding: 4px 14px; }
 }
+
+/* 수료증 예시 (상장 디자인) */
+.kc-cert { display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+.kc-cert .kc-lead { max-width: 620px; margin-inline: auto; }
+.kc-certificate { position: relative; width: min(860px, 100%); margin: 0; aspect-ratio: 4 / 3; padding: 3.2%; overflow: hidden; background: #0e3426; box-shadow: 0 24px 60px rgba(0,0,0,.45); container-type: inline-size; }
+.kc-cf-corner { position: absolute; width: 46%; height: 18%; background: linear-gradient(90deg, transparent, #f3d98f 40%, #b8892f 60%, transparent); opacity: .9; z-index: 1; }
+.kc-cf-corner.is-tr { top: 3%; right: -14%; transform: rotate(32deg); }
+.kc-cf-corner.is-bl { bottom: 3%; left: -14%; transform: rotate(32deg); }
+.kc-cf-paper { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3cqw; padding: 4cqw 6cqw 4cqw 20cqw; background: radial-gradient(circle at 80% 55%, rgba(201,164,92,.07), transparent 40%), #fffdf8; outline: 2px solid #c9a45c; outline-offset: -1.4cqw; color: #1a2a22; font-family: "Pretendard Variable", Pretendard, sans-serif; text-align: center; }
+.kc-cf-ribbon { position: absolute; z-index: 3; top: 0; left: 7%; width: 14%; height: 47%; background: linear-gradient(90deg, #0a2a1e, #134634 50%, #0a2a1e); border-inline: 2px solid #c9a45c; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%); }
+.kc-cf-medal { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 15cqw; height: 15cqw; border-radius: 50%; background: radial-gradient(circle, #154a37 55%, #0d3325 56%); border: .7cqw solid #d9b768; box-shadow: 0 0 0 .3cqw #8a6a26, 0 .6cqw 1.6cqw rgba(0,0,0,.4); color: #f6e3ac; font-family: Georgia, serif; }
+.kc-cf-medal b { font-size: 2.4cqw; line-height: 1; }
+.kc-cf-medal small { margin-top: .4cqw; font-size: 1cqw; letter-spacing: .08em; }
+.kc-cf-no { position: absolute; top: 5cqw; right: 6cqw; margin: 0; font-size: 1.5cqw; color: #444; }
+.kc-cf-org { margin: 0; font-size: 2.3cqw; font-weight: 800; letter-spacing: -.02em; }
+.kc-cf-title { margin: 0; font-family: Georgia, "Noto Serif KR", serif; font-size: 5.4cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: #123527; white-space: nowrap; }
+.kc-cf-title span { background: linear-gradient(180deg, #e3c27f, #a8782a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kc-cf-en { margin: 0; padding-top: .8cqw; border-top: 1px solid #d8c08a; font-family: Georgia, serif; font-size: 1.7cqw; letter-spacing: .22em; color: #a07a34; }
+.kc-cf-name { margin: 1.6cqw 0 0; padding: 0 6cqw .6cqw; border-bottom: 1px solid #d8c08a; font-size: 3.6cqw; font-weight: 800; letter-spacing: .18em; }
+.kc-cf-name small { font-size: 1.9cqw; letter-spacing: 0; font-weight: 600; }
+.kc-cf-body { margin: .6cqw 0 0; font-size: 1.85cqw; line-height: 1.75; color: #2b3530; }
+.kc-cf-body b { font-family: Georgia, "Noto Serif KR", serif; font-size: 2.1cqw; color: #123527; }
+.kc-cf-date { margin: .4cqw 0 0; padding-bottom: .5cqw; border-bottom: 1px solid #d8c08a; font-size: 1.7cqw; }
+.kc-cf-sign { display: flex; align-items: center; gap: 2cqw; margin-top: 1.4cqw; }
+.kc-cf-sign div { display: flex; flex-direction: column; align-items: flex-end; gap: .4cqw; }
+.kc-cf-sign strong { font-size: 2.6cqw; font-weight: 800; color: #123527; }
+.kc-cf-sign span { font-size: 1.6cqw; }
+.kc-cf-sign span b { font-size: 2.1cqw; letter-spacing: .1em; }
+.kc-cf-seal { display: flex; align-items: center; justify-content: center; width: 8cqw; height: 8cqw; border: .45cqw solid #b0263a; border-radius: .6cqw; color: #b0263a; font-family: Georgia, "Noto Serif KR", serif; font-size: 1.35cqw; font-weight: 800; line-height: 1.25; text-align: center; transform: rotate(-4deg); opacity: .88; }
+.kc-certificate figcaption { position: absolute; z-index: 4; left: 0; right: 0; bottom: .6%; font-size: 12px; color: #c9d2c6; text-align: center; }
