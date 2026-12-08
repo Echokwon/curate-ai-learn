@@ -18,7 +18,7 @@ export const ScrollToTopButton = () => {
   }, []);
 
   // Board and admin pages have their own buttons near the bottom; floating ones would cover them.
-  const formPage = /^\/(inquiry|cms|news\/ceo-column\/write)/.test(pathname);
+  const formPage = /^\/(inquiry|cms|ceo-program|news\/ceo-column\/write)/.test(pathname);
   if (!visible || formPage) return null;
 
   const goToConsult = () => {

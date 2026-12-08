@@ -59,6 +59,7 @@ const LiveClass = lazy(() => import("./pages/LiveClass"));
 const AIStartupBuilder = lazy(() => import("./pages/AIStartupBuilder"));
 const ExperienceHub = lazy(() => import("./pages/ExperienceHub"));
 const AiStudio = lazy(() => import("./pages/AiStudio"));
+const CeoProgram = lazy(() => import("./pages/CeoProgram"));
 
 const PageLoading = () => (
   <main className="min-h-[60vh] flex items-center justify-center bg-background px-6" aria-busy="true">
@@ -188,6 +189,7 @@ const App = () => (
               <Route path="/startup" element={<AIStartupBuilder />} />
               <Route path="/experience" element={<ExperienceHub />} />
               <Route path="/ai-studio" element={<AiStudio />} />
+              <Route path="/ceo-program" element={<CeoProgram />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes></Suspense></PreparationGate>

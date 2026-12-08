@@ -8,6 +8,7 @@ import "./kaec-shell.css";
 const navigation = [
   { title: "센터 소개", href: "/about" },
   { title: "교육 과정", href: "/#courses" },
+  { title: "CEO 교육", href: "/ceo-program" },
   { title: "AI 소식", href: "/news" },
   { title: "교육 실적", href: "/#records" },
   { title: "전체 서비스", href: "/services" },
