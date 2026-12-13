@@ -398,3 +398,6 @@
     white-space: normal;
   }
 }
+
+.ka-head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ka-fb-preview { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; border: 1px dashed #c9d0c0; border-radius: 10px; background: #f6f7f2; }

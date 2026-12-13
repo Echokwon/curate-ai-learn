@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { NewsAdmin } from "@/components/admin/NewsAdmin";
 import { InquiryAdmin } from "@/components/admin/InquiryAdmin";
+import { FacebookColumnAdd } from "@/components/admin/FacebookColumnAdd";
 import { RecordsManager } from "@/components/cms/RecordsManager";
 import { useAllNews, useDeleteNews, type NewsDbItem } from "@/hooks/useNewsAdmin";
 import { useAdminAuth } from "@/hooks/useAdminSession";
@@ -41,13 +42,16 @@ function CeoColumnsAdmin() {
       <div className="ka-section-head">
         <div>
           <h2 id="ka-ceo-title">CEO 칼럼</h2>
-          <p>사진·제목·굵은 글씨를 넣을 수 있는 편집기로 씁니다. 첫 화면 '센터 소식'에도 함께 나옵니다.</p>
+          <p>페이스북 글은 주소만 붙여 넣으면 원본 그대로 보입니다. 직접 쓰려면 편집기를 쓰세요. 첫 화면 '센터 소식'에도 함께 나옵니다.</p>
         </div>
-        <Button asChild className="gap-2">
-          <Link to="/news/ceo-column/write">
-            <Plus size={16} /> 새 칼럼 쓰기
-          </Link>
-        </Button>
+        <div className="ka-head-actions">
+          <FacebookColumnAdd />
+          <Button asChild className="gap-2">
+            <Link to="/news/ceo-column/write">
+              <Plus size={16} /> 새 칼럼 쓰기
+            </Link>
+          </Button>
+        </div>
       </div>
       {isLoading ? (
         <p className="ka-muted">불러오는 중…</p>
